@@ -46,7 +46,7 @@ add(
   "Python venv (.venv)",
   py !== null,
   py ?? "not found",
-  "Run: py -3.13 -m venv .venv, then .venv\\Scripts\\python.exe -m pip install -r scripts\\requirements.txt",
+  "Run: py -3.12 -m venv .venv, then .venv\\Scripts\\python.exe -m pip install -r scripts\\requirements.txt",
 );
 
 if (py) {

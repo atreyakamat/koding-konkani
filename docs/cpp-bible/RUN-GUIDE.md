@@ -2,7 +2,7 @@
 
 For an agent-run version, see `AGENT-RUNBOOK.md`. Run `npm run system:check` first.
 
-Follow the steps in order. Each step says what you should see. If a check fails, the video does not start rendering. Nothing renders into the repo: all output goes to `out/`.
+Tick the checklist in `../LESSONS-LEARNED.md` first (Python 3.12, `av<17`, OOM, MSYS2 g++ on PATH). Follow the steps in order. Each step says what you should see. If a check fails, the video does not start rendering. Nothing renders into the repo: all output goes to `out/`.
 
 Run every command in the repo folder: `cd C:\path\to\koding-konkani`.
 
@@ -28,7 +28,7 @@ npm install
 .venv\Scripts\python.exe -m pip install -r scripts\requirements.txt
 ```
 
-You need: Node LTS, Python 3.13 (the `.venv`), FFmpeg on PATH, GCC 16 (MSYS2), and the Piper voice files from the C course.
+You need: Node LTS, Python 3.12 (the `.venv`, not 3.13), FFmpeg on PATH, GCC 16 (MSYS2), and the Piper voice files from the C course.
 
 ## Step 1. Build the episode files
 

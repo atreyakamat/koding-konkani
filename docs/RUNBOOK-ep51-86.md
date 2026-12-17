@@ -2,6 +2,8 @@
 
 Branch: `feat/ep51-86-render-data` (based on `feat/module-0` @ b1bf10c). Never push to main. Never upload videos.
 
+Before you start, tick the checklist in `docs/LESSONS-LEARNED.md` (Python 3.12, `av<17`, OOM and the 1080p fallback, socket retry, STE lint script names).
+
 ## What was blocking, and what this branch fixes
 
 | Blocker (found 2026-11-08) | Fix in this branch |

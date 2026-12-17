@@ -88,7 +88,7 @@ Get-Content out\render-queue.log -Wait -Tail 20
 ```
 
 Before starting: close Chrome and other heavy apps (16 GB machine), plug in power, turn off sleep.
-If it is killed for low memory, run the same `overnight.ps1` line again: finished files are skipped.
+If it is killed for low memory, run the same `overnight.ps1` line again: finished files are skipped. If 4K keeps dying on a 16 GB PC, use the 1080p fallback and read `docs/LESSONS-LEARNED.md`.
 Open `out\morning-report.md` and the per-episode `qa.md` when it ends.
 
 ## 6. Definition of done for an episode

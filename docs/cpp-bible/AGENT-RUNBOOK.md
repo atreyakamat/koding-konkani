@@ -10,6 +10,8 @@ For Agy (or any coding agent) running on the owner's Windows 11 PC. The human gu
 
 **Option B: you run it yourself.** Run `npm run system:check`. When it says `SYSTEM READY`, follow `RUN-GUIDE.md`.
 
+Before Phase 0, read `docs/LESSONS-LEARNED.md` and tick every line.
+
 ## Rules (never break these)
 
 1. Work in the repo folder. Output goes to `out/` only. Never render into the repo.
@@ -37,7 +39,7 @@ npm run system:check
 ```
 
 - Expect `SYSTEM READY`. Each `FAIL` line has a fix line. Do the fix, run the check again.
-- The venv fix needs Python 3.13: `py -3.13 -m venv .venv`, then `.venv\Scripts\python.exe -m pip install -r scripts\requirements.txt`.
+- The venv fix needs Python 3.12 (not 3.13): `py -3.12 -m venv .venv`, then `.venv\Scripts\python.exe -m pip install -r scripts\requirements.txt`.
 - STOP if a fix needs a download you cannot do (for example the Piper voice files). Tell the owner which file is missing.
 
 ## Phase 2. Build and check the episodes

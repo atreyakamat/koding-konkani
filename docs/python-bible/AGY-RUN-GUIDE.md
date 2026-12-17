@@ -8,7 +8,7 @@ Run these in PowerShell from the repo folder. Each line says what "good" looks l
 
 1. `git fetch origin; git checkout claude/project-thread-d7o7tc; git pull` - branch is up to date.
 2. `node -v` - Node LTS (20 or 22). Then `npm ci` finishes without errors.
-3. `python --version` - 3.13 (the repo pins it). Then `python -m venv .venv; .venv\Scripts\Activate.ps1; pip install -r requirements.txt` (if there is no requirements file, install `piper-tts` and `faster-whisper`).
+3. `python --version` - 3.12 (3.13 failed to start on this PC; see `docs/LESSONS-LEARNED.md`). Then `python -m venv .venv; .venv\Scripts\Activate.ps1; pip install -r requirements.txt` (if there is no requirements file, install `piper-tts` and `faster-whisper`).
 4. `ffmpeg -version` - works (loudness step needs it).
 5. Narrator model exists: `.cache\piper-voices\en_US-ryan-high.onnx` (the voice in `config/voice.json`). If missing, download that Piper voice into that folder.
 6. `$env:KK_COURSE = "python"` - set this in every new PowerShell window. It switches to `episodes-python/` and `audio/voice/python-epNNN/`.
