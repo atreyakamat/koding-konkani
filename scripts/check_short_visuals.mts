@@ -9,7 +9,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { deriveShortVisuals, findDuplicateVisuals, signature } from "../src/lib/shortVisual.ts";
-import { COURSE, COURSE_INFO, episodesDir } from "./lib/course.mts";
+import { episodesDir } from "./lib/course.mts";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([a-zA-Z]:)/, "$1");
 const dir = episodesDir(ROOT);

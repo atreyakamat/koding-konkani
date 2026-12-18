@@ -386,7 +386,7 @@ if age == 18:
              why="A single equals ties a name to a value, so it cannot be used as a question; double equals compares two values.",
              narr="Bug of the Day. Inside the if we wrote one equals sign. Python says, syntax error, invalid syntax. It even guesses what you meant, maybe you meant double equals. One equals sign is an instruction, tie this name to that value. A question needs two. Fix it, and the program runs."),
     pun="Why did the boolean break up with the string? It only wanted a True relationship.",
-    task="print whether a score passes", challenge="Make score = 55 and print True or False for score >= 40, and print whether score == 55.",
+    task="print whether a score passes", challenge="Make score = 55. Print True or False for score >= 40, and print whether score == 55.",
     answer="Use print(score >= 40) which shows True, and print(score == 55) which also shows True.",
     shorts=[
         ("True or False", "A boolean is a value that is either True or False. Python gives you one every time you compare two things. Is seventeen bigger than eighteen? False. Is seventeen equal to seventeen? True. The first letter is always a capital. A boolean is a value like any other. You can save it in a name and print it.", "TRUE OR FALSE", "Booleans in 40 seconds."),

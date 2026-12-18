@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { scenePropsFor } from "../src/compositions/sceneProps.ts";
 import { deriveShortVisuals } from "../src/lib/shortVisual.ts";
 import { hasMarkdown, stripMarkdown } from "../src/lib/sanitize.ts";
-import { COURSE, COURSE_INFO, episodesDir } from "./lib/course.mts";
+import { episodesDir } from "./lib/course.mts";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([a-zA-Z]:)/, "$1");
 const dir = episodesDir(ROOT);
