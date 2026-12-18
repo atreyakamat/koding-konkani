@@ -1,4 +1,4 @@
-import { isCCourse, type Episode, type Scene } from "../lib/episode";
+import { isCCourse, type Episode, type Scene } from "../lib/episode.ts";
 import { stripMarkdown } from "../lib/sanitize.ts";
 import { terminalLinesFor } from "../lib/terminalLines.ts";
 import { EPISODE_TITLES } from "../lib/episodeTitles.ts";
