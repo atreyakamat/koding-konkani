@@ -598,7 +598,7 @@ else:
              why="Division by zero is undefined, so Python raises a ZeroDivisionError; test the divisor before you divide.",
              narr="Bug of the Day. We divide ten by zero. Python says, zero division error, division by zero. Maths has no answer, so Python stops. In the calculator, a user can type any numbers, so we must guard. Check that the divisor is not zero, and print a friendly message otherwise."),
     pun="Why did the calculator go to the beach? It wanted to add some sun.",
-    task="add a power operator", challenge="Add an operator ** to the calculator that returns a ** b, and test it with 2 ** 8.",
+    task="add a power operator", challenge="Add an operator ** to the calculator that returns a ** b. Test it with 2 ** 8.",
     answer="Add elif op == \"**\": return a ** b. Typing 2 ** 8 prints 256.0.",
     shorts=[
         ("Calculator plan", "Let us build a calculator. One function, calculate, takes two numbers and an operator, and returns the answer. A loop asks the user for a line like six star seven, until they type q. We split the line, convert the numbers, call the function, and print the result. Small pieces that each do one job, working together.", "BUILD A CALCULATOR", "Our functions project."),

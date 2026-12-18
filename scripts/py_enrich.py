@@ -256,6 +256,10 @@ def cells_for(rep: str, typ: str) -> list[dict]:
     except Exception:  # noqa: BLE001  (an object repr, Counter(...) and so on)
         obj = None
     simple = (int, float, str, bool, type(None))
+    if isinstance(obj, set):
+        # Keep the order the Bible printed (its runs use PYTHONHASHSEED=0). Iterating the set here would follow this
+        # process's random hash seed, so every run of py_enrich wrote a different order (seen in EP35).
+        obj = [ast.literal_eval(e) for e in ast.parse(rep, mode="eval").body.elts]
     if isinstance(obj, (list, tuple, set)) and 1 <= len(obj) <= 8 and all(isinstance(v, simple) for v in obj):
         return [{"value": short(v), "index": i} for i, v in enumerate(obj)]
     if isinstance(obj, dict) and 1 <= len(obj) <= 6 and all(isinstance(v, simple) for v in obj.values()):

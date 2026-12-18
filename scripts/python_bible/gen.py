@@ -43,9 +43,32 @@ def sentence_words(t: str) -> int:
 
 
 
+def _spoken_braces(m: re.Match) -> str:
+    inner = m.group(1)
+    if " for " in inner:  # a comprehension such as {key: value for ...}
+        inner = re.sub(r":\s*", " colon ", inner.replace(" for ...", "")).strip()
+        return "curly brackets around " + inner + " and a for loop"
+    return "a dictionary with " + re.sub(r":\s*", " ", inner)
+
+
 def spoken(text: str) -> str:
     """Turn code-like text (on-screen form) into words a narrator can say."""
     t = text
+    # Dictionary literals: say "a dictionary with maths 80, science 90" instead of reading braces and colons.
+    t = t.replace("{}", "a pair of curly brackets")
+    t = re.sub(r":\s*\{", ", holding {", t)
+    while re.search(r"\{[^{}]*\}", t):
+        t = re.sub(r"\{([^{}]*)\}", _spoken_braces, t)
+    # Comparison and set operators, format specs and the lone underscore are read as words, never as symbols.
+    t = t.replace(">=", " greater than or equal to ").replace("<=", " less than or equal to ")
+    t = re.sub(r"(?<![\w-])<(\d+)", r"less than \1", t)
+    t = re.sub(r"(?<![\w-])>(\d+)", r"greater than \1", t)
+    t = re.sub(r"(?<=\d)f\b", " f", t)
+    t = re.sub(r"(?<!\S)\|(?!\S)", "bar", t)
+    t = re.sub(r"(?<!\S)&(?!\S)", "ampersand", t)
+    t = re.sub(r"(?<!\S)-(?!\S)", "minus", t)
+    t = re.sub(r"(?<!\S)\*\*(?!\S)", "star star", t)
+    t = re.sub(r"(?<![\w_])_(?![\w_])", "underscore", t)
     t = re.sub(r"\*\*(\w+)", r"star star \1", t)
     t = re.sub(r"\*(\w+)", r"star \1", t)
     t = re.sub(r"__(\w+?)__", lambda m: "dunder " + m.group(1).replace("_", " "), t)
