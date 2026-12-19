@@ -9,11 +9,15 @@ next step is to teach `scripts/bible_to_json.py` the new course languages (see "
 
 | Course | Bible | Episode | Length | What it teaches |
 | --- | --- | --- | --- | --- |
-| Java | [docs/java-bible/m00.md](../java-bible/m00.md) | Hello, Java! | 6:43 | Java and the JVM, `public class` + `main`, `println`, write/compile/run. Bug: class name that does not match the file name. |
-| Docker | [docs/docker-bible/m00.md](../docker-bible/m00.md) | Hello, Docker! | 6:55 | Image vs container, `FROM` + `CMD`, `RUN` (build time) vs `CMD` (start time), `docker build` / `docker run`. Bug: `CDM` typo. |
-| Kubernetes | [docs/kubernetes-bible/m00.md](../kubernetes-bible/m00.md) | Hello, Kubernetes! | 6:49 | Cluster, node, pod; a Pod in YAML; a Deployment with 3 replicas; `kubectl apply` / `get pods`. Bug: Deployment with `apiVersion: v1`. |
-| Jenkins | [docs/jenkins-bible/m00.md](../jenkins-bible/m00.md) | Hello, Jenkins! | 6:00 | What CI is, a declarative Jenkinsfile, stages and steps, `echo` and `sh`, reading the console. Bug: `step` instead of `steps`. |
-| SonarQube | [docs/sonarqube-bible/m00.md](../sonarqube-bible/m00.md) | Hello, SonarQube! | 6:19 | Static analysis, code smells, quality gate; start the server with Compose; first scan with `sonar-project.properties`. Bug: `sonar.projectkey` (small k). |
+| Java | [docs/java-bible/m00.md](../java-bible/m00.md) | Hello, Java! | 6:49 | Java and the JVM, `public class` + `main`, `println`, write/compile/run. Bug: class name that does not match the file name. |
+| Docker | [docs/docker-bible/m00.md](../docker-bible/m00.md) | Hello, Docker! | 7:10 | Image vs container, `FROM` + `CMD`, `RUN` (build time) vs `CMD` (start time), `docker build` / `docker run`. Bug: `CDM` typo. |
+| Kubernetes | [docs/kubernetes-bible/m00.md](../kubernetes-bible/m00.md) | Hello, Kubernetes! | 6:57 | Cluster, node, pod; a Pod in YAML; a Deployment with 3 replicas; `kubectl apply` / `get pods`. Bug: Deployment with `apiVersion: v1`. |
+| Jenkins | [docs/jenkins-bible/m00.md](../jenkins-bible/m00.md) | Hello, Jenkins! | 6:15 | What CI is, a declarative Jenkinsfile, stages and steps, `echo` and `sh`, reading the console. Bug: `step` instead of `steps`. |
+| SonarQube | [docs/sonarqube-bible/m00.md](../sonarqube-bible/m00.md) | Hello, SonarQube! | 6:30 | Static analysis, code smells, quality gate; start the server with Compose; first scan with `sonar-project.properties`. Bug: `sonar.projectkey` (small k). |
+
+## Treatment first
+
+Each pilot has a one-page treatment in `docs/pilots/treatments/` (structures considered, logline and arc, benchmark, shot list with camera moves, cue map, sound, script changes). The method is the Lemo-Opuscar directing method used inside our Remotion pipeline: see [METHOD.md](METHOD.md). The shot-list notes appear in each Bible's scene table, marked `treatment:`. `scripts/preflight_pilots.py` fails if a treatment or its 11-row shot list is missing.
 
 ## How the pilots are made and checked
 

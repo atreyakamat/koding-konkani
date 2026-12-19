@@ -43,8 +43,8 @@ EPISODES.append(dict(
     analogy="a food safety inspector, who checks the kitchen before the customers get sick",
     c_pts=["SonarQube reads your code without running it", "A scanner sends the code to the server", "A quality gate says pass or fail"],
     hook="Find bugs in your code before your users do.",
-    intro="Today you meet SonarQube. You start the server, and you scan your first small project. "
-          "At the end, SonarQube says that the analysis was a success.",
+    intro="Your code runs, but it can still hide bugs. "
+          "Today SonarQube finds them for you, before your users do. I speak slowly on purpose. If that feels slow, set the video speed to one point five.",
     concept="Your code compiles, and it runs. But it can still hide bugs, security holes and messy parts. "
             "Some problems show up only after months, when real users find them.\n"
             "SonarQube reads your code without running it. This is static analysis. "
@@ -52,7 +52,7 @@ EPISODES.append(dict(
             "Think of a food safety inspector. The inspector checks the kitchen before the customers get sick, not after. "
             "SonarQube checks your code before your users get hurt.\n"
             "At the end, SonarQube gives a quality gate. It says pass or fail for the whole project. "
-            "Teams in Goa and around the world use it on every change.",
+            "Many teams run it on every change.",
     A=dict(id="compose", file="compose.yaml", label="Start the server", on="a compose file that starts SonarQube on port 9000",
            src='''
 services:
@@ -68,7 +68,8 @@ services:
                 "The long tag picks one exact version, so your server matches this video. "
                 "[HL: ports:] The ports line connects port nine thousand on your computer to port nine thousand in the container. "
                 "[HL: - \"9000:9000\"] So the browser can open the server at localhost, port nine thousand. "
-                "[HL: services:] Start it with docker compose up. The first start takes about a minute."),
+                "[HL: services:] Start it with docker compose up. The first start takes about a minute. "
+                "Then open the status page in your browser. When it says UP, the server is ready."),
     ill=dict(label="From code to quality gate",
              on="five steps: your code, the scanner, the server, the dashboard, the quality gate",
              data={"kind": "flow", "steps": [
@@ -119,5 +120,18 @@ services:
     task="change the project name", challenge="Change the project name to the name of your village, and scan again.",
     answer="Change the line with projectName, for example to Mapusa, and run the scanner again. "
            "Keep the project key the same, so SonarQube updates the same project.",
-    next_line="Next: EP 02 · Bugs, vulnerabilities and smells", next_say="Next time: we look at bugs, weak spots and code smells on the dashboard.",
+    next_line="Next: EP 02 · Bugs, vulnerabilities and smells", next_say="Today the inspector checked your first project. Next time, we look at bugs, weak spots and code smells on the dashboard.",
+    moves={
+        1: 'hook spoken in the first 3 s; speed tip chip shows for 3 s in the first 10 s',
+        2: 'slow push; parallax on a magnifying glass',
+        3: 'focus pull on each key; 0.7 s silence, then the status page shows UP',
+        4: 'signature shot: the magnifying glass sweeps across the code and the gate stamps PASS on pass or fail',
+        5: 'punch-in on the token warning',
+        6: 'window pop; only the two success lines stay bright',
+        7: 'punch-in on each number as it is spoken',
+        8: 'music stops; 1.0 s silence, then the buzzer; impact frame on the small k; error holds about 6 s',
+        9: 'a breath after the turn',
+        10: 'parallax background shapes',
+        11: 'echo: the PASS stamp lands again before the next-episode card',
+    },
 ))

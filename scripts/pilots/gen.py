@@ -168,6 +168,10 @@ def build_episode(course: dict, mod: dict, ep: dict, cap: Captures) -> str:
     add("Outro", "Next episode", ep["next_line"], f"{ep['next_say']} Keep coding, says Xecxec!", 15,
         "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in")
 
+    # Camera and staging notes from the episode treatment (docs/pilots/treatments/<course>.md), per scene.
+    for num, move in ep.get("moves", {}).items():
+        sc[num - 1]["anim"] += f"; treatment: {move}"
+
     t = 0
     for s in sc:
         s["len"] = s["fixed"] or need(s["narr"], s["min"])
@@ -305,7 +309,8 @@ def build(course_key: str, cap: Captures) -> tuple[Path, str]:
     head = [f"# {course['name']} Module {mod['id']} — {mod['name']}\n",
             f"Pilot: episode {eps[0]['n']} of module {mod['id']} (episodes {mod['range']}) · {mod['colours']} · "
             f"{course['intro_line']} Every output and error below comes from a real run unless its **Checked** line says "
-            "\"written, not run\". Narration follows docs/cpp-bible/STE.md.\n"]
+            "\"written, not run\". Narration follows docs/cpp-bible/STE.md. "
+            f"Treatment: docs/pilots/treatments/{course['key']}.md.\n"]
     body = [build_episode(course, mod, ep, cap) for ep in eps]
     return ROOT / "docs" / course["bible"] / "m00.md", "\n".join(head + body)
 

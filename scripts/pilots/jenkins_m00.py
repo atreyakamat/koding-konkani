@@ -40,8 +40,8 @@ EPISODES.append(dict(
     analogy="the poder, the Goan bread man, who comes every morning without a reminder",
     c_pts=["CI means you test every change at once", "A Jenkinsfile describes the pipeline", "Jenkins runs the stages in order"],
     hook="Your code gets tested every time you push it.",
-    intro="Today you meet Jenkins. You write your first pipeline in a Jenkinsfile. "
-          "At the end, Jenkins runs it and says hello to Goa.",
+    intro="Every time you push your code, Jenkins can build it and test it for you. "
+          "Today you write your first pipeline. I speak slowly on purpose. If that feels slow, set the video speed to one point five.",
     concept="A team writes code all day. Each person changes a few files and pushes the changes. "
             "Somebody must build and test every change. If nobody tests it, a mistake hides for weeks.\n"
             "Continuous integration, or C I, fixes this. A server builds and tests your code after every push. "
@@ -100,7 +100,8 @@ pipeline {
                 "If the build stage fails, Jenkins skips the test stage."),
     term_on="Jenkins console: Build Now, then Console Output",
     term_narr="Open the job in Jenkins and press Build Now. Then open the console output. "
-              "Jenkins prints each stage and each command. "
+              "First, Jenkins fetches your code. That is the checkout stage. "
+              "Then Jenkins prints each stage and each command. "
               "The lines with a plus sign show the shell commands. "
               "At the end, the console says Finished, Success.",
     term_short="Press Build Now, and open the console output. Jenkins prints each stage and each command. "
@@ -124,5 +125,18 @@ pipeline {
     task="add a Deploy stage", challenge="Add a third stage called Deploy that prints the words Deploying to Goa.",
     answer="Copy the Test stage, and paste it under the Test stage. "
            "Change the name to Deploy, and change the words to Deploying to Goa. Check that every brace still has a partner.",
-    next_line="Next: EP 02 · Installing Jenkins with Docker", next_say="Next time: we install Jenkins on your computer with Docker.",
+    next_line="Next: EP 02 · Installing Jenkins with Docker", next_say="Like the poder every morning, Jenkins comes back after every push. Next time, we install Jenkins on your computer with Docker.",
+    moves={
+        1: 'hook spoken in the first 3 s; speed tip chip shows for 3 s in the first 10 s',
+        2: 'slow push; parallax on the poder and his bicycle',
+        3: 'focus pull on each block; matching braces flash together',
+        4: 'signature shot: a push rings the bicycle bell; the stage lights turn green one after another, then a big green tick',
+        5: 'the Test stage turns tomato as the change from file 1',
+        6: 'window pop; only the stage names, the plus lines and Finished: SUCCESS stay bright; the Pipeline lines dim to 35 percent',
+        7: 'punch-in on each number as it is spoken',
+        8: 'music stops; 1.0 s silence, then the buzzer; impact frame on step; error holds about 10 s',
+        9: 'a breath after the turn',
+        10: 'parallax background shapes',
+        11: 'echo: the bell rings and three green lights show before the next-episode card',
+    },
 ))

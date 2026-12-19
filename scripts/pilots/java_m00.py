@@ -26,7 +26,7 @@ EPISODES.append(dict(
     analogy="a pen drive: you save a file once, and any computer can open it",
     c_pts=["Java is a programming language", "javac turns your code into bytecode", "The JVM runs bytecode on any computer"],
     hook="One Java class can say hello to Goa.",
-    intro="Today you write your first Java program. It has only five lines. At the end, your computer says hello to Goa.",
+    intro="One Java class can say hello to Goa. Today you write it, in only five lines. I speak slowly on purpose. If that feels slow, set the video speed to one point five.",
     concept="Java is a programming language. You write your instructions in a text file. The name of the file ends in dot java.\n"
             "A tool called the Java compiler reads your file. It changes your text into bytecode. "
             "Bytecode is not for people. It is for the Java Virtual Machine, the J V M.\n"
@@ -97,5 +97,18 @@ public class TwoLines {
     task="print your name and your village", challenge="Write a program that prints your name on one line and your village on the next line.",
     answer="Use two println lines inside main. For example, print Asha on the first line and Mapusa on the second. "
            "Keep the class name and the file name the same.",
-    next_line="Next: EP 02 · Setting up the JDK", next_say="Next time: we set up the Java Development Kit on your computer.",
+    next_line="Next: EP 02 · Setting up the JDK", next_say="Today your computer said Namaskar, Goa. Next time, we set up the Java Development Kit on your own computer.",
+    moves={
+        1: 'hook spoken in the first 3 s; speed tip chip shows for 3 s in the first 10 s',
+        2: 'slow push 1.00 to 1.04 over the scene',
+        3: 'focus pull on each highlighted line; 0.7 s silence, then Namaskar, Goa! prints alone with one ding',
+        4: 'signature shot: Hello.java folds into Hello.class, which drops into three laptops (Windows, Linux, Mac)',
+        5: 'the new println lines turn tomato as the change from file 1',
+        6: 'window pop from the code panel; commands type at reading speed',
+        7: 'punch-in on each number as it is spoken',
+        8: 'music stops; 1.0 s silence, then the buzzer; impact frame on the small h; error holds about 9 s',
+        9: 'a breath after the turn',
+        10: 'parallax background shapes',
+        11: 'echo: Namaskar, Goa! types once more before the next-episode card',
+    },
 ))

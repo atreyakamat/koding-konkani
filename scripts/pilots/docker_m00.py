@@ -29,8 +29,8 @@ EPISODES.append(dict(
     analogy="a steel tiffin box: the whole meal is packed inside, so it tastes the same in any office",
     c_pts=["A Dockerfile is a recipe", "docker build makes an image", "docker run starts a container from the image"],
     hook="Pack your program in a box that runs anywhere.",
-    intro="Today you pack your first program in a container. The Dockerfile has only three lines. "
-          "At the end, the container says hello to Goa.",
+    intro="Your program works on your laptop, but it fails on the laptop of a friend. "
+          "Today you pack it in a box that runs the same everywhere. I speak slowly on purpose. If that feels slow, set the video speed to one point five.",
     concept="Your program works on your laptop. Then it fails on the laptop of a friend. "
             "Maybe a tool is missing, or the version is different. Docker fixes this problem.\n"
             "Docker packs your program together with everything that it needs. The package is an image. "
@@ -38,7 +38,7 @@ EPISODES.append(dict(
             "Think of a steel tiffin box. Your mother packs the whole meal inside it. "
             "You open the box in your office in Panjim, and the meal tastes the same as at home.\n"
             "You write the recipe for an image in a text file. The name of the file is Dockerfile. "
-            "Big companies, small startups and many college labs in Goa use Docker every day.",
+            "Big companies and small startups use Docker every day.",
     A=dict(id="hello", file="Dockerfile", label="Your first Dockerfile", on="a three-line Dockerfile that prints Namaskar, Goa!",
            src=HELLO, run=run("hello"),
            narr="[HL: # A tiny image] A line that starts with a hash sign is a comment. Docker ignores it. "
@@ -94,14 +94,27 @@ CMD ["cat", "/message.txt"]
              run_fixed=run("bugfixed"),
              why="Docker knows a fixed list of instructions, such as FROM, RUN and CMD. A word that is not on the list stops the build.",
              narr="Bug of the Day. Look at the last line. The letters of CMD are in the wrong order. "
-                  "It says C D M. Docker stops the build at once. "
+                  "It says C D M. Docker stops the build at once, and it even asks, did you mean C M D. "
                   "The error names the file and the line number, and it says unknown instruction. "
                   "Docker knows a short list of instructions, and C D M is not on the list. "
                   "Change it back to C M D, and the build works. "
                   "Here is a tip. Write instructions in capital letters. Then a typo is easy to see."),
     pun="I asked Docker for a holiday in Goa. It sent me an image of the beach.",
-    task="print your name and your village", challenge="Write a Dockerfile that prints your name on one line and your village on the next line.",
-    answer="Use two RUN lines that each add one line to the message file, and keep the same CMD. "
-           "For example, add Asha first and Mapusa second. Then build and run the image again.",
-    next_line="Next: EP 02 · Installing Docker Desktop", next_say="Next time: we install Docker Desktop on your Windows computer.",
+    task="print your name and your village", challenge="Change the first Dockerfile so that it prints your name and your village.",
+    answer="Change the words inside the CMD line, for example to Asha from Mapusa. "
+           "Keep the double quotes and the commas. Then build and run the image again.",
+    next_line="Next: EP 02 · Installing Docker Desktop", next_say="Today you packed a box that says Namaskar, Goa. Next time, we install Docker Desktop on your Windows computer.",
+    moves={
+        1: 'hook spoken in the first 3 s; speed tip chip shows for 3 s in the first 10 s',
+        2: 'slow push; parallax on two laptops, one red cross and one green tick',
+        3: 'focus pull on each highlighted line; 0.7 s silence, then Namaskar, Goa! prints alone with one ding',
+        4: 'signature shot: the Dockerfile lines drop into a steel tiffin box; the lid snaps shut on builds and opens on runs, and the words rise out',
+        5: 'label FILE 2 REPLACES FILE 1; the RUN line turns tomato as the change',
+        6: 'window pop from the code panel; commands type at reading speed',
+        7: 'punch-in on each number as it is spoken',
+        8: 'music stops; 1.0 s silence, then the buzzer; impact frame on CDM; error holds about 9 s',
+        9: 'a breath after the turn',
+        10: 'parallax background shapes',
+        11: 'echo: the tiffin box opens one last time before the next-episode card',
+    },
 ))

@@ -43,15 +43,15 @@ def dry(file, mode="apply"):
 
 EPISODES.append(dict(
     n=1, title="Hello, Kubernetes!", spoken="your first pod", yt="Your First Kubernetes Pod: Hello, Kubernetes",
-    thumb="HELLO, K8S!", vis="a ship captain's wheel with three small containers on a ship",
+    thumb="HELLO, KUBERNETES!", vis="a ship captain's wheel with three small containers on a ship",
     goals=["say what a cluster, a node and a pod are", "write a pod in YAML", "ask for three copies with a Deployment"],
     tags=["hello world kubernetes", "first pod", "what is kubernetes", "kubectl apply", "deployment yaml"],
     analogy="the harbour master at Mormugao port, who decides which ship goes to which dock",
     c_pts=["A cluster is a group of computers", "A pod runs one or more containers", "A Deployment keeps the right number of pods alive"],
     hook="Ask for three copies. Kubernetes keeps all three alive.",
-    intro="Today you meet Kubernetes. You write your first pod, and then you ask for three copies of a web server. "
-          "Kubernetes keeps them running for you.",
-    concept="Docker runs one container on one computer. Big apps need many containers on many computers. "
+    intro="Ask Kubernetes for three copies of a web server, and it keeps all three alive. "
+          "Today you write your first pod and your first Deployment. I speak slowly on purpose. If that feels slow, set the video speed to one point five.",
+    concept="Docker runs containers on one computer. Big apps need many containers on many computers. "
             "Somebody must decide where each container runs. Somebody must restart a container when it crashes.\n"
             "Kubernetes does that work. A group of computers is a cluster. Each computer in the cluster is a node. "
             "Kubernetes runs your containers inside pods, and it places the pods on the nodes.\n"
@@ -143,5 +143,18 @@ spec:
     task="run five copies", challenge="Change the Deployment so that it runs five copies of the web server.",
     answer="Change the replicas line from three to five, and apply the file again. "
            "Kubernetes starts two more pods, and the list shows five.",
-    next_line="Next: EP 02 · Your first cluster with kind", next_say="Next time: we build a small cluster on your own computer with kind.",
+    next_line="Next: EP 02 · Your first cluster with kind", next_say="Today Kubernetes kept your three copies alive. Next time, we build a small cluster on your own computer with kind.",
+    moves={
+        1: 'hook spoken in the first 3 s; speed tip chip shows for 3 s in the first 10 s',
+        2: 'slow push across Mormugao port; parallax on the ships',
+        3: 'focus pull on each key; the leading spaces glow when the narrator talks about them',
+        4: 'nodes pop in, edges draw on as each level is named',
+        5: 'signature shot: three pods dock on replicas three; one sinks with an impact frame on crashes, and a new one sails in on starts a new one',
+        6: 'window pop from the code panel; commands type at reading speed',
+        7: 'punch-in on each number as it is spoken',
+        8: 'music stops; 1.0 s silence, then the buzzer; impact frame on v1; only the part from no matches on is bright; error holds about 10 s',
+        9: 'a breath after the turn',
+        10: 'parallax background shapes',
+        11: 'echo: five ships dock in the port before the next-episode card',
+    },
 ))

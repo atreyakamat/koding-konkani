@@ -40,6 +40,16 @@ def main() -> int:
         folder, fences, name_re = PILOTS[course]
         pf.CODE_FENCES = fences
         pf.FILE_NAME_OK = re.compile(name_re)
+        # Treatment first (docs/pilots/METHOD.md): every pilot needs its treatment with an 11-row shot list.
+        treat = ROOT / "docs" / "pilots" / "treatments" / f"{course}.md"
+        if not treat.exists():
+            print(f"ERROR {course}: {treat.relative_to(ROOT)} is missing (write the treatment before the script)")
+            total_err += 1
+        else:
+            rows = re.findall(r"^\| (\d+) \|", treat.read_text(encoding="utf-8"), flags=re.M)
+            if [int(r) for r in rows] != list(range(1, 12)):
+                print(f"ERROR {course}: the shot list in {treat.name} must have one row per scene, 1 to 11 (found {rows})")
+                total_err += 1
         path = ROOT / "docs" / folder / "m00.md"
         if not path.exists():
             print(f"ERROR {course}: {path.relative_to(ROOT)} is missing")
