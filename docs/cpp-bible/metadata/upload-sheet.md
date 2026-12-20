@@ -307,7 +307,7 @@ c++, c++ for beginners, c++ tutorial, koding konkani, class 11 computer science,
   - Caption: Bug of the Day: A variable with no starting value. #cpp #kodingkonkani #variablesandtypes #bugfix
   - Hook: Can you spot the bug in variables and types?
   - On screen: BUG OF THE DAY
-- **S5 · Pun and challenge** (35 s)
+- **S5 · Pun and challenge** (37 s)
   - Caption: Pun and challenge. #cpp #kodingkonkani #variablesandtypes #codingchallenge
   - Hook: Can you make four variables and print them in variables and types?
   - On screen: PUN AND CHALLENGE

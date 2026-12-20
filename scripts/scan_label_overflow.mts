@@ -4,11 +4,13 @@
  * `--old` counts the scenes that overflowed under the old rule (card squeezed to 160px, text at 44px).
  * The room arithmetic mirrors CodeExplain (column height/width, tracker and output panel heights); it is an estimate.
  * Usage: node scripts/scan_label_overflow.mts [--old] [--cuts]
+ * Course: set KK_LANG=cpp or KK_LANG=python for the other courses (default C).
  */
 import { readFileSync } from "node:fs";
 import { scenePropsFor } from "../src/compositions/sceneProps.ts";
 import { layoutOutput, outputPanelHeight, TAKEOVER_PANEL_WIDTH } from "../src/lib/outputFit.ts";
 import { cardHeight, COLUMN_GAP, fitLabels, trackerHeight } from "../src/lib/cardFit.ts";
+import { COURSE, COURSE_INFO, episodesDir } from "./lib/course.mts";
 
 const RIGHT_COLUMN_BOTTOM = 700; // only for OUTPUT_ROOM (which scenes take over)
 const TAKEOVER_BOTTOM = 790;
@@ -24,8 +26,8 @@ const overflowEps = new Set<number>();
 const cutRows: string[] = [];
 let cutLabels = 0;
 const cutEps = new Set<number>();
-for (let n = 1; n <= 86; n++) {
-  const ep = JSON.parse(readFileSync(`episodes/ep${String(n).padStart(3, "0")}.json`, "utf8"));
+for (let n = 1; n <= COURSE_INFO[COURSE].episodeCount; n++) {
+  const ep = JSON.parse(readFileSync(`${episodesDir(".")}/ep${String(n).padStart(3, "0")}.json`, "utf8"));
   for (const s of ep.scenes) {
     if (s.template !== "code-explain" || !s.code?.source) continue;
     const labels: Record<number, string> = (scenePropsFor(ep, s) as { labels?: Record<number, string> }).labels ?? {};

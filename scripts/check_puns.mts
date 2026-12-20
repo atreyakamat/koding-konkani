@@ -1,15 +1,17 @@
 /** Checks every pun fits its PunCard text box (src/lib/punFit.ts); reports any that need more
- * than PUN_MAX_LINES lines or fall back to the minimum size. Usage: node scripts/check_puns.mts */
+ * than PUN_MAX_LINES lines or fall back to the minimum size. Usage: node scripts/check_puns.mts
+ * Course: set KK_LANG=cpp or KK_LANG=python for the other courses (default C). */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fitPun, PUN_MAX_LINES, PUN_MIN_PX } from "../src/lib/punFit.ts";
+import { COURSE, COURSE_INFO, episodesDir } from "./lib/course.mts";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([a-zA-Z]:)/, "$1");
 let checked = 0;
 const flagged: string[] = [];
 const sizes = new Map<number, number>();
-for (let ep = 1; ep <= 86; ep++) {
-  const file = join(ROOT, "episodes", `ep${String(ep).padStart(3, "0")}.json`);
+for (let ep = 1; ep <= COURSE_INFO[COURSE].episodeCount; ep++) {
+  const file = join(episodesDir(ROOT), `ep${String(ep).padStart(3, "0")}.json`);
   if (!existsSync(file)) continue;
   const pun = (JSON.parse(readFileSync(file, "utf-8")) as { pun: string }).pun;
   const fit = fitPun(pun);

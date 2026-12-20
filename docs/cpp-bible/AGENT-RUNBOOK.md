@@ -23,12 +23,12 @@ For Agy (or any coding agent) running on the owner's Windows 11 PC. The human gu
 
 ```powershell
 git fetch origin
-git checkout claude/project-thread-5r64sb
-git pull origin claude/project-thread-5r64sb
+git checkout main
+git pull origin main
 npm install
 ```
 
-If PR #21 is already merged, use `main` instead.
+Then tick every line of `docs/LESSONS-LEARNED.md` (Windows checklist).
 
 ## Phase 1. System ready
 
@@ -37,7 +37,7 @@ npm run system:check
 ```
 
 - Expect `SYSTEM READY`. Each `FAIL` line has a fix line. Do the fix, run the check again.
-- The venv fix needs Python 3.13: `py -3.13 -m venv .venv`, then `.venv\Scripts\python.exe -m pip install -r scripts\requirements.txt`.
+- The venv fix needs Python 3.12 (3.13 failed to start on this PC): `py -3.12 -m venv .venv`, then `.venv\Scripts\python.exe -m pip install -r scripts\requirements.txt`.
 - STOP if a fix needs a download you cannot do (for example the Piper voice files). Tell the owner which file is missing.
 
 ## Phase 2. Build and check the episodes
@@ -71,7 +71,8 @@ npm run cpp:render -- 1
 
 - The queue prints a summary. Every row must say `PASS`.
 - Report the result and the files in `out\cpp-ep001\`.
-- **STOP. Tell the owner to watch EP1 and listen to the narrator.** Do not go on until the owner says the pilot is good.
+- Then make the thumbnail and upload file: `npm run cpp:publish -- 1`. Report the EP1 row of `out\cpp-upload-report.md` and the path of `out\cpp-ep001\cpp-ep001-thumb.png`.
+- **STOP. Tell the owner to watch EP1, listen to the narrator and look at the thumbnail.** Do not go on until the owner says the pilot is good.
 
 ## Phase 5. Pilot 2 (EP13 and EP31)
 
@@ -84,11 +85,12 @@ One module for each run. Example for M1 (EP5 to 12):
 ```powershell
 foreach ($n in 5..12) { .venv\Scripts\python.exe scripts\render_episode_audio.py $n --lang cpp }
 npm run cpp:render -- 5 6 7 8 9 10 11 12
+npm run cpp:publish -- 5 12
 ```
 
 Module map: M0 1-4, M1 5-12, M2 13-20, M3 21-30, M4 31-40, M5 41-50, M6 51-60, M7 61-68, M8 69-76, M9 77-84, M10 85-90.
 
-After each module, report the summary table from the queue and `out\render-queue.log`. STOP before the next module unless the owner said to run all modules.
+After each module, report the summary table from the queue, `out\render-queue.log` and the module's rows of `out\cpp-upload-report.md`. Never upload anything. STOP before the next module unless the owner said to run all modules.
 
 ## Failure table
 
@@ -103,6 +105,8 @@ After each module, report the summary table from the queue and `out\render-queue
 | Smoke: `ERR_NO_BUFFER_SPACE` or socket error | Windows browser socket dropped | The smoke test retries once by itself. If it still fails, re-run only that episode |
 | Python 3.13 will not start | Broken install | Use Python 3.12 for the venv: `py -3.12 -m venv .venv` |
 | Long video fails with out of memory (4K needs about 13 GB RAM) | PC has 16 GB or less | Close other apps, or use 1080p: `npm run cpp:render -- --1080 1` |
+| `problem` row in `cpp-upload-report.md` | Metadata breaks a YouTube rule | Report the row. STOP |
+| `check_cpp.py` shows 4 COMPILE-ERROR lines for EP 01 | Old MinGW g++ first on PATH | Put `C:\msys64\ucrt64\bin` before `C:\MinGW\bin`, open a new terminal, check `g++ --version` (16.x) |
 | Out of memory | RAM too high | The queue lowers concurrency by itself. If it still fails, report. STOP |
 
 ## Report format

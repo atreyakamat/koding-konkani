@@ -335,7 +335,7 @@ print(out.exists())
 print(sorted(p.name for p in folder.iterdir()))
 ''',
            narr="[HL 1] Import Path. [HL 3] A folder called data. [HL 4] Glob finds every file that ends in dot txt. Sorted gives a steady order. [HL 5] The name, and the size in bytes. A dot txt has three, b dot txt has five. [HL 6] A new path inside the folder. [HL 7] Write text creates the file. [HL 8] It exists now. True. [HL 9] Iterdir lists everything in the folder. Now there are three files."),
-    term="True, notes .txt, the two lines, data/log.txt, data log.txt. Then a.txt 3, b.txt 5, True, and the three file names.",
+    term="True, notes .txt, the two lines, data slash log dot txt, data log.txt. Then a.txt 3, b.txt 5, True, and the three file names.",
     recap=["Path objects know their name, stem, suffix and parent.", "The slash operator joins pieces with the right separator.", "read_text, write_text, exists and glob save many lines.", "Never hard-code a full path."],
     bug=dict(title="a hard-coded Windows path", file="read.py", files={"notes.txt": "Baga\n"}, wrong='''
 with open("C:\\\\Users\\\\Asha\\\\notes.txt") as f:
