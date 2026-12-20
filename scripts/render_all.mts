@@ -9,7 +9,8 @@
  *
  * Order for each run: system check -> episode data check -> for each episode: narration (only if
  * missing, silent dry-run audio, or made at a different pace) -> render_queue (long video, 5 Shorts,
- * QA with black-frame check). One episode at a time. A failed episode is logged and the run goes on
+ * QA with black-frame check) -> publish_kit (thumbnail + out/cpp-epNNN/upload.json with the final
+ * chapter times). One episode at a time. A failed episode is logged and the run goes on
  * with the next one; the report at the end lists every failure and the exit code is 1.
  * Output goes to out/ only. Report: out/render-all-report.md
  */
@@ -59,6 +60,15 @@ if (!runNode("scripts/check_system.mts", [])) {
 console.log("\n== 2. Episode data check ==");
 if (!runNode("scripts/check_render_ready.mts", ["--lang", "cpp"])) {
   console.error("\nEpisode data check failed. Do not render. Send the problem lines to Claude.");
+  process.exit(1);
+}
+console.log("\n== 3. Upload metadata check ==");
+if (
+  !runNode("scripts/publish_kit.mts", ["--lang", "cpp", "--no-thumbs", String(from), String(to)])
+) {
+  console.error(
+    "\nUpload metadata check failed. Send the problem lines in out/cpp-upload-report.md to Claude.",
+  );
   process.exit(1);
 }
 if (checkOnly) {
@@ -127,10 +137,16 @@ for (let ep = from; ep <= to; ep++) {
     ]);
     if (!ok) note = "render or QA failed (see out/render-queue.log)";
   }
+  if (ok) {
+    // Thumbnail and upload file. A problem here does not undo the render: it is noted in the report.
+    if (!runNode("scripts/publish_kit.mts", ["--lang", "cpp", String(ep)])) {
+      note = "rendered; upload file has a problem (see out/cpp-upload-report.md)";
+    }
+  }
   results.push({
     ep,
     status: ok ? "ok" : "failed",
-    note: ok ? (why ?? "") : note,
+    note: ok ? [why, note].filter(Boolean).join("; ") : note,
     seconds: (Date.now() - started) / 1000,
   });
   writeReport();

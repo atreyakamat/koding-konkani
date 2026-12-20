@@ -46,7 +46,7 @@ add(
   "Python venv (.venv)",
   py !== null,
   py ?? "not found",
-  "Run: py -3.13 -m venv .venv, then .venv\\Scripts\\python.exe -m pip install -r scripts\\requirements.txt",
+  "Run: py -3.12 -m venv .venv, then .venv\\Scripts\\python.exe -m pip install -r scripts\\requirements.txt (Python 3.13 failed to start on this PC; see docs/LESSONS-LEARNED.md)",
 );
 
 if (py) {
@@ -56,6 +56,15 @@ if (py) {
     piper === "ok",
     piper ?? "missing",
     "Run: .venv\\Scripts\\python.exe -m pip install -r scripts\\requirements.txt",
+  );
+  // av 17 breaks faster-whisper (the word timestamps): requirements.txt pins av<17.
+  const av = run(PY, ["-c", "import av; print(av.__version__)"]);
+  const avMajor = Number(/^(\d+)/.exec(av ?? "")?.[1] ?? 0);
+  add(
+    "Python package: av older than 17",
+    av !== null && avMajor > 0 && avMajor < 17,
+    av ?? "missing",
+    'Run: .venv\\Scripts\\python.exe -m pip install "av<17"',
   );
 }
 
@@ -82,7 +91,9 @@ if (gpp) {
     "GCC 13 or newer (C++20)",
     major >= 13,
     `major ${major}`,
-    "Update GCC: pacman -S mingw-w64-ucrt-x86_64-gcc",
+    major > 0 && major < 10
+      ? "This is an old g++ (often MinGW 6.3 in C:\\MinGW\\bin). Put C:\\msys64\\ucrt64\\bin before C:\\MinGW\\bin on PATH, open a new terminal, run g++ --version (expect 16.x)"
+      : "Update GCC in MSYS2: pacman -S mingw-w64-ucrt-x86_64-gcc",
   );
 }
 
