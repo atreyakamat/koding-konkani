@@ -64,7 +64,7 @@ if (py) {
     "Python package: av older than 17",
     av !== null && avMajor > 0 && avMajor < 17,
     av ?? "missing",
-    'Run: .venv\\Scripts\\python.exe -m pip install "av<17"',
+    String.raw`Run: .venv\Scripts\python.exe -m pip install "av<17"`,
   );
 }
 
@@ -92,7 +92,7 @@ if (gpp) {
     major >= 13,
     `major ${major}`,
     major > 0 && major < 10
-      ? "This is an old g++ (often MinGW 6.3 in C:\\MinGW\\bin). Put C:\\msys64\\ucrt64\\bin before C:\\MinGW\\bin on PATH, open a new terminal, run g++ --version (expect 16.x)"
+      ? String.raw`This is an old g++ (often MinGW 6.3 in C:\MinGW\bin). Put C:\msys64\ucrt64\bin before C:\MinGW\bin on PATH, open a new terminal, run g++ --version (expect 16.x)`
       : "Update GCC in MSYS2: pacman -S mingw-w64-ucrt-x86_64-gcc",
   );
 }

@@ -51,7 +51,7 @@ export const thumbnailSnippet = (
 ): string => {
   const scene = scenes.find((s) => s.template === "code-explain" && s.code?.source);
   if (!scene?.code) return "";
-  const lines = scene.code.source.replace(/\r\n/g, "\n").split("\n");
+  const lines = scene.code.source.replaceAll("\r\n", "\n").split("\n");
   const cues = [...scene.narration.matchAll(/\[HL (\d+)\]/g)].map((m) => Number(m[1]));
   const start =
     cues.find((n) => lines[n - 1] !== undefined && !isBoilerplate(lines[n - 1])) ??
@@ -61,6 +61,6 @@ export const thumbnailSnippet = (
     .slice(start - 1)
     .filter((l) => l.trim() !== "")
     .slice(0, maxLines);
-  const indent = Math.min(...picked.map((l) => (l.match(/^ */)?.[0] ?? "").length));
+  const indent = Math.min(...picked.map((l) => (/^ */.exec(l)?.[0] ?? "").length));
   return picked.map((l) => l.slice(indent).trimEnd()).join("\n");
 };
