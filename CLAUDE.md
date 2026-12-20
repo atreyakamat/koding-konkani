@@ -135,6 +135,6 @@ Timing rule: scene lengths in the Bible are targets. After voice generation, **t
 - Never spend money, sign up for paid tools, or add paid APIs without asking.
 - Never delete files, repos or data without asking.
 - Never touch credentials, API keys or `.env` files. Never commit secrets.
-- Never publish or upload videos; the owner uploads. Prepare metadata files only.
+- Never publish or upload videos yourself; the owner uploads, by hand or by running `scripts/youtube_upload.py` on their own machine (see `docs/YOUTUBE-UPLOAD.md`). Never touch `.youtube/` (OAuth client, token, upload record).
 - Keep code production-grade: typed, linted, small components, no copy-pasted scenes.
 - Technical accuracy of the C content matters more than speed: compile every code sample with GCC and check outputs match the episode JSON before rendering.
