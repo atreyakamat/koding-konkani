@@ -85,7 +85,7 @@ int main() {
              why="A variable that you do not set holds whatever was in that memory before. Always write a starting value, such as zero.",
              narr="Bug of the Day. Here we make an int called packets, but we never give it a value. The compiler warns us that packets is used uninitialized. "
                   "The program still builds, but it prints a strange number. That number is garbage left in memory. Give every variable a value when you make it."),
-    pun="An uninitialised variable walks into a bar. The bartender asks, what will you have? It says, whatever was there before.",
+    pun="An uninitialised variable walks into a bar. What will you have? Whatever was there before.",
     task="make four variables and print them", challenge="Make four variables: your age, your height in metres, your first initial and whether you like fish. Print all four.",
     answer="Use int, double, char and bool. For example, use seventeen, one point six five, the letter A and true. The bool prints as one.",
 ))
