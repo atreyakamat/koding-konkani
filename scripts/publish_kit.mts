@@ -142,17 +142,16 @@ const durationOf = (path: string): number | null => {
   }
 };
 
-const quote = (a: string): string => (/\s/.test(a) ? `"${a}"` : a);
+/** Remotion's CLI, run with this Node and no shell, so no file name is ever read by a shell. */
+const REMOTION_CLI = join(ROOT, "node_modules", "@remotion", "cli", "remotion-cli.js");
 
 const renderThumbnail = (props: object, propsFile: string, outFile: string): boolean => {
   writeFileSync(propsFile, JSON.stringify(props), "utf-8");
   try {
     execFileSync(
-      "npx",
-      ["remotion", "still", "src/index.ts", "Thumbnail", outFile, `--props=${propsFile}`].map(
-        quote,
-      ),
-      { cwd: ROOT, stdio: "inherit", shell: true },
+      process.execPath,
+      [REMOTION_CLI, "still", "src/index.ts", "Thumbnail", outFile, `--props=${propsFile}`],
+      { cwd: ROOT, stdio: "inherit" },
     );
     return existsSync(outFile);
   } catch {
