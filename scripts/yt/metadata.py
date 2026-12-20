@@ -1,9 +1,12 @@
-"""Turns episode JSON (episodes*/epNNN.json) into YouTube upload jobs.
+"""Turns an episode's metadata into YouTube upload jobs. Nothing here talks to the network.
 
-The episode JSON is the single source of metadata: its `youtube` block (title, description, chapters,
-tags, thumbnail) for the long video and its `shorts` list (title, caption, hashtags) for the Shorts.
-The long description is built the same way as scripts/publish_pack.py: intro, chapters on their own
-lines, sign-off. Nothing here talks to the network.
+Two sources, in this order:
+1. out/<epId>/upload.json, written by the course's publish kit (scripts/publish_kit.mts for C++,
+   format in docs/cpp-bible/PUBLISH.md). It has YouTube-safe titles, unique Short titles and chapter
+   times from the real narration, so when it exists it is used as is, and its status must be "ready".
+2. Otherwise the episode JSON (episodes*/epNNN.json): its `youtube` block for the long video and its
+   `shorts` list for the Shorts. The long description is built like scripts/publish_pack.py: intro,
+   chapters on their own lines, sign-off. Chapter times there are the planned ones.
 """
 
 from __future__ import annotations
@@ -41,10 +44,8 @@ class Job:
     thumbnail: Path | None = None
     length_sec: int = 0
     problems: list[str] = field(default_factory=list)
-    # For a Short: its entry in episode["shorts"], so the description can be rebuilt once the long video has a link.
-    source: dict | None = None
-    # For a Short: the title of its episode's long video.
-    long_title: str = ""
+    # Where the metadata came from: "upload.json" or "episode JSON".
+    origin: str = "episode JSON"
 
     @property
     def kind(self) -> str:
@@ -121,6 +122,14 @@ def short_description(short: dict, ep: int, long_title: str, footer: str, long_u
     full = f"Full video: {long_url}" if long_url else f"Full video: EP {ep:02d}, {long_title}"
     lines = [short.get("caption", "").strip(), full, footer, SIGN, f"{hashtags} #shorts".strip()]
     return clean_text("\n\n".join(line for line in lines if line))
+
+
+_FULL_VIDEO_LINE = re.compile(r"^Full video: .*$", re.MULTILINE)
+
+
+def with_long_link(description: str, url: str) -> str:
+    """Points a Short's 'Full video: ...' line at the uploaded long video."""
+    return _FULL_VIDEO_LINE.sub(f"Full video: {url}", description, count=1)
 
 
 def find_long_file(out_dir: Path, eid: str, preference: list[str]) -> Path | None:
@@ -214,10 +223,101 @@ def build_jobs(
                 file=path if path.is_file() else None,
                 thumbnail=find_thumbnail(out_dir, eid, key),
                 length_sec=int(short.get("lengthSec", 0)),
-                source=short,
-                long_title=long_title,
             )
         )
     for job in jobs:
         job.problems = check(job)
     return jobs
+
+
+# ---------------------------------------------------------------- upload.json (publish kit)
+
+UPLOAD_SCHEMA = 1
+
+
+def load_upload_file(out_dir: Path, eid: str) -> dict | None:
+    """out/<epId>/upload.json if the course's publish kit made one."""
+    path = out_dir / eid / "upload.json"
+    if not path.is_file():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _local(out_dir: Path, eid: str, recorded: str | None) -> Path | None:
+    """A file named in upload.json, looked up next to upload.json (so --out works on another drive)."""
+    if not recorded:
+        return None
+    path = out_dir / eid / Path(recorded).name
+    return path if path.is_file() else None
+
+
+def build_jobs_from_upload(
+    upload: dict, course: str, out_dir: Path, long_urls: dict[int, str] | None = None
+) -> list[Job]:
+    """Jobs from a publish kit's upload.json. Titles, descriptions and tags are used as written there."""
+    ep = int(upload["ep"])
+    eid = upload.get("episodeId") or ep_id(course, ep)
+    blockers: list[str] = []
+    if upload.get("schemaVersion") != UPLOAD_SCHEMA:
+        blockers.append(f"upload.json schemaVersion {upload.get('schemaVersion')} is not {UPLOAD_SCHEMA}")
+    if upload.get("status") != "ready":
+        reasons = [*upload.get("problems", []), *(f"missing {m}" for m in upload.get("missing", []))]
+        blockers.append(f"upload.json says {upload.get('status')}: {'; '.join(reasons) or 'no reason given'}")
+    long = upload["long"]
+    jobs = [
+        Job(
+            course=course,
+            ep=ep,
+            ep_id=eid,
+            key="long",
+            title=fit_title(long["title"]),
+            description=clean_text(long["description"]),
+            tags=fit_tags(list(long.get("tags", []))),
+            file=_local(out_dir, eid, long.get("file")),
+            thumbnail=_local(out_dir, eid, long.get("thumbnail")),
+            length_sec=round(long.get("durationSec", 0)),
+            origin="upload.json",
+        )
+    ]
+    long_url = (long_urls or {}).get(ep)
+    for short in upload.get("shorts", []):
+        description = clean_text(short["description"])
+        if long_url:
+            description = with_long_link(description, long_url)
+        jobs.append(
+            Job(
+                course=course,
+                ep=ep,
+                ep_id=eid,
+                key=short["id"],
+                title=fit_title(short["title"]),
+                description=description,
+                tags=fit_tags(list(short.get("tags", []))),
+                file=_local(out_dir, eid, short.get("file")),
+                thumbnail=find_thumbnail(out_dir, eid, short["id"]),
+                length_sec=int(short.get("lengthSec", 0)),
+                origin="upload.json",
+            )
+        )
+    for job in jobs:
+        job.problems = blockers + check(job)
+    return jobs
+
+
+def jobs_for_episode(
+    root: Path,
+    course: str,
+    ep: int,
+    out_dir: Path,
+    long_preference: list[str],
+    shorts_footer: str,
+    long_urls: dict[int, str] | None = None,
+) -> list[Job]:
+    """upload.json when the publish kit made one, otherwise the episode JSON."""
+    upload = load_upload_file(out_dir, ep_id(course, ep))
+    if upload is not None:
+        return build_jobs_from_upload(upload, course, out_dir, long_urls)
+    episode = load_episode(root, course, ep)
+    if episode is None:
+        return []
+    return build_jobs(episode, course, out_dir, long_preference, shorts_footer, long_urls)

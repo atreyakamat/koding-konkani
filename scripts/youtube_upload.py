@@ -229,7 +229,6 @@ def run_steps(api, steps: list[Step], ledger: Ledger, cfg: dict, course_cfg: dic
 
     long_pl = ensure_playlist(api, ledger, course_cfg.get("playlist"))
     short_pl = ensure_playlist(api, ledger, course_cfg.get("shortsPlaylist"))
-    footer = cfg.get("shortsFooter", "")
     done = failed = 0
     failed_longs: set[str] = set()
     for s in steps:
@@ -243,10 +242,12 @@ def run_steps(api, steps: list[Step], ledger: Ledger, cfg: dict, course_cfg: dic
             entry = ledger.get(job.ledger_key) or {}
             just_uploaded = False
             if s.action == "upload":
-                if job.kind == "short" and job.source is not None:
+                if job.kind == "short":
                     long_entry = ledger.get(f"{job.ep_id}/long") or {}
-                    url = f"https://youtu.be/{long_entry['videoId']}" if long_entry.get("videoId") else None
-                    job.description = md.short_description(job.source, job.ep, job.long_title, footer, url)
+                    if long_entry.get("videoId"):
+                        job.description = md.with_long_link(
+                            job.description, f"https://youtu.be/{long_entry['videoId']}"
+                        )
                 body = video_body(job, cfg, publish, s.publish_at)
                 print(f"Uploading {job.label}: {job.file.name}")
                 video_id = api.upload_video(
@@ -374,17 +375,18 @@ def main(argv: list[str] | None = None) -> int:
     }
     jobs: list[md.Job] = []
     for ep in eps:
-        episode = md.load_episode(ROOT, a.course, ep)
-        if episode is None:
-            continue
-        jobs += md.build_jobs(
-            episode,
+        jobs += md.jobs_for_episode(
+            ROOT,
             a.course,
+            ep,
             out_dir,
             cfg.get("longFilePreference", ["4k", "1080"]),
             cfg.get("shortsFooter", ""),
             long_urls,
         )
+    from_upload = sorted({j.ep for j in jobs if j.origin == "upload.json"})
+    if from_upload:
+        print(f"Using upload.json for {len(from_upload)} episode(s); episode JSON for the rest.\n")
 
     if a.command == "rebuild-ledger":
         from yt.api import YouTube, authorize

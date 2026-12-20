@@ -7,11 +7,18 @@ calendar. Everything runs on your own PC with your own Google sign-in. Nothing u
 
 ## What it does
 
-- **Metadata:** read from the episode JSON (`episodes/`, `episodes-cpp/`, `episodes-python/`), the same
-  fields `scripts/publish_pack.py` uses. Long description = intro, chapters one per line, sign-off.
-  Short title = `<Short title> | C++ Programming EP 01 #Shorts`; Short description = caption, a link to
-  the full episode, footer, hashtags.
-- **Files:** `out/<epId>/<epId>-4k.mp4` (or `-1080.mp4`) and `out/<epId>/<epId>-S1.mp4` … `-S5.mp4`.
+- **Metadata:** one source of truth per episode, in this order:
+  1. `out/<epId>/upload.json` from the course's publish kit (`npm run cpp:publish` for C++, format in
+     `docs/cpp-bible/PUBLISH.md`). Used as written: YouTube-safe titles, unique Short titles, chapter
+     times from the real narration. The episode uploads only when its `status` is `ready`; otherwise
+     `plan` shows the reason (for example "missing real narration") and skips it.
+  2. Otherwise the episode JSON (`episodes/`, `episodes-cpp/`, `episodes-python/`), the same fields
+     `scripts/publish_pack.py` uses. Long description = intro, chapters one per line, sign-off. Short
+     title = `<Short title> | C++ Programming EP 01 #Shorts`. Chapter times are the planned ones.
+
+  Either way, once an episode's long video is up, each Short's "Full video" line becomes its link.
+- **Files:** the ones `upload.json` names, looked up in the same folder; without it
+  `out/<epId>/<epId>-4k.mp4` (or `-1080.mp4`) and `out/<epId>/<epId>-S1.mp4` … `-S5.mp4`.
   `epId` is `ep001` for C, `cpp-ep001`, `python-ep001`.
 - **Thumbnail (optional):** put `out/<epId>/<epId>-thumb.png` (or `.jpg`) next to the render. For a
   Short, `<epId>-S1-thumb.png`. No file means YouTube picks a frame.
@@ -68,6 +75,9 @@ While the consent screen is in **Testing**, Google ends the sign-in after 7 days
 ## Every time: after rendering
 
 ```powershell
+# 0. C++ only: make the upload files and thumbnails (npm run cpp:all already does this after each render).
+npm run cpp:publish -- 1 5
+
 # 1. See what would upload and when. No sign-in, nothing changes.
 npm run yt:plan -- --course cpp --eps 1-5
 
@@ -130,9 +140,11 @@ shows "Private (locked)" in Studio, Google has changed the rule again: stop and 
 
 ## Things to know
 
-- **Chapters use the planned timings** from the Bible, not the final audio. If narration ran longer, the
-  chapter times drift. Check one episode's chapters in Studio before a big batch.
-- There is no thumbnail composition in the repo yet; thumbnails are used only if you drop the PNG in.
+- **Chapters:** right only when the metadata comes from `upload.json` with real narration. Courses
+  without a publish kit yet (C, Python) fall back to the planned times from the Bible, which can drift
+  by up to a minute. Check one episode's chapters in Studio before a big batch of those.
+- **Thumbnails:** the C++ publish kit renders `cpp-epNNN-thumb.png`; for other courses, drop your own PNG
+  in as described above.
 - `plan` and the quick checks never touch the network:
   `npm run yt:test` runs them (they also check every episode's title, description and tags against
   YouTube's limits).

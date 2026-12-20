@@ -120,7 +120,9 @@ class ScheduleTests(unittest.TestCase):
             Pattern(["Funday"], ["18:00"], IST)
 
 
-class PlanAndRunTests(unittest.TestCase):
+class _Workspace(unittest.TestCase):
+    """Temp folder, the real config and an empty ledger."""
+
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         self.dir = Path(self.tmp.name)
@@ -148,6 +150,8 @@ class PlanAndRunTests(unittest.TestCase):
     def plan(self, eps: list[int], limit: int = 20, now: datetime = NOW, publish: str = "scheduled"):
         return yu.plan(self.jobs(eps), self.ledger, self.cfg, self.course_cfg, publish, limit, now, None)
 
+
+class PlanAndRunTests(_Workspace):
     def test_schedule_puts_shorts_after_their_long(self) -> None:
         steps = self.plan([1, 2])
         uploads = [s for s in steps if s.action == "upload"]
@@ -229,6 +233,94 @@ class PlanAndRunTests(unittest.TestCase):
         again = Ledger(self.ledger.path)
         self.assertEqual(again.last_scheduled("long"), datetime(2027, 1, 4, 12, 30, tzinfo=timezone.utc))
         self.assertEqual(json.loads(self.ledger.path.read_text())["version"], 1)
+
+
+def write_upload_json(out: Path, ep: int, status: str = "ready", **extra: object) -> dict:
+    """An upload.json in the publish kit's format (docs/cpp-bible/PUBLISH.md, schemaVersion 1)."""
+    eid = md.ep_id("cpp", ep)
+    fake_out(out, "cpp", ep)
+    title = f"Kit title with ‹‹ EP {ep:02d} | C++ Programming EP {ep:02d}"
+    upload = {
+        "schemaVersion": 1,
+        "course": "cpp",
+        "ep": ep,
+        "episodeId": eid,
+        "status": status,
+        "problems": [],
+        "missing": [] if status == "ready" else ["real narration (chapter times are still the planned ones)"],
+        "notes": [],
+        "chaptersFinal": status == "ready",
+        "long": {
+            "file": f"out/{eid}/{eid}-1080.mp4",
+            "thumbnail": f"out/{eid}/{eid}-thumb.png",
+            "title": title,
+            "description": "Intro.\n\n0:00 Intro\n0:21 Real chapter\n\nKeep coding, says Xecxec!\n\n#cpp #kodingkonkani",
+            "tags": ["c++", "koding konkani"],
+            "chapters": [{"t": "0:00", "seconds": 0, "label": "Intro"}],
+            "durationSec": 452.4,
+        },
+        "shorts": [
+            {
+                "id": f"S{i}",
+                "file": f"out/{eid}/{eid}-S{i}.mp4",
+                "exists": True,
+                "title": f"Pun and challenge: Kit {i} | C++ EP {ep:02d}",
+                "description": f"Caption.\n\nFull video: EP {ep:02d}, {title}\n\nKeep coding, says Xecxec!\n\n#cpp #shorts",
+                "tags": ["cpp", "shorts"],
+                "lengthSec": 30,
+                "linksToLongVideo": True,
+            }
+            for i in range(1, 6)
+        ],
+    }
+    upload.update(extra)
+    # The kit names the 1080 file; fake_out made a 4k one, so add the 1080 file too.
+    (out / eid / f"{eid}-1080.mp4").write_bytes(b"x")
+    (out / eid / "upload.json").write_text(json.dumps(upload), encoding="utf-8")
+    return upload
+
+
+class UploadFileTests(_Workspace):
+    def test_upload_json_wins_over_episode_json(self) -> None:
+        out = self.dir / "out"
+        write_upload_json(out, 1)
+        jobs = md.jobs_for_episode(ROOT, "cpp", 1, out, ["4k"], "footer")
+        self.assertTrue(all(j.origin == "upload.json" for j in jobs))
+        self.assertEqual(jobs[0].title, "Kit title with ‹‹ EP 01 | C++ Programming EP 01")
+        self.assertEqual(jobs[0].file.name, "cpp-ep001-1080.mp4")  # the file the kit named
+        self.assertIn("0:21 Real chapter", jobs[0].description)
+        self.assertEqual(jobs[1].title, "Pun and challenge: Kit 1 | C++ EP 01")
+        self.assertEqual([j.problems for j in jobs], [[]] * 6)
+
+    def test_not_ready_upload_json_blocks_the_episode(self) -> None:
+        out = self.dir / "out"
+        write_upload_json(out, 2, status="incomplete")
+        jobs = md.jobs_for_episode(ROOT, "cpp", 2, out, ["4k"], "")
+        steps = yu.plan(jobs, self.ledger, self.cfg, self.course_cfg, "scheduled", 20, NOW, None)
+        self.assertTrue(all(s.action == "skip" for s in steps))
+        self.assertIn("upload.json says incomplete: missing real narration", steps[0].note)
+
+    def test_wrong_schema_blocks(self) -> None:
+        out = self.dir / "out"
+        write_upload_json(out, 3, schemaVersion=2)
+        jobs = md.jobs_for_episode(ROOT, "cpp", 3, out, ["4k"], "")
+        self.assertIn("schemaVersion 2", jobs[0].problems[0])
+
+    def test_short_links_to_uploaded_long(self) -> None:
+        out = self.dir / "out"
+        write_upload_json(out, 1)
+        jobs = md.jobs_for_episode(ROOT, "cpp", 1, out, ["4k"], "")
+        steps = yu.plan(jobs, self.ledger, self.cfg, self.course_cfg, "scheduled", 20, NOW, None)
+        api = FakeApi()
+        yu.run_steps(api, steps, self.ledger, self.cfg, self.course_cfg, "scheduled")
+        short_desc = api.uploads[1]["body"]["snippet"]["description"]
+        self.assertIn("Full video: https://youtu.be/vid1", short_desc)
+        self.assertNotIn("Full video: EP 01", short_desc)
+        self.assertEqual(api.uploads[0]["body"]["snippet"]["title"], jobs[0].title)
+
+    def test_falls_back_to_episode_json(self) -> None:
+        jobs = md.jobs_for_episode(ROOT, "cpp", 4, self.dir / "none", ["4k"], "")
+        self.assertTrue(jobs and all(j.origin == "episode JSON" for j in jobs))
 
 
 class ParseTests(unittest.TestCase):
