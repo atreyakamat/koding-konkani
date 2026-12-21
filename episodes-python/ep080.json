@@ -2,7 +2,7 @@
   "ep": 80,
   "title": "Testing your code (assert, unittest, pytest)",
   "module": 8,
-  "lengthSec": 326,
+  "lengthSec": 392,
   "colours": {
     "bg": "#D9C9FF",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Testing: assert, unittest and pytest for Beginners | Python Programming EP 80",
-    "description": "In this episode you will check code with assert, write a small unittest test case and know what a pytest test looks like, with Xecxec the crab. 0:00 Intro · 0:15 Check before you ship · 0:57 assert · 1:40 Green tick, red cross · 2:21 Second program · 3:33 Recap · 4:03 Bug of the Day · 4:51 Challenge · 5:11 Next episode",
+    "description": "In this episode you will check code with assert, write a small unittest test case and know what a pytest test looks like, with Xecxec the crab. 0:00 Intro · 0:15 Check before you ship · 1:10 assert · 2:06 Green tick, red cross · 2:55 Second program · 4:27 Recap · 4:57 Bug of the Day · 5:49 Challenge · 6:17 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Check before you ship"
       },
       {
-        "t": "0:57",
+        "t": "1:10",
         "label": "assert"
       },
       {
-        "t": "1:40",
+        "t": "2:06",
         "label": "Green tick, red cross"
       },
       {
-        "t": "2:21",
+        "t": "2:55",
         "label": "Second program"
       },
       {
-        "t": "3:33",
+        "t": "4:27",
         "label": "Recap"
       },
       {
-        "t": "4:03",
+        "t": "4:57",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:51",
+        "t": "5:49",
         "label": "Challenge"
       },
       {
-        "t": "5:11",
+        "t": "6:17",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 42,
+      "lengthSec": 55,
       "onScreen": "\"Check before you ship\": three numbered lines (1. assert stops the program if a claim is false; 2. unittest groups checks into test methods; 3. pytest needs only plain functions and assert) and an analogy card: a quality stamp on every function: tick if it behaves, cross if it does not, before it reaches the customer",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A test is code that checks your code. The simplest tool is assert. Write assert, then a claim. If the claim is False, Python raises an AssertionError. The unittest module in the standard library groups checks into a class, with methods whose names start with test. Another tool, pytest, needs only plain functions and assert, and is very popular. Think of a quality stamp on every function. Tick if it behaves, cross if it does not.",
+      "narration": "A test is code that checks your code. The simplest tool is assert. Write assert, then a claim. If the claim is False, Python raises an AssertionError. The unittest module in the standard library groups checks into a class, with methods whose names start with test. Another tool, pytest, needs only plain functions and assert, and is very popular. Think of a quality stamp on every function. Tick if it behaves, cross if it does not. Write tests for the cases that matter. A normal value, an edge value, and a value that should fail. Three small tests catch most bugs.",
       "props": {
         "lines": [
           "assert stops the program if a claim is false",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 57,
-      "lengthSec": 43,
+      "startSec": 70,
+      "lengthSec": 56,
       "onScreen": "asserts.py: claims that must be true",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A small function. [HL 2] True when the number is even. [HL 4] Assert that four is even. It is, so nothing happens. [HL 5] Assert that seven is not even. Also fine. [HL 6] All good. [HL 7] Now a claim that is false. [HL 8] Assert, a claim, and an optional message. Three is not even, so this raises. [HL 9] We catch the assertion error. [HL 10] And print the message. Failed, three should be even question mark. Normally you do not catch it. The program stops, and shows you where.",
+      "narration": "[HL 1] A small function. [HL 2] True when the number is even. [HL 4] Assert that four is even. It is, so nothing happens. [HL 5] Assert that seven is not even. Also fine. [HL 6] All good. [HL 7] Now a claim that is false. [HL 8] Assert, a claim, and an optional message. Three is not even, so this raises. [HL 9] We catch the assertion error. [HL 10] And print the message. Failed, three should be even question mark. Normally you do not catch it. The program stops, and shows you where. Notice that a passing assert prints nothing at all. Silence means success. Only a failing claim makes noise, and that noise points at the exact line.",
       "code": {
         "file": "asserts.py",
         "source": "def is_even(n):\n    return n % 2 == 0\n\nassert is_even(4)\nassert not is_even(7)\nprint(\"all good\")\ntry:\n    assert is_even(3), \"3 should be even?\"\nexcept AssertionError as e:\n    print(\"failed:\", e)",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 100,
-      "lengthSec": 41,
+      "startSec": 126,
+      "lengthSec": 49,
       "onScreen": "A row of test cards; passing ones get a green tick, a failing one gets a red cross and a message",
       "animation": "Test cards flip one by one; green ticks pop on most, one red cross with a message bubble appears",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the idea of a test run. Each test is a small card with a claim. The runner flips every card. If the claim is true, it gets a green tick. If not, a red cross, and the message. After every change to your code, you run all the cards again, in a second. If something that worked yesterday breaks today, you see a red cross at once, before your users do.",
+      "narration": "Here is the idea of a test run. Each test is a small card with a claim. The runner flips every card. If the claim is true, it gets a green tick. If not, a red cross, and the message. After every change to your code, you run all the cards again, in a second. If something that worked yesterday breaks today, you see a red cross at once, before your users do. Run your tests after every change. The faster they run, the more often you run them.",
       "props": {
         "lines": [
           "Here is the idea of a test run.",
@@ -271,14 +271,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 141,
-      "lengthSec": 52,
+      "startSec": 175,
+      "lengthSec": 65,
       "onScreen": "test_add.py: a test case with three test methods",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] We need io. [HL 2] And unittest. [HL 4] The function under test. [HL 7] A test case class, built on unittest dot TestCase. [HL 8] Every test method name starts with test. [HL 9] Assert equal compares the two values. Two plus three is five. [HL 11] A second test. [HL 12] Minus one plus one is zero. [HL 14] A third test. [HL 15] It even works on text. [HL 17] Load every test in the class. [HL 18] Run them, with the report sent to a string, to keep this screen tidy. [HL 19] Three tests ran, and all passed. True. The pytest version, shown on screen, is even shorter. A plain function, and a plain assert.",
+      "narration": "[HL 1] We need io. [HL 2] And unittest. [HL 4] The function under test. [HL 7] A test case class, built on unittest dot TestCase. [HL 8] Every test method name starts with test. [HL 9] Assert equal compares the two values. Two plus three is five. [HL 11] A second test. [HL 12] Minus one plus one is zero. [HL 14] A third test. [HL 15] It even works on text. [HL 17] Load every test in the class. [HL 18] Run them, with the report sent to a string, to keep this screen tidy. [HL 19] Three tests ran, and all passed. True. The pytest version, shown on screen, is even shorter. A plain function, and a plain assert. Each test method checks one thing and has a clear name. When a test fails, its name tells you what broke before you read any code.",
       "code": {
         "file": "test_add.py",
         "source": "import io\nimport unittest\n\ndef add(a, b):\n    return a + b\n\nclass TestAdd(unittest.TestCase):\n    def test_small(self):\n        self.assertEqual(add(2, 3), 5)\n\n    def test_negative(self):\n        self.assertEqual(add(-1, 1), 0)\n\n    def test_text(self):\n        self.assertEqual(add(\"a\", \"b\"), \"ab\")\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(TestAdd)\nresult = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(result.testsRun, result.wasSuccessful())",
@@ -293,15 +293,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 193,
-      "lengthSec": 20,
+      "startSec": 240,
+      "lengthSec": 27,
       "onScreen": "Terminal: python test_add.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as test_add dot py. In the terminal, type python, space, test_add dot py. all good, failed: 3 should be even?. Then 3 True.",
+      "narration": "Save the file as test_add dot py. In the terminal, type python, space, test_add dot py. All good. Then failed, three should be even. Then three tests ran, and True. Change add to return a minus b, run the tests, and see them fail.",
       "props": {
         "lines": [
           {
@@ -318,7 +318,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 213,
+      "startSec": 267,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -339,15 +339,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 243,
-      "lengthSec": 40,
+      "startSec": 297,
+      "lengthSec": 44,
       "onScreen": "BUG OF THE DAY: assert on floats",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We assert that point one plus point two equals point three. It fails. Assertion error, with no message. Computers store decimals as tiny approximations, and the sum is point three, followed by a long tail ending in four. Compare floats with math dot is close instead. It allows a tiny difference.",
+      "narration": "Bug of the Day. We assert that point one plus point two equals point three. It fails. Assertion error, with no message. Computers store decimals as tiny approximations, and the sum is point three, followed by a long tail ending in four. Compare floats with math dot is close instead. It allows a tiny difference. Never test floats with double equals. Is close from the math module compares with a small tolerance. Pytest offers a similar helper called approx.",
       "props": {
         "wrongCode": "assert 0.1 + 0.2 == 0.3",
         "fixedCode": "import math\n\nassert math.isclose(0.1 + 0.2, 0.3)\nprint(\"ok\")",
@@ -374,7 +374,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 283,
+      "startSec": 341,
       "lengthSec": 8,
       "onScreen": "Why did the test pass the interview? It always checked its assertions.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -386,19 +386,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 291,
-      "lengthSec": 20,
+      "startSec": 349,
+      "lengthSec": 28,
       "onScreen": "Task card: test your own function",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Write a function double of n and an assert for double of 4 that proves it returns 8. Then write a unittest version. Comment your answer below."
+      "narration": "Your challenge. Write a function double of n and an assert for double of 4 that proves it returns 8. Then write a unittest version. Hint: write assert double of four equals equals eight, then put the same check in a test method. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 311,
+      "startSec": 377,
       "lengthSec": 15,
       "onScreen": "Next: EP 81 · Dates and times",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

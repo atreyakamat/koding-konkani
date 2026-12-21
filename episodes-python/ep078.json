@@ -2,7 +2,7 @@
   "ep": 78,
   "title": "Context managers",
   "module": 8,
-  "lengthSec": 325,
+  "lengthSec": 388,
   "colours": {
     "bg": "#D9C9FF",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Context Managers and the with Statement | Python Programming EP 78",
-    "description": "In this episode you will explain what with really does, write __enter__ and __exit__ and use contextlib.contextmanager, with Xecxec the crab. 0:00 Intro · 0:15 Set up and tidy up · 1:06 Enter and exit · 1:47 Door in, door out · 2:22 Second program · 3:28 Recap · 4:02 Bug of the Day · 4:50 Challenge · 5:10 Next episode",
+    "description": "In this episode you will explain what with really does, write __enter__ and __exit__ and use contextlib.contextmanager, with Xecxec the crab. 0:00 Intro · 0:15 Set up and tidy up · 1:20 Enter and exit · 2:15 Door in, door out · 3:00 Second program · 4:27 Recap · 5:01 Bug of the Day · 5:50 Challenge · 6:13 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Set up and tidy up"
       },
       {
-        "t": "1:06",
+        "t": "1:20",
         "label": "Enter and exit"
       },
       {
-        "t": "1:47",
+        "t": "2:15",
         "label": "Door in, door out"
       },
       {
-        "t": "2:22",
+        "t": "3:00",
         "label": "Second program"
       },
       {
-        "t": "3:28",
+        "t": "4:27",
         "label": "Recap"
       },
       {
-        "t": "4:02",
+        "t": "5:01",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:50",
+        "t": "5:50",
         "label": "Challenge"
       },
       {
-        "t": "5:10",
+        "t": "6:13",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 51,
+      "lengthSec": 65,
       "onScreen": "\"Set up and tidy up\": three numbered lines (1. __enter__ runs when the with block starts; 2. __exit__ runs when the block ends, even on error; 3. @contextmanager makes one from a generator) and an analogy card: a hotel room: the key card opens the door on the way in, and the room is cleaned on the way out, whatever happened inside",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A with statement guarantees a cleanup. Behind it, Python calls two special methods. Dunder enter runs at the start, and its return value is tied to the name after as. Dunder exit runs at the end, even if an error happened inside. If exit returns True, the error is swallowed. If it returns False, the error continues. The contextlib module offers a shortcut, with a generator and one yield. Think of a hotel room. The key card opens the door on the way in, and the room is cleaned on the way out.",
+      "narration": "A with statement guarantees a cleanup. Behind it, Python calls two special methods. Dunder enter runs at the start, and its return value is tied to the name after as. Dunder exit runs at the end, even if an error happened inside. If exit returns True, the error is swallowed. If it returns False, the error continues. The contextlib module offers a shortcut, with a generator and one yield. Think of a hotel room. The key card opens the door on the way in, and the room is cleaned on the way out. Use a context manager whenever something must be undone. Open and close, lock and unlock, start and stop a timer. The with statement makes the second step automatic.",
       "props": {
         "lines": [
           "__enter__ runs when the with block starts",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 66,
-      "lengthSec": 41,
+      "startSec": 80,
+      "lengthSec": 55,
       "onScreen": "section.py: a class that prints when it starts and ends",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A Section class. [HL 2] Init stores a name. [HL 5] Dunder enter runs when the with block starts. [HL 6] It prints enter. [HL 7] And returns self, which is tied to the name after as. [HL 9] Dunder exit runs when the block ends. The three extra values describe any error. [HL 10] It prints exit. [HL 11] False means, do not hide any error. [HL 13] The with statement. Enter runs first. [HL 14] Then the block, inside A. Then exit runs. [HL 15] And the program goes on. After.",
+      "narration": "[HL 1] A Section class. [HL 2] Init stores a name. [HL 5] Dunder enter runs when the with block starts. [HL 6] It prints enter. [HL 7] And returns self, which is tied to the name after as. [HL 9] Dunder exit runs when the block ends. The three extra values describe any error. [HL 10] It prints exit. [HL 11] False means, do not hide any error. [HL 13] The with statement. Enter runs first. [HL 14] Then the block, inside A. Then exit runs. [HL 15] And the program goes on. After. Notice that exit receives three values about any error. Here they are all None, because the block ran without an error. If an error happens, they describe it.",
       "code": {
         "file": "section.py",
         "source": "class Section:\n    def __init__(self, name):\n        self.name = name\n\n    def __enter__(self):\n        print(\"enter\", self.name)\n        return self\n\n    def __exit__(self, exc_type, exc, tb):\n        print(\"exit\", self.name)\n        return False\n\nwith Section(\"A\") as s:\n    print(\"inside\", s.name)\nprint(\"after\")",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 107,
-      "lengthSec": 35,
+      "startSec": 135,
+      "lengthSec": 45,
       "onScreen": "A room with an entry door that rings a bell and an exit door that cleans the room, even when a red error arrow appears inside",
       "animation": "A room with two doors; a bell rings at the entry door, a cleaner at the exit door; a red lightning arrow inside still ends at the exit door",
       "sfx": [],
-      "narration": "Here is the picture. The with statement walks through the entry door, which calls enter. Your block runs inside the room. When the block ends, normal or with an error, Python always walks through the exit door, and calls exit. That is why with is trusted for files. Even if the code inside crashes, the file is closed on the way out.",
+      "narration": "Here is the picture. The with statement walks through the entry door, which calls enter. Your block runs inside the room. When the block ends, normal or with an error, Python always walks through the exit door, and calls exit. That is why with is trusted for files. Even if the code inside crashes, the file is closed on the way out. Put every cleanup step in exit or after the yield. Then no early return or error can skip it.",
       "props": {
         "lines": [
           "Here is the picture.",
@@ -283,14 +283,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 142,
-      "lengthSec": 45,
+      "startSec": 180,
+      "lengthSec": 59,
       "onScreen": "tag.py: a generator with one yield does the same job",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] Import the shortcut. [HL 3] The decorator turns a generator into a context manager. [HL 4] A function named tag. [HL 5] Everything before the yield is the enter part. [HL 6] Try. [HL 7] The yield marks the block of the with statement. [HL 8] Finally, [HL 9] runs on the way out, even after an error. [HL 11] The first with. [HL 12] The bold text, between the tags. [HL 13] Now a block that fails. [HL 14] The tags still open. [HL 15] The error is raised inside. [HL 16] The closing tag still prints, and the error continues. [HL 17] Where we catch it. Caught oops.",
+      "narration": "[HL 1] Import the shortcut. [HL 3] The decorator turns a generator into a context manager. [HL 4] A function named tag. [HL 5] Everything before the yield is the enter part. [HL 6] Try. [HL 7] The yield marks the block of the with statement. [HL 8] Finally, [HL 9] runs on the way out, even after an error. [HL 11] The first with. [HL 12] The bold text, between the tags. [HL 13] Now a block that fails. [HL 14] The tags still open. [HL 15] The error is raised inside. [HL 16] The closing tag still prints, and the error continues. [HL 17] Where we catch it. Caught oops. The try and finally around the yield is important. Without finally, an error inside the block skips the closing tag. With it, the closing tag always prints.",
       "code": {
         "file": "tag.py",
         "source": "from contextlib import contextmanager\n\n@contextmanager\ndef tag(name):\n    print(\"<\" + name + \">\")\n    try:\n        yield\n    finally:\n        print(\"</\" + name + \">\")\n\nwith tag(\"b\"):\n    print(\"bold text\")\ntry:\n    with tag(\"i\"):\n        raise ValueError(\"oops\")\nexcept ValueError as e:\n    print(\"caught\", e)",
@@ -305,15 +305,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 187,
-      "lengthSec": 21,
+      "startSec": 239,
+      "lengthSec": 28,
       "onScreen": "Terminal: python tag.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as tag dot py. In the terminal, type python, space, tag dot py. Enter A, inside A, exit A, after. Then the bold tags, then the italic tags, and caught oops.",
+      "narration": "Save the file as tag dot py. In the terminal, type python, space, tag dot py. Enter A, inside A, exit A, after. Then the bold tags, then the italic tags, and caught oops. Nest one tag inside another, and the tags close in the opposite order.",
       "props": {
         "lines": [
           {
@@ -350,7 +350,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 208,
+      "startSec": 267,
       "lengthSec": 34,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -371,15 +371,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 242,
-      "lengthSec": 40,
+      "startSec": 301,
+      "lengthSec": 41,
       "onScreen": "BUG OF THE DAY: __exit__ swallows the error",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. The block divides by zero. But our exit returns True. That tells Python, I handled it. The error vanishes, and the program prints finished. A real bug is now invisible. Return False, or nothing at all, and the error continues up to where you can catch it.",
+      "narration": "Bug of the Day. The block divides by zero. But our exit returns True. That tells Python, I handled it. The error vanishes, and the program prints finished. A real bug is now invisible. Return False, or nothing at all, and the error continues up to where you can catch it. Return True from exit only when you truly handle the error. In almost every case, letting the error continue is the right choice.",
       "props": {
         "wrongCode": "class Quiet:\n    def __enter__(self):\n        return self\n\n    def __exit__(self, exc_type, exc, tb):\n        return True\n\nwith Quiet():\n    1 / 0\nprint(\"finished\")",
         "fixedCode": "class Quiet:\n    def __enter__(self):\n        return self\n\n    def __exit__(self, exc_type, exc, tb):\n        return False\n\ntry:\n    with Quiet():\n        1 / 0\nexcept ZeroDivisionError:\n    print(\"error visible\")\nprint(\"finished\")",
@@ -404,7 +404,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 282,
+      "startSec": 342,
       "lengthSec": 8,
       "onScreen": "Why did the context manager never forget anything? It always cleaned up after itself.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -416,19 +416,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 290,
-      "lengthSec": 20,
+      "startSec": 350,
+      "lengthSec": 23,
       "onScreen": "Task card: time a block",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Write a context manager class Banner that prints a line of dashes on enter, and another on exit. Comment your answer below."
+      "narration": "Your challenge. Write a context manager class Banner that prints a line of dashes on enter, and another on exit. Hint: print the dashes in enter and in exit, and return self from enter. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 310,
+      "startSec": 373,
       "lengthSec": 15,
       "onScreen": "Next: EP 79 · Type hints and dataclasses",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

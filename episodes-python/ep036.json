@@ -2,7 +2,7 @@
   "ep": 36,
   "title": "Nested data",
   "module": 4,
-  "lengthSec": 299,
+  "lengthSec": 337,
   "colours": {
     "bg": "#FFE58A",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Nested Data: Dicts of Lists and Lists of Dicts | Python Programming EP 36",
-    "description": "In this episode you will put lists inside dictionaries and dictionaries inside lists, read deep values with chained brackets and build records as a list of dictionaries, with Xecxec the crab. 0:00 Intro · 0:15 Containers inside containers · 0:52 A dictionary of lists · 1:32 Objects pointing at objects · 2:04 Second program · 3:04 Recap · 3:36 Bug of the Day · 4:24 Challenge · 4:44 Next episode",
+    "description": "In this episode you will put lists inside dictionaries and dictionaries inside lists, read deep values with chained brackets and build records as a list of dictionaries, with Xecxec the crab. 0:00 Intro · 0:15 Containers inside containers · 1:07 A dictionary of lists · 1:50 Objects pointing at objects · 2:29 Second program · 3:38 Recap · 4:10 Bug of the Day · 5:01 Challenge · 5:22 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Containers inside containers"
       },
       {
-        "t": "0:52",
+        "t": "1:07",
         "label": "A dictionary of lists"
       },
       {
-        "t": "1:32",
+        "t": "1:50",
         "label": "Objects pointing at objects"
       },
       {
-        "t": "2:04",
+        "t": "2:29",
         "label": "Second program"
       },
       {
-        "t": "3:04",
+        "t": "3:38",
         "label": "Recap"
       },
       {
-        "t": "3:36",
+        "t": "4:10",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:24",
+        "t": "5:01",
         "label": "Challenge"
       },
       {
-        "t": "4:44",
+        "t": "5:22",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 37,
+      "lengthSec": 52,
       "onScreen": "\"Containers inside containers\": three numbered lines (1. A dict value can be a list or another dict; 2. A list item can be a dict; 3. Chain the brackets from the outside in) and an analogy card: a restaurant menu: the menu has sections, each section has dishes, and each dish has a price",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Containers can hold containers. A dictionary value can be a list, or another dictionary. A list item can be a dictionary. Think of a restaurant menu. The menu has sections. Each section has dishes. Each dish has a price. To read deep values, chain the brackets from the outside in. Menu, bracket mains, bracket one. This shape is exactly what JSON files and web data use.",
+      "narration": "Containers can hold containers. A dictionary value can be a list, or another dictionary. A list item can be a dictionary. Think of a restaurant menu. The menu has sections. Each section has dishes. Each dish has a price. To read deep values, chain the brackets from the outside in. Menu, bracket mains, bracket one. This shape is exactly what JSON files and web data use. Draw the shape of nested data before you read it. Write the outer type, then what is inside it. A list of dictionaries is the most common shape you meet.",
       "props": {
         "lines": [
           "A dict value can be a list or another dict",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 52,
-      "lengthSec": 40,
+      "startSec": 67,
+      "lengthSec": 43,
       "onScreen": "menu.py: sections of a menu, each with a list of dishes",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A dictionary. Each key is a section, and each value is a list of dishes. [HL 2] Menu bracket mains gives the whole list. [HL 3] Add another bracket, and you pick one dish. Index one, xacuti. [HL 4] Add a new section with a list of one dish. [HL 5] The dictionary now has three sections.",
+      "narration": "[HL 1] A dictionary. Each key is a section, and each value is a list of dishes. [HL 2] Menu bracket mains gives the whole list. [HL 3] Add another bracket, and you pick one dish. Index one, xacuti. [HL 4] Add a new section with a list of one dish. [HL 5] The dictionary now has three sections. Read line three from left to right. First the key mains, which gives a list. Then index one, which gives a string. Each bracket opens one more level.",
       "code": {
         "file": "menu.py",
         "source": "menu = {\"starters\": [\"fish fry\", \"bhaji\"], \"mains\": [\"fish curry\", \"xacuti\"]}\nprint(menu[\"mains\"])\nprint(menu[\"mains\"][1])\nmenu[\"desserts\"] = [\"bebinca\"]\nprint(len(menu))",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 92,
-      "lengthSec": 32,
+      "startSec": 110,
+      "lengthSec": 39,
       "onScreen": "The name menu tied to a dict whose values are lists",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the picture. One name, menu, tied to one dictionary. Each value in that dictionary is an arrow to a list object. And each list holds arrows to string objects. Nested data is just arrows that point at other objects. To read a deep value, you follow the arrows, one bracket at a time.",
+      "narration": "Here is the picture. One name, menu, tied to one dictionary. Each value in that dictionary is an arrow to a list object. And each list holds arrows to string objects. Nested data is just arrows that point at other objects. To read a deep value, you follow the arrows, one bracket at a time. Because the inner lists are objects, you can change one dish without touching the dictionary.",
       "memory": {
         "frames": [
           {
@@ -167,14 +167,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 124,
-      "lengthSec": 40,
+      "startSec": 149,
+      "lengthSec": 46,
       "onScreen": "students.py: each student is one record",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A list with two items, and each item is a dictionary. Each dictionary is one student record. [HL 2] Loop over the list. Each round, s is one dictionary. [HL 3] Pick its name and marks by key. Asha, eighty eight. Ravi, ninety two. [HL 4] Or reach in directly. Index one is the second student. Then the key name. Ravi.",
+      "narration": "[HL 1] A list with two items, and each item is a dictionary. Each dictionary is one student record. [HL 2] Loop over the list. Each round, s is one dictionary. [HL 3] Pick its name and marks by key. Asha, eighty eight. Ravi, ninety two. [HL 4] Or reach in directly. Index one is the second student. Then the key name. Ravi. A list of dictionaries works like a small table. Each dictionary is a row, and each key is a column. Many web services send data in exactly this shape.",
       "code": {
         "file": "students.py",
         "source": "students = [{\"name\": \"Asha\", \"marks\": 88}, {\"name\": \"Ravi\", \"marks\": 92}]\nfor s in students:\n    print(s[\"name\"], s[\"marks\"])\nprint(students[1][\"name\"])",
@@ -189,15 +189,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 164,
-      "lengthSec": 20,
+      "startSec": 195,
+      "lengthSec": 23,
       "onScreen": "Terminal: python students.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as students dot py. In the terminal, type python, space, students dot py. Asha eighty eight. Ravi ninety two. Then Ravi again.",
+      "narration": "Save the file as students dot py. In the terminal, type python, space, students dot py. Asha eighty eight. Ravi ninety two. Then Ravi again. Add a third student to the list, and the loop prints three lines.",
       "props": {
         "lines": [
           {
@@ -222,7 +222,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 184,
+      "startSec": 218,
       "lengthSec": 32,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -243,15 +243,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 216,
-      "lengthSec": 40,
+      "startSec": 250,
+      "lengthSec": 43,
       "onScreen": "BUG OF THE DAY: a missing key deep inside",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We reach for the first drink, but there is no drinks section. Python says, key error, drinks. The error happens at the first bracket, before the index is even tried. Read with get and a default empty list, then check the list is not empty, before you go deeper.",
+      "narration": "Bug of the Day. We reach for the first drink, but there is no drinks section. Python says, key error, drinks. The error happens at the first bracket, before the index is even tried. Read with get and a default empty list, then check the list is not empty, before you go deeper. Deep data needs careful reading. Check each level before you go one step deeper. Or print the whole structure first, and look at its shape.",
       "props": {
         "wrongCode": "menu = {\"starters\": [\"fish fry\"], \"mains\": [\"fish curry\"]}\nprint(menu[\"drinks\"][0])",
         "fixedCode": "menu = {\"starters\": [\"fish fry\"], \"mains\": [\"fish curry\"]}\ndrinks = menu.get(\"drinks\", [])\nif drinks:\n    print(drinks[0])\nelse:\n    print(\"No drinks listed\")",
@@ -278,7 +278,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 256,
+      "startSec": 293,
       "lengthSec": 8,
       "onScreen": "Why did the data feel so deep? It had layers upon layers.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -290,19 +290,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 264,
-      "lengthSec": 20,
+      "startSec": 301,
+      "lengthSec": 21,
       "onScreen": "Task card: read a score from a nested dictionary",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Given data equals a dictionary with asha, holding a dictionary with maths 80, science 90, print Asha's science mark. Comment your answer below."
+      "narration": "Your challenge. Given data equals a dictionary with asha, holding a dictionary with maths 80, science 90, print Asha's science mark. Hint: use the key asha, then the key science. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 284,
+      "startSec": 322,
       "lengthSec": 15,
       "onScreen": "Next: EP 37 · List comprehensions",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

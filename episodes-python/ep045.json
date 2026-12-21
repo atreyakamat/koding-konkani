@@ -2,7 +2,7 @@
   "ep": 45,
   "title": "Scope: local vs global",
   "module": 5,
-  "lengthSec": 297,
+  "lengthSec": 330,
   "colours": {
     "bg": "#D9C9FF",
     "accent": "#FF6F59"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Scope: Local vs Global Variables | Python Programming EP 45",
-    "description": "In this episode you will tell a local name from a global name, see that a function can read but not rebind a global and use global only when needed, with Xecxec the crab. 0:00 Intro · 0:15 Where a name lives · 0:54 Two names, one spelling · 1:34 The global name is untouched · 2:04 Second program · 3:04 Recap · 3:34 Bug of the Day · 4:22 Challenge · 4:42 Next episode",
+    "description": "In this episode you will tell a local name from a global name, see that a function can read but not rebind a global and use global only when needed, with Xecxec the crab. 0:00 Intro · 0:15 Where a name lives · 1:09 Two names, one spelling · 1:50 The global name is untouched · 2:29 Second program · 3:29 Recap · 3:59 Bug of the Day · 4:53 Challenge · 5:15 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Where a name lives"
       },
       {
-        "t": "0:54",
+        "t": "1:09",
         "label": "Two names, one spelling"
       },
       {
-        "t": "1:34",
+        "t": "1:50",
         "label": "The global name is untouched"
       },
       {
-        "t": "2:04",
+        "t": "2:29",
         "label": "Second program"
       },
       {
-        "t": "3:04",
+        "t": "3:29",
         "label": "Recap"
       },
       {
-        "t": "3:34",
+        "t": "3:59",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:22",
+        "t": "4:53",
         "label": "Challenge"
       },
       {
-        "t": "4:42",
+        "t": "5:15",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 39,
+      "lengthSec": 54,
       "onScreen": "\"Where a name lives\": three numbered lines (1. A name made inside a function is local to it; 2. Python looks local first, then global; 3. global lets a function rebind a global name) and an analogy card: a hotel: names inside a room are private, names in the lobby are shared by everyone",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A name made inside a function is local. It exists only while the function runs. A name made outside is global. Python looks for a name locally first, then globally. Think of a hotel. Names inside a room are private. Names in the lobby are shared. A function can read a global name. But if it assigns to that name, Python makes a new local one, unless you say global.",
+      "narration": "A name made inside a function is local. It exists only while the function runs. A name made outside is global. Python looks for a name locally first, then globally. Think of a hotel. Names inside a room are private. Names in the lobby are shared. A function can read a global name. But if it assigns to that name, Python makes a new local one, unless you say global. Local names are a good thing. Two functions can each use a name like total, and they never clash. Each call gets its own fresh set of local names.",
       "props": {
         "lines": [
           "A name made inside a function is local to it",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 54,
-      "lengthSec": 40,
+      "startSec": 69,
+      "lengthSec": 41,
       "onScreen": "scope.py: an inner and an outer level",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A global name, level, tied to outer. [HL 2] A function. [HL 3] Inside, we assign level. This makes a brand new local name, which hides the global one. [HL 4] Prints inner. [HL 5] We call the function. [HL 6] Back outside, the global level was never touched. It still says outer. Same spelling, two different names, in two different rooms.",
+      "narration": "[HL 1] A global name, level, tied to outer. [HL 2] A function. [HL 3] Inside, we assign level. This makes a brand new local name, which hides the global one. [HL 4] Prints inner. [HL 5] We call the function. [HL 6] Back outside, the global level was never touched. It still says outer. Same spelling, two different names, in two different rooms. Notice that both names print, but they are different objects. The local level wins inside the function, because Python looks there first.",
       "code": {
         "file": "scope.py",
         "source": "level = \"outer\"\ndef show():\n    level = \"inner\"\n    print(level)\nshow()\nprint(level)",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 94,
-      "lengthSec": 30,
+      "startSec": 110,
+      "lengthSec": 39,
       "onScreen": "After the call, the global level is still tied to the string outer",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is what is left after the run. Only one name exists now, the global level, tied to the string outer. The local level lived inside the function, tied to inner. When the function finished, that local name disappeared. Nothing the function did to its own level changed the global one.",
+      "narration": "Here is what is left after the run. Only one name exists now, the global level, tied to the string outer. The local level lived inside the function, tied to inner. When the function finished, that local name disappeared. Nothing the function did to its own level changed the global one. Each call starts with no local names. So a function cannot remember a local value from its last call.",
       "memory": {
         "frames": [
           {
@@ -167,14 +167,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 124,
+      "startSec": 149,
       "lengthSec": 40,
       "onScreen": "global_demo.py: the global keyword lets a function change a global name",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A global counter. [HL 2] A function. [HL 3] The word global says, this name means the global one. [HL 4] Now the assignment changes the global count. [HL 5] First call. [HL 6] Second call. [TRACK count=2] [HL 7] The count is two. Use global sparingly. Passing values in and returning them out is usually cleaner.",
+      "narration": "[HL 1] A global counter. [HL 2] A function. [HL 3] The word global says, this name means the global one. [HL 4] Now the assignment changes the global count. [HL 5] First call. [HL 6] Second call. [TRACK count=2] [HL 7] The count is two. Use global sparingly. Passing values in and returning them out is usually cleaner. Global names make programs hard to follow, because any function can change them. A cleaner version of this program takes count as a parameter, and returns the new count.",
       "code": {
         "file": "global_demo.py",
         "source": "count = 0\ndef add_one():\n    global count\n    count = count + 1\nadd_one()\nadd_one()\nprint(count)",
@@ -189,7 +189,7 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 164,
+      "startSec": 189,
       "lengthSec": 20,
       "onScreen": "Terminal: python global_demo.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
@@ -197,7 +197,7 @@
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as global_demo dot py. In the terminal, type python, space, global_demo dot py. Two.",
+      "narration": "Save the file as global_demo dot py. In the terminal, type python, space, global_demo dot py. Two. Call add one a third time, and the count becomes three.",
       "props": {
         "lines": [
           {
@@ -214,7 +214,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 184,
+      "startSec": 209,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -235,15 +235,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 214,
-      "lengthSec": 40,
+      "startSec": 239,
+      "lengthSec": 46,
       "onScreen": "BUG OF THE DAY: using a global before assigning it",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We try to add one to the global count. Python says, unbound local error. Cannot access local variable count where it is not associated with a value. Because we assign count in the function, Python treats count as local everywhere in it. The local has no value yet. Declare global count first, and the line works.",
+      "narration": "Bug of the Day. We try to add one to the global count. Python says, unbound local error. Cannot access local variable count where it is not associated with a value. Because we assign count in the function, Python treats count as local everywhere in it. The local has no value yet. Declare global count first, and the line works. Python decides which names are local before the function runs. One assignment anywhere in the body makes that name local in the whole body.",
       "props": {
         "wrongCode": "count = 0\ndef add_one():\n    count = count + 1\nadd_one()",
         "fixedCode": "count = 0\ndef add_one():\n    global count\n    count = count + 1\nadd_one()\nprint(count)",
@@ -270,7 +270,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 254,
+      "startSec": 285,
       "lengthSec": 8,
       "onScreen": "Why did the local variable feel lonely? Nobody outside the function knew its name.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -282,19 +282,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 262,
-      "lengthSec": 20,
+      "startSec": 293,
+      "lengthSec": 22,
       "onScreen": "Task card: a counter with global",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Write a function bump that adds 10 to a global score. Call it twice and print the score. Comment your answer below."
+      "narration": "Your challenge. Write a function bump that adds 10 to a global score. Call it twice and print the score. Hint: write global score as the first line of the function body. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 282,
+      "startSec": 315,
       "lengthSec": 15,
       "onScreen": "Next: EP 46 · lambda, map and filter",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

@@ -2,7 +2,7 @@
   "ep": 27,
   "title": "Looping with enumerate and zip",
   "module": 3,
-  "lengthSec": 299,
+  "lengthSec": 345,
   "colours": {
     "bg": "#B8F2D0",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python enumerate and zip: Loop Like a Pro | Python Programming EP 27",
-    "description": "In this episode you will loop over a list directly, number items with enumerate and walk two lists together with zip, with Xecxec the crab. 0:00 Intro · 0:15 Better loops over lists · 0:54 Numbering items · 1:34 Two loop names · 2:06 Second program · 3:06 Recap · 3:36 Bug of the Day · 4:24 Challenge · 4:44 Next episode",
+    "description": "In this episode you will loop over a list directly, number items with enumerate and walk two lists together with zip, with Xecxec the crab. 0:00 Intro · 0:15 Better loops over lists · 1:09 Numbering items · 1:52 Two loop names · 2:32 Second program · 3:39 Recap · 4:09 Bug of the Day · 5:08 Challenge · 5:30 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Better loops over lists"
       },
       {
-        "t": "0:54",
+        "t": "1:09",
         "label": "Numbering items"
       },
       {
-        "t": "1:34",
+        "t": "1:52",
         "label": "Two loop names"
       },
       {
-        "t": "2:06",
+        "t": "2:32",
         "label": "Second program"
       },
       {
-        "t": "3:06",
+        "t": "3:39",
         "label": "Recap"
       },
       {
-        "t": "3:36",
+        "t": "4:09",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:24",
+        "t": "5:08",
         "label": "Challenge"
       },
       {
-        "t": "4:44",
+        "t": "5:30",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 39,
+      "lengthSec": 54,
       "onScreen": "\"Better loops over lists\": three numbered lines (1. for item in list visits every item; 2. enumerate adds a counter; 3. zip pairs up two lists) and an analogy card: a class register: each student has a roll number, and each roll number has a mark beside it",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "You can loop over a list directly. For item in the list. No index needed. When you also want the position, use enumerate. It gives you a counter and the item together. When you have two lists that go together, use zip. It pairs them up, one from each. Think of a class register. Each student has a roll number, and each roll number has a mark beside it.",
+      "narration": "You can loop over a list directly. For item in the list. No index needed. When you also want the position, use enumerate. It gives you a counter and the item together. When you have two lists that go together, use zip. It pairs them up, one from each. Think of a class register. Each student has a roll number, and each roll number has a mark beside it. These helpers keep your loops short and safe. You never count by hand, so you never count wrong. Python programmers rarely write range of len of a list. They use enumerate.",
       "props": {
         "lines": [
           "for item in list visits every item",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 54,
-      "lengthSec": 40,
+      "startSec": 69,
+      "lengthSec": 43,
       "onScreen": "enum.py: enumerate gives a counter and an item",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A list of three beaches. [HL 2] Enumerate hands us two things each round, a counter and an item. We tie them to i and beach. Start equals one makes the count begin at one, not zero. [HL 3] Print both. One, Baga. Two, Colva. Three, Anjuna.",
+      "narration": "[HL 1] A list of three beaches. [HL 2] Enumerate hands us two things each round, a counter and an item. We tie them to i and beach. Start equals one makes the count begin at one, not zero. [HL 3] Print both. One, Baga. Two, Colva. Three, Anjuna. Notice the two names after for, joined by a comma. Enumerate gives a pair, and Python unpacks it into i and beach. This is the same unpacking that we used to swap two names.",
       "code": {
         "file": "enum.py",
         "source": "beaches = [\"Baga\", \"Colva\", \"Anjuna\"]\nfor i, beach in enumerate(beaches, start=1):\n    print(i, beach)",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 94,
-      "lengthSec": 32,
+      "startSec": 112,
+      "lengthSec": 40,
       "onScreen": "After the loop, i tied to 3 and beach tied to the string Anjuna",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Look at the end state. After the loop, i is tied to the int three, and beach is tied to the string Anjuna. Both names were retied each round. The list itself was never touched. The beach name points to the same string that sits at the end of the list. No copy was made.",
+      "narration": "Look at the end state. After the loop, i is tied to the int three, and beach is tied to the string Anjuna. Both names were retied each round. The list itself was never touched. The beach name points to the same string that sits at the end of the list. No copy was made. Loops read the list one item at a time. They never copy it unless you ask.",
       "memory": {
         "frames": [
           {
@@ -189,14 +189,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 126,
-      "lengthSec": 40,
+      "startSec": 152,
+      "lengthSec": 43,
       "onScreen": "zip_demo.py: zip pairs a name with its mark",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A list of names. [HL 2] And a list of marks, in the same order. [HL 3] Zip pairs them up. Round one gives Asha and eighty eight. Round two gives Ravi and ninety two. [HL 4] Print a sentence for each pair. If the lists have different lengths, zip stops at the shorter one.",
+      "narration": "[HL 1] A list of names. [HL 2] And a list of marks, in the same order. [HL 3] Zip pairs them up. Round one gives Asha and eighty eight. Round two gives Ravi and ninety two. [HL 4] Print a sentence for each pair. If the lists have different lengths, zip stops at the shorter one. Zip can join three or more lists too. Each round gives one item from each list. Keep the lists in the same order, or the pairs do not match.",
       "code": {
         "file": "zip_demo.py",
         "source": "names = [\"Asha\", \"Ravi\"]\nmarks = [88, 92]\nfor name, mark in zip(names, marks):\n    print(name, \"scored\", mark)",
@@ -211,15 +211,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 166,
-      "lengthSec": 20,
+      "startSec": 195,
+      "lengthSec": 24,
       "onScreen": "Terminal: python zip_demo.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as zip_demo dot py. In the terminal, type python, space, zip_demo dot py. Asha scored eighty eight. Ravi scored ninety two.",
+      "narration": "Save the file as zip_demo dot py. In the terminal, type python, space, zip_demo dot py. Asha scored eighty eight. Ravi scored ninety two. Add a third name and a third mark, and the loop prints three lines.",
       "props": {
         "lines": [
           {
@@ -240,7 +240,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 186,
+      "startSec": 219,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -261,15 +261,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 216,
-      "lengthSec": 40,
+      "startSec": 249,
+      "lengthSec": 51,
       "onScreen": "BUG OF THE DAY: changing a list while looping",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We want to remove every even number. All four are even, so the list should be empty. But it prints four and eight. Why? When we remove an item, the rest shift left. The loop moves on and skips the next one. Never change a list while looping over it. Loop over a copy instead, and change the original.",
+      "narration": "Bug of the Day. We want to remove every even number. All four are even, so the list should be empty. But it prints four and eight. Why? When we remove an item, the rest shift left. The loop moves on and skips the next one. Never change a list while looping over it. Loop over a copy instead, and change the original. A copy is easy to make. A slice with nothing on either side of the colon copies the whole list. Loop over the copy, and remove items from the original.",
       "props": {
         "wrongCode": "nums = [2, 4, 6, 8]\nfor n in nums:\n    if n % 2 == 0:\n        nums.remove(n)\nprint(nums)",
         "fixedCode": "nums = [2, 4, 6, 8]\nfor n in nums.copy():\n    if n % 2 == 0:\n        nums.remove(n)\nprint(nums)",
@@ -294,7 +294,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 256,
+      "startSec": 300,
       "lengthSec": 8,
       "onScreen": "Why did the list love enumerate? It finally got a number of its own.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -306,19 +306,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 264,
-      "lengthSec": 20,
+      "startSec": 308,
+      "lengthSec": 22,
       "onScreen": "Task card: print a numbered list of foods",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Make a list of three foods, and print them numbered 1, 2, 3 using enumerate. Comment your answer below."
+      "narration": "Your challenge. Make a list of three foods, and print them numbered 1, 2, 3 using enumerate. Hint: use enumerate with start equals one, and print the number and the food. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 284,
+      "startSec": 330,
       "lengthSec": 15,
       "onScreen": "Next: EP 28 · Copying lists",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

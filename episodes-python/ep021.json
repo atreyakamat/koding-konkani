@@ -2,7 +2,7 @@
   "ep": 21,
   "title": "Loop patterns",
   "module": 2,
-  "lengthSec": 305,
+  "lengthSec": 362,
   "colours": {
     "bg": "#FFF4EC",
     "accent": "#FFB88A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Loop Patterns: Accumulator, Counter, Flag | Python Programming EP 21",
-    "description": "In this episode you will build a running total with an accumulator, count matching items with a counter and remember a result with a flag, with Xecxec the crab. 0:00 Intro · 0:15 Three loop patterns · 0:53 The accumulator · 1:33 The total grows by rebinding · 2:09 Second program · 3:09 Recap · 3:42 Bug of the Day · 4:30 Challenge · 4:50 Next episode",
+    "description": "In this episode you will build a running total with an accumulator, count matching items with a counter and remember a result with a flag, with Xecxec the crab. 0:00 Intro · 0:15 Three loop patterns · 1:08 The accumulator · 1:59 The total grows by rebinding · 2:45 Second program · 3:56 Recap · 4:29 Bug of the Day · 5:25 Challenge · 5:47 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Three loop patterns"
       },
       {
-        "t": "0:53",
+        "t": "1:08",
         "label": "The accumulator"
       },
       {
-        "t": "1:33",
+        "t": "1:59",
         "label": "The total grows by rebinding"
       },
       {
-        "t": "2:09",
+        "t": "2:45",
         "label": "Second program"
       },
       {
-        "t": "3:09",
+        "t": "3:56",
         "label": "Recap"
       },
       {
-        "t": "3:42",
+        "t": "4:29",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:30",
+        "t": "5:25",
         "label": "Challenge"
       },
       {
-        "t": "4:50",
+        "t": "5:47",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 38,
+      "lengthSec": 53,
       "onScreen": "\"Three loop patterns\": three numbered lines (1. Accumulator: add to a total each round; 2. Counter: add one when a test passes; 3. Flag: set True when something is found) and an analogy card: a shop till: the running total grows with every item, the counter counts items, and the flag lights up when a special item is scanned",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Three patterns appear again and again. The accumulator builds a running total, adding to it each round. The counter counts how many items pass a test. The flag starts as False, and becomes True if something special is found. Think of a shop till. The running total grows with each item. The counter counts the items. And a flag lights up if one special item is scanned.",
+      "narration": "Three patterns appear again and again. The accumulator builds a running total, adding to it each round. The counter counts how many items pass a test. The flag starts as False, and becomes True if something special is found. Think of a shop till. The running total grows with each item. The counter counts the items. And a flag lights up if one special item is scanned. When you write a new loop, ask which pattern it is. Am I adding, counting, or looking for something? The answer tells you which name to start before the loop.",
       "props": {
         "lines": [
           "Accumulator: add to a total each round",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 53,
-      "lengthSec": 40,
+      "startSec": 68,
+      "lengthSec": 51,
       "onScreen": "total.py: a running total of 1 to 5",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] Start the total at zero, before the loop. [HL 2] A loop over one to five. [HL 3] Each round adds n to the total. Total becomes total plus n. [HL 4] After the loop, print the final total. The key rule is that the starting line sits outside the loop. If it is inside the loop, the total resets every round.",
+      "narration": "[HL 1] Start the total at zero, before the loop. [HL 2] A loop over one to five. [HL 3] Each round adds n to the total. Total becomes total plus n. [HL 4] After the loop, print the final total. The key rule is that the starting line sits outside the loop. If it is inside the loop, the total resets every round. This total is the sum of one to five. You can check it by hand. One plus two plus three plus four plus five is fifteen. Always check the first version of a loop with small numbers.",
       "code": {
         "file": "total.py",
         "source": "total = 0\nfor n in range(1, 6):\n    total = total + n\nprint(\"Sum:\", total)",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 93,
-      "lengthSec": 36,
+      "startSec": 119,
+      "lengthSec": 46,
       "onScreen": "The name total tied to the int 15 after the loop",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the end state. Total is tied to the int fifteen. N is tied to five, the last value in the loop. During the loop, total moved from zero to one, three, six, ten, and fifteen. Each addition made a brand new int, and the tag total moved to it. The accumulator pattern is simply, make a new total from the old one.",
+      "narration": "Here is the end state. Total is tied to the int fifteen. N is tied to five, the last value in the loop. During the loop, total moved from zero to one, three, six, ten, and fifteen. Each addition made a brand new int, and the tag total moved to it. The accumulator pattern is simply, make a new total from the old one. This is why the starting line matters. The loop needs an old total to make the first new one.",
       "memory": {
         "frames": [
           {
@@ -189,14 +189,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 129,
-      "lengthSec": 40,
+      "startSec": 165,
+      "lengthSec": 48,
       "onScreen": "count_flag.py: count multiples of 3 in 1 to 20; flag if 15 is seen",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A counter, starting at zero. [HL 2] A flag, starting as False. [HL 3] A loop over one to twenty. [HL 4] If n divides by three with no remainder, [HL 5] the counter goes up by one. [HL 6] A second check. If n is fifteen, [HL 7] the flag turns to True. [TRACK found=True] Once True, it stays True. [HL 8] Six multiples of three. [HL 9] And the flag says, fifteen was seen.",
+      "narration": "[HL 1] A counter, starting at zero. [HL 2] A flag, starting as False. [HL 3] A loop over one to twenty. [HL 4] If n divides by three with no remainder, [HL 5] the counter goes up by one. [HL 6] A second check. If n is fifteen, [HL 7] the flag turns to True. [TRACK found=True] Once True, it stays True. [HL 8] Six multiples of three. [HL 9] And the flag says, fifteen was seen. Notice the two separate ifs. Both checks run in every round. With elif, the second check runs only when the first is False, and the flag can miss fifteen.",
       "code": {
         "file": "count_flag.py",
         "source": "count = 0\nfound = False\nfor n in range(1, 21):\n    if n % 3 == 0:\n        count = count + 1\n    if n == 15:\n        found = True\nprint(\"Multiples of 3:\", count)\nprint(\"Saw 15:\", found)",
@@ -211,15 +211,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 169,
-      "lengthSec": 20,
+      "startSec": 213,
+      "lengthSec": 23,
       "onScreen": "Terminal: python count_flag.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as count_flag dot py. In the terminal, type python, space, count_flag dot py. Multiples of three, six. Saw fifteen, True.",
+      "narration": "Save the file as count_flag dot py. In the terminal, type python, space, count_flag dot py. Multiples of three, six. Saw fifteen, True. Change the twenty one to thirty one. Now the counter finds ten multiples.",
       "props": {
         "lines": [
           {
@@ -240,7 +240,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 189,
+      "startSec": 236,
       "lengthSec": 33,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -261,15 +261,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 222,
-      "lengthSec": 40,
+      "startSec": 269,
+      "lengthSec": 48,
       "onScreen": "BUG OF THE DAY: resetting the total inside the loop",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We add one, two and three, and expect six. The program prints three. Why? The line total equals zero is inside the loop, so every round wipes the total clean. Only the last number is left. Move the starting line above the loop, and the total can grow. No error appears, so watch for this one.",
+      "narration": "Bug of the Day. We add one, two and three, and expect six. The program prints three. Why? The line total equals zero is inside the loop, so every round wipes the total clean. Only the last number is left. Move the starting line above the loop, and the total can grow. No error appears, so watch for this one. The fix is always the same. Ask which lines run once, and which lines run every round. Start values run once, so they go above the loop.",
       "props": {
         "wrongCode": "for n in range(1, 4):\n    total = 0\n    total = total + n\nprint(total)",
         "fixedCode": "total = 0\nfor n in range(1, 4):\n    total = total + n\nprint(total)",
@@ -294,7 +294,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 262,
+      "startSec": 317,
       "lengthSec": 8,
       "onScreen": "Why did the accumulator get rich? It never stopped adding up.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -306,19 +306,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 270,
-      "lengthSec": 20,
+      "startSec": 325,
+      "lengthSec": 22,
       "onScreen": "Task card: sum the even numbers 2 to 10",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Use a loop to add up the numbers 1 to 10 and print the total. Comment your answer below."
+      "narration": "Your challenge. Use a loop to add up the numbers 1 to 10 and print the total. Hint: start the total at zero before the loop, and use range of one, eleven. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 290,
+      "startSec": 347,
       "lengthSec": 15,
       "onScreen": "Next: EP 22 · Mini project: Guess the number",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

@@ -23,6 +23,8 @@ Source of truth: this repo (`docs/python-bible/mNN.md`, generated from `scripts/
 
 - Writing style: Simplified Technical English subset. Rules and commands: [STE.md](STE.md). Linter: `scripts/ste_lint_py.py`.
 - Drawn explanations are structured data: [ILLUSTRATIONS.md](ILLUSTRATIONS.md). Files: `illustrations/epNNN.json`. Validator: `scripts/check_illustrations.py`.
+- Episode length: the base text is in `scripts/python_bible/mNN.py`. The extra narration that brings each video to about 5 minutes is in `ext_mNN.py` next to it (one entry per episode; keys `intro`, `concept`, `A`, `mid`, `B`, `term`, `bug`, `hint`). `gen.py` adds it to the end of the matching scene. The Shorts keep their own scripts. Module 0 (`m00.md`) is hand-written, so its extra text is in the Markdown itself.
+- Narrator pace: `config/voice.json` → `pacingOverrides.python.lengthScale` is 1.35, the same as C++ (the base 1.12 read about 160 words a minute; the target is 125-135). Change that one number after you listen to a pilot.
 - Run all three checks before every render: `check_py.py docs/python-bible/m*.md`, `ste_lint_py.py docs/python-bible/m*.md`, `check_illustrations.py`.
 
 ## Build chain for the Remotion run

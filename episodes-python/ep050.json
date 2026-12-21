@@ -2,7 +2,7 @@
   "ep": 50,
   "title": "Mini project: Calculator",
   "module": 5,
-  "lengthSec": 300,
+  "lengthSec": 351,
   "colours": {
     "bg": "#D9C9FF",
     "accent": "#FF6F59"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Mini Project: Build a Calculator | Python Programming EP 50",
-    "description": "In this episode you will structure a program with a function and a loop, dispatch operations with if/elif or a dictionary and handle division by zero, with Xecxec the crab. 0:00 Intro · 0:15 Planning the calculator · 0:52 The calculator · 1:32 Program structure · 2:06 Second program · 3:06 Recap · 3:37 Bug of the Day · 4:25 Challenge · 4:45 Next episode",
+    "description": "In this episode you will structure a program with a function and a loop, dispatch operations with if/elif or a dictionary and handle division by zero, with Xecxec the crab. 0:00 Intro · 0:15 Planning the calculator · 1:06 The calculator · 2:00 Program structure · 2:41 Second program · 3:54 Recap · 4:25 Bug of the Day · 5:13 Challenge · 5:36 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Planning the calculator"
       },
       {
-        "t": "0:52",
+        "t": "1:06",
         "label": "The calculator"
       },
       {
-        "t": "1:32",
+        "t": "2:00",
         "label": "Program structure"
       },
       {
-        "t": "2:06",
+        "t": "2:41",
         "label": "Second program"
       },
       {
-        "t": "3:06",
+        "t": "3:54",
         "label": "Recap"
       },
       {
-        "t": "3:37",
+        "t": "4:25",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:25",
+        "t": "5:13",
         "label": "Challenge"
       },
       {
-        "t": "4:45",
+        "t": "5:36",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 37,
+      "lengthSec": 51,
       "onScreen": "\"Planning the calculator\": three numbered lines (1. A calculate function does one job: a op b; 2. A loop asks for a calculation until q; 3. Division by zero is checked, not allowed to crash) and an analogy card: a shop counter: the customer says what they want, and the shopkeeper picks the right action",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the plan. One function, calculate, takes two numbers and an operator, and returns the answer. A loop asks the user for a calculation, until they type q. The input is a single line like six star seven, which we split into three parts. We convert the numbers to floats. And we guard against dividing by zero. Small functions, a loop, and decisions, working together.",
+      "narration": "Here is the plan. One function, calculate, takes two numbers and an operator, and returns the answer. A loop asks the user for a calculation, until they type q. The input is a single line like six star seven, which we split into three parts. We convert the numbers to floats. And we guard against dividing by zero. Small functions, a loop, and decisions, working together. Keep the maths and the talking apart. The calculate function only calculates. The loop handles the user. Then you can test calculate on its own, without typing anything.",
       "props": {
         "lines": [
           "A calculate function does one job: a op b",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 52,
-      "lengthSec": 40,
+      "startSec": 66,
+      "lengthSec": 54,
       "onScreen": "calc.py: calculate() plus a loop that reads lines like 6 * 7",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] The function takes two numbers and an operator. [HL 2] If the operator is plus, [HL 3] return the sum. [HL 4] Else if minus, [HL 5] the difference. [HL 6] Star, [HL 7] the product. [HL 8] Slash, [HL 9] the quotient. [HL 10] Anything else, [HL 11] returns None. [HL 13] A loop that runs until we break. [HL 14] Ask for a line. [HL 15] If it is q, [HL 16] leave the loop. [HL 17] Split the line into three parts and unpack them. [HL 18] Convert the numbers to floats, call calculate, and print the answer.",
+      "narration": "[HL 1] The function takes two numbers and an operator. [HL 2] If the operator is plus, [HL 3] return the sum. [HL 4] Else if minus, [HL 5] the difference. [HL 6] Star, [HL 7] the product. [HL 8] Slash, [HL 9] the quotient. [HL 10] Anything else, [HL 11] returns None. [HL 13] A loop that runs until we break. [HL 14] Ask for a line. [HL 15] If it is q, [HL 16] leave the loop. [HL 17] Split the line into three parts and unpack them. [HL 18] Convert the numbers to floats, call calculate, and print the answer. Notice the else at the end of the ladder. An unknown operator returns None instead of crashing. The loop prints None, which tells the user that the operator was not understood.",
       "code": {
         "file": "calc.py",
         "source": "def calculate(a, op, b):\n    if op == \"+\":\n        return a + b\n    elif op == \"-\":\n        return a - b\n    elif op == \"*\":\n        return a * b\n    elif op == \"/\":\n        return a / b\n    else:\n        return None\n\nwhile True:\n    choice = input(\"a op b (or q): \")\n    if choice == \"q\":\n        break\n    a, op, b = choice.split()\n    print(calculate(float(a), op, float(b)))",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 92,
-      "lengthSec": 34,
+      "startSec": 120,
+      "lengthSec": 41,
       "onScreen": "Boxes: input line, split, calculate(a, op, b), print; an arrow loops back until q",
       "animation": "A call arrow jumps from the call line up to the def, the body lines light up one by one, then the arrow returns to the line after the call",
       "sfx": [],
-      "narration": "Here is the structure. The loop asks for a line. Split cuts it into three parts. Calculate does the real work. Print shows the answer. Then back to the top, until the user types q. Notice how the pieces are separate. The function knows nothing about input and output. That makes it easy to test, and easy to reuse.",
+      "narration": "Here is the structure. The loop asks for a line. Split cuts it into three parts. Calculate does the real work. Print shows the answer. Then back to the top, until the user types q. Notice how the pieces are separate. The function knows nothing about input and output. That makes it easy to test, and easy to reuse. This split is the most important lesson of the module. Each function has one job.",
       "props": {
         "lines": [
           "Here is the structure.",
@@ -260,14 +260,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 126,
-      "lengthSec": 40,
+      "startSec": 161,
+      "lengthSec": 49,
       "onScreen": "dispatch.py: operators mapped to lambdas",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A dictionary. Each key is an operator, and each value is a lambda that does the job. This replaces the if and elif ladder. [HL 2] Look up the plus key, and call the lambda that comes back, with two and three. Five. [HL 3] The star key, with four and five. Twenty. Adding a new operator now means adding one line to the dictionary.",
+      "narration": "[HL 1] A dictionary. Each key is an operator, and each value is a lambda that does the job. This replaces the if and elif ladder. [HL 2] Look up the plus key, and call the lambda that comes back, with two and three. Five. [HL 3] The star key, with four and five. Twenty. Adding a new operator now means adding one line to the dictionary. A dictionary of functions is a common pattern in larger programs. It is often called a dispatch table. The key chooses the function, and the call runs it.",
       "code": {
         "file": "dispatch.py",
         "source": "ops = {\"+\": lambda a, b: a + b, \"*\": lambda a, b: a * b}\nprint(ops[\"+\"](2, 3))\nprint(ops[\"*\"](4, 5))",
@@ -282,15 +282,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 166,
-      "lengthSec": 20,
+      "startSec": 210,
+      "lengthSec": 24,
       "onScreen": "Terminal: python dispatch.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as dispatch dot py. In the terminal, type python, space, dispatch dot py. Forty two point zero, then three point zero.",
+      "narration": "Save the file as dispatch dot py. In the terminal, type python, space, dispatch dot py. Forty two point zero, then three point zero. In this run we typed six star seven, then six slash two, then q to quit.",
       "props": {
         "lines": [
           {
@@ -311,7 +311,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 186,
+      "startSec": 234,
       "lengthSec": 31,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -332,7 +332,7 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 217,
+      "startSec": 265,
       "lengthSec": 40,
       "onScreen": "BUG OF THE DAY: dividing by zero",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
@@ -340,7 +340,7 @@
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We divide ten by zero. Python says, zero division error, division by zero. Maths has no answer, so Python stops. In the calculator, a user can type any numbers, so we must guard. Check that the divisor is not zero, and print a friendly message otherwise.",
+      "narration": "Bug of the Day. We divide ten by zero. Python says, zero division error, division by zero. Maths has no answer, so Python stops. In the calculator, a user can type any numbers, so we must guard. Check that the divisor is not zero, and print a friendly message otherwise. Guard the slash branch with an if before the division. Then the calculator prints a message and asks again, instead of stopping.",
       "props": {
         "wrongCode": "print(10 / 0)",
         "fixedCode": "b = 0\nif b != 0:\n    print(10 / b)\nelse:\n    print(\"Cannot divide by zero\")",
@@ -367,7 +367,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 257,
+      "startSec": 305,
       "lengthSec": 8,
       "onScreen": "Why did the calculator go to the beach? It wanted to add some sun.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -379,19 +379,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 265,
-      "lengthSec": 20,
+      "startSec": 313,
+      "lengthSec": 23,
       "onScreen": "Task card: add a power operator",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Add an operator star star to the calculator that returns a star star b. Test it with 2 star star 8. Comment your answer below."
+      "narration": "Your challenge. Add an operator star star to the calculator that returns a star star b. Test it with 2 star star 8. Hint: add one more elif to calculate, before the else. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 285,
+      "startSec": 336,
       "lengthSec": 15,
       "onScreen": "Next: EP 51 · Reading files",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

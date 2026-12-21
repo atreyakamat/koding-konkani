@@ -2,7 +2,7 @@
   "ep": 26,
   "title": "List methods",
   "module": 3,
-  "lengthSec": 300,
+  "lengthSec": 341,
   "colours": {
     "bg": "#B8F2D0",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python List Methods: insert, pop, remove | Python Programming EP 26",
-    "description": "In this episode you will add items with insert, take items out with pop and remove and check membership with in, and use count and index, with Xecxec the crab. 0:00 Intro · 0:15 Changing a list · 0:56 insert, pop and remove · 1:36 The popped value gets its own name · 2:07 Second program · 3:07 Recap · 3:37 Bug of the Day · 4:25 Challenge · 4:45 Next episode",
+    "description": "In this episode you will add items with insert, take items out with pop and remove and check membership with in, and use count and index, with Xecxec the crab. 0:00 Intro · 0:15 Changing a list · 1:11 insert, pop and remove · 1:59 The popped value gets its own name · 2:40 Second program · 3:43 Recap · 4:13 Bug of the Day · 5:03 Challenge · 5:26 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Changing a list"
       },
       {
-        "t": "0:56",
+        "t": "1:11",
         "label": "insert, pop and remove"
       },
       {
-        "t": "1:36",
+        "t": "1:59",
         "label": "The popped value gets its own name"
       },
       {
-        "t": "2:07",
+        "t": "2:40",
         "label": "Second program"
       },
       {
-        "t": "3:07",
+        "t": "3:43",
         "label": "Recap"
       },
       {
-        "t": "3:37",
+        "t": "4:13",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:25",
+        "t": "5:03",
         "label": "Challenge"
       },
       {
-        "t": "4:45",
+        "t": "5:26",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 41,
+      "lengthSec": 56,
       "onScreen": "\"Changing a list\": three numbered lines (1. insert(i, x) puts x at position i; 2. pop() takes the last item out and gives it back; 3. remove(x) deletes the first x) and an analogy card: a queue at a fish stall: someone can join at a place, the last person can leave, or you can ask a named person to leave",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Lists come with methods that change them. Insert puts an item at a chosen position. Pop takes the last item out, and gives it back to you. Remove deletes the first item with a given value. Think of a queue at a fish stall. Someone can join at any place. The last person can leave. Or you can ask a named person to leave. All of these change the same list in place.",
+      "narration": "Lists come with methods that change them. Insert puts an item at a chosen position. Pop takes the last item out, and gives it back to you. Remove deletes the first item with a given value. Think of a queue at a fish stall. Someone can join at any place. The last person can leave. Or you can ask a named person to leave. All of these change the same list in place. Pop can also take a position. Pop of zero takes the first item out. Remove works by value, and pop works by position. Choose the one that fits your data.",
       "props": {
         "lines": [
           "insert(i, x) puts x at position i",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 56,
-      "lengthSec": 40,
+      "startSec": 71,
+      "lengthSec": 48,
       "onScreen": "queue.py: a food list that grows and shrinks",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A list of two foods. [HL 2] Insert curry at position one. Everything from position one moves along. [HL 3] The list is now fish, curry, rice. [HL 4] Pop takes the last item out, and returns it. We tie it to the name last. [HL 5] Rice. [HL 6] The list has lost its last item. [HL 7] Remove deletes the first item equal to fish. [HL 8] Only curry is left.",
+      "narration": "[HL 1] A list of two foods. [HL 2] Insert curry at position one. Everything from position one moves along. [HL 3] The list is now fish, curry, rice. [HL 4] Pop takes the last item out, and returns it. We tie it to the name last. [HL 5] Rice. [HL 6] The list has lost its last item. [HL 7] Remove deletes the first item equal to fish. [HL 8] Only curry is left. Notice line four. Pop is the only method here that gives back a value. So pop is the right tool when you need the item you take out.",
       "code": {
         "file": "queue.py",
         "source": "food = [\"fish\", \"rice\"]\nfood.insert(1, \"curry\")\nprint(food)\nlast = food.pop()\nprint(last)\nprint(food)\nfood.remove(\"fish\")\nprint(food)",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 96,
-      "lengthSec": 31,
+      "startSec": 119,
+      "lengthSec": 41,
       "onScreen": "food tied to a list of one item; last tied to the string rice",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the picture after the code. Food is tied to a list with one item, curry. Last is tied to the string rice, which pop handed back. The string rice was removed from the list, but it still exists, because we tied a name to it. If we do not, Python removes it.",
+      "narration": "Here is the picture after the code. Food is tied to a list with one item, curry. Last is tied to the string rice, which pop handed back. The string rice was removed from the list, but it still exists, because we tied a name to it. If we do not, Python removes it. Every item in a list is an object of its own. The list only holds the links to them.",
       "memory": {
         "frames": [
           {
@@ -189,14 +189,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 127,
-      "lengthSec": 40,
+      "startSec": 160,
+      "lengthSec": 43,
       "onScreen": "check.py: questions you can ask a list",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A list with fish twice. [HL 2] Count tells us how many times fish appears. Two. [HL 3] Index tells us the position of rice. Zero, one, two, three. So three. [HL 4] And the word in asks a yes or no question. Is curry in the list? True. Use in before remove, to be safe.",
+      "narration": "[HL 1] A list with fish twice. [HL 2] Count tells us how many times fish appears. Two. [HL 3] Index tells us the position of rice. Zero, one, two, three. So three. [HL 4] And the word in asks a yes or no question. Is curry in the list? True. Use in before remove, to be safe. The word in also works on strings. Crab in the word crabcrab is True. It is one of the most useful questions in Python, so use it often.",
       "code": {
         "file": "check.py",
         "source": "food = [\"fish\", \"curry\", \"fish\", \"rice\"]\nprint(food.count(\"fish\"))\nprint(food.index(\"rice\"))\nprint(\"curry\" in food)",
@@ -211,7 +211,7 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 167,
+      "startSec": 203,
       "lengthSec": 20,
       "onScreen": "Terminal: python check.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
@@ -219,7 +219,7 @@
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as check dot py. In the terminal, type python, space, check dot py. Two, then three, then True.",
+      "narration": "Save the file as check dot py. In the terminal, type python, space, check dot py. Two, then three, then True. Add another fish to the list, and the count becomes three.",
       "props": {
         "lines": [
           {
@@ -244,7 +244,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 187,
+      "startSec": 223,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -265,15 +265,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 217,
-      "lengthSec": 40,
+      "startSec": 253,
+      "lengthSec": 42,
       "onScreen": "BUG OF THE DAY: removing something that is not there",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We ask the list to remove prawn, but prawn is not in the list. Python says, value error, x not in list. Remove does not quietly skip a missing item. It stops the program. Use the word in to check first, and only remove if the item is there.",
+      "narration": "Bug of the Day. We ask the list to remove prawn, but prawn is not in the list. Python says, value error, x not in list. Remove does not quietly skip a missing item. It stops the program. Use the word in to check first, and only remove if the item is there. Errors like this protect your data. A silent skip could hide a real mistake. So the habit is, check with in, then act.",
       "props": {
         "wrongCode": "food = [\"fish\", \"rice\"]\nfood.remove(\"prawn\")",
         "fixedCode": "food = [\"fish\", \"rice\"]\nif \"prawn\" in food:\n    food.remove(\"prawn\")\nprint(food)",
@@ -300,7 +300,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 257,
+      "startSec": 295,
       "lengthSec": 8,
       "onScreen": "Why did the list get kicked out of the queue? It kept popping up at the end.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -312,19 +312,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 265,
-      "lengthSec": 20,
+      "startSec": 303,
+      "lengthSec": 23,
       "onScreen": "Task card: insert, pop and print",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Start with a, b, c. Insert x at position 1, pop the last item, and print the list. Comment your answer below."
+      "narration": "Your challenge. Start with a, b, c. Insert x at position 1, pop the last item, and print the list. Hint: call insert, then pop, then print the list once at the end. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 285,
+      "startSec": 326,
       "lengthSec": 15,
       "onScreen": "Next: EP 27 · Looping with enumerate and zip",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

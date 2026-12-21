@@ -2,7 +2,7 @@
   "ep": 38,
   "title": "Dict and set comprehensions",
   "module": 4,
-  "lengthSec": 302,
+  "lengthSec": 344,
   "colours": {
     "bg": "#FFE58A",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Dict and Set Comprehensions | Python Programming EP 38",
-    "description": "In this episode you will build a dictionary in one line, build a set in one line and notice that duplicate keys overwrite each other, with Xecxec the crab. 0:00 Intro · 0:15 Curly bracket comprehensions · 0:53 Dictionary comprehensions · 1:33 Two new dictionaries · 2:05 Second program · 3:05 Recap · 3:39 Bug of the Day · 4:27 Challenge · 4:47 Next episode",
+    "description": "In this episode you will build a dictionary in one line, build a set in one line and notice that duplicate keys overwrite each other, with Xecxec the crab. 0:00 Intro · 0:15 Curly bracket comprehensions · 1:05 Dictionary comprehensions · 1:55 Two new dictionaries · 2:36 Second program · 3:38 Recap · 4:12 Bug of the Day · 5:05 Challenge · 5:29 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Curly bracket comprehensions"
       },
       {
-        "t": "0:53",
+        "t": "1:05",
         "label": "Dictionary comprehensions"
       },
       {
-        "t": "1:33",
+        "t": "1:55",
         "label": "Two new dictionaries"
       },
       {
-        "t": "2:05",
+        "t": "2:36",
         "label": "Second program"
       },
       {
-        "t": "3:05",
+        "t": "3:38",
         "label": "Recap"
       },
       {
-        "t": "3:39",
+        "t": "4:12",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:27",
+        "t": "5:05",
         "label": "Challenge"
       },
       {
-        "t": "4:47",
+        "t": "5:29",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 38,
+      "lengthSec": 50,
       "onScreen": "\"Curly bracket comprehensions\": three numbered lines (1. {key: value for ...} builds a dict; 2. {item for ...} builds a set; 3. A repeated key keeps only the last value) and an analogy card: a name-badge printer: each name goes in, and a badge with the name and its length comes out",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A dictionary comprehension uses curly brackets and a colon. Key, colon, value, for, the item, in, the source. A set comprehension uses curly brackets without a colon. Think of a name badge printer. Each name goes in, and a badge with the name and its length comes out. Keys must be unique, so if two items make the same key, the later one overwrites the earlier one.",
+      "narration": "A dictionary comprehension uses curly brackets and a colon. Key, colon, value, for, the item, in, the source. A set comprehension uses curly brackets without a colon. Think of a name badge printer. Each name goes in, and a badge with the name and its length comes out. Keys must be unique, so if two items make the same key, the later one overwrites the earlier one. Comprehensions for dictionaries and sets follow the same rules as list comprehensions. You can add an if at the end to keep only some items.",
       "props": {
         "lines": [
           "{key: value for ...} builds a dict",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 53,
-      "lengthSec": 40,
+      "startSec": 65,
+      "lengthSec": 50,
       "onScreen": "dictcomp.py: name to length, and number to square",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A list of three names. [HL 2] The curly brackets and the colon make a dictionary. For each name, the key is the name, and the value is its length. [HL 3] Each name has four letters. [HL 4] Another one. For each number from one to three, the key is the number, and the value is its square. [HL 5] One, four, nine.",
+      "narration": "[HL 1] A list of three names. [HL 2] The curly brackets and the colon make a dictionary. For each name, the key is the name, and the value is its length. [HL 3] Each name has four letters. [HL 4] Another one. For each number from one to three, the key is the number, and the value is its square. [HL 5] One, four, nine. Notice the colon inside the curly brackets. It is the only thing that turns a set comprehension into a dictionary comprehension. The left of the colon makes the key, and the right makes the value.",
       "code": {
         "file": "dictcomp.py",
         "source": "names = [\"Asha\", \"Ravi\", \"Maya\"]\nlengths = {n: len(n) for n in names}\nprint(lengths)\nsquares = {n: n * n for n in range(1, 4)}\nprint(squares)",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 93,
-      "lengthSec": 32,
+      "startSec": 115,
+      "lengthSec": 41,
       "onScreen": "lengths and squares each tied to their own dict",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the picture. Lengths is tied to one dictionary, with names as keys. Squares is tied to another, with numbers as keys. The list of names is untouched. Each comprehension created a brand new dictionary. Dictionary keys must be unique. If two items give the same key, the later pair replaces the earlier one.",
+      "narration": "Here is the picture. Lengths is tied to one dictionary, with names as keys. Squares is tied to another, with numbers as keys. The list of names is untouched. Each comprehension created a brand new dictionary. Dictionary keys must be unique. If two items give the same key, the later pair replaces the earlier one. Plan your keys first. A good key is unique for every item, like a name or an id number.",
       "memory": {
         "frames": [
           {
@@ -216,14 +216,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 125,
-      "lengthSec": 40,
+      "startSec": 156,
+      "lengthSec": 42,
       "onScreen": "setcomp.py: first letters, with duplicates removed",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A list of four words, with fish twice. [HL 2] Curly brackets, with no colon, make a set. For each word, take its first letter. [HL 3] Print them in order, with sorted. The letters c and f, with no repeats. [HL 4] Only two letters. The set removed the duplicates for us.",
+      "narration": "[HL 1] A list of four words, with fish twice. [HL 2] Curly brackets, with no colon, make a set. For each word, take its first letter. [HL 3] Print them in order, with sorted. The letters c and f, with no repeats. [HL 4] Only two letters. The set removed the duplicates for us. The expression w at index zero takes the first letter of each word. Any expression works here, so a set comprehension can collect lengths, letters or whole words.",
       "code": {
         "file": "setcomp.py",
         "source": "words = [\"fish\", \"crab\", \"fig\", \"fish\"]\nletters = {w[0] for w in words}\nprint(sorted(letters))\nprint(len(letters))",
@@ -238,7 +238,7 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 165,
+      "startSec": 198,
       "lengthSec": 20,
       "onScreen": "Terminal: python setcomp.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
@@ -246,7 +246,7 @@
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as setcomp dot py. In the terminal, type python, space, setcomp dot py. C and f, then two.",
+      "narration": "Save the file as setcomp dot py. In the terminal, type python, space, setcomp dot py. C and f, then two. Add the word apple, and the set grows to three letters.",
       "props": {
         "lines": [
           {
@@ -267,7 +267,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 185,
+      "startSec": 218,
       "lengthSec": 34,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -288,15 +288,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 219,
-      "lengthSec": 40,
+      "startSec": 252,
+      "lengthSec": 45,
       "onScreen": "BUG OF THE DAY: duplicate keys overwrite",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We use the first letter as the key. Fish and fig both start with f. The second one overwrites the first. Our dictionary has only two pairs, and fish is lost. No error, only missing data. Pick a key that is unique, like the whole word, and nothing is lost.",
+      "narration": "Bug of the Day. We use the first letter as the key. Fish and fig both start with f. The second one overwrites the first. Our dictionary has only two pairs, and fish is lost. No error, only missing data. Pick a key that is unique, like the whole word, and nothing is lost. Silent data loss is worse than an error, because nothing warns you. Compare the length of the result with the length of the source when you test.",
       "props": {
         "wrongCode": "words = [\"fish\", \"crab\", \"fig\"]\nfirst = {w[0]: w for w in words}\nprint(first)",
         "fixedCode": "words = [\"fish\", \"crab\", \"fig\"]\nfirst = {w: w[0] for w in words}\nprint(first)",
@@ -321,7 +321,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 259,
+      "startSec": 297,
       "lengthSec": 8,
       "onScreen": "Why did the set comprehension skip the party? It heard that every item repeats.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -333,19 +333,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 267,
-      "lengthSec": 20,
+      "startSec": 305,
+      "lengthSec": 24,
       "onScreen": "Task card: build a dictionary of squares",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Build a dictionary mapping 1 to 5 to their squares, in one line, and print it. Comment your answer below."
+      "narration": "Your challenge. Build a dictionary mapping 1 to 5 to their squares, in one line, and print it. Hint: use curly brackets, with n colon n times n, for n in range one to six. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 287,
+      "startSec": 329,
       "lengthSec": 15,
       "onScreen": "Next: EP 39 · Counting with dicts",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

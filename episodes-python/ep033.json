@@ -2,7 +2,7 @@
   "ep": 33,
   "title": "Dictionaries",
   "module": 4,
-  "lengthSec": 308,
+  "lengthSec": 360,
   "colours": {
     "bg": "#FFE58A",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Dictionaries: Keys and Values for Beginners | Python Programming EP 33",
-    "description": "In this episode you will store labelled data in a dictionary, read, add and change values by key and handle a missing key, with Xecxec the crab. 0:00 Intro · 0:15 Look things up by name · 0:56 Make and read a dictionary · 1:36 One dictionary object · 2:09 Second program · 3:09 Recap · 3:45 Bug of the Day · 4:33 Challenge · 4:53 Next episode",
+    "description": "In this episode you will store labelled data in a dictionary, read, add and change values by key and handle a missing key, with Xecxec the crab. 0:00 Intro · 0:15 Look things up by name · 1:12 Make and read a dictionary · 2:03 One dictionary object · 2:47 Second program · 3:53 Recap · 4:29 Bug of the Day · 5:21 Challenge · 5:45 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Look things up by name"
       },
       {
-        "t": "0:56",
+        "t": "1:12",
         "label": "Make and read a dictionary"
       },
       {
-        "t": "1:36",
+        "t": "2:03",
         "label": "One dictionary object"
       },
       {
-        "t": "2:09",
+        "t": "2:47",
         "label": "Second program"
       },
       {
-        "t": "3:09",
+        "t": "3:53",
         "label": "Recap"
       },
       {
-        "t": "3:45",
+        "t": "4:29",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:33",
+        "t": "5:21",
         "label": "Challenge"
       },
       {
-        "t": "4:53",
+        "t": "5:45",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 41,
+      "lengthSec": 57,
       "onScreen": "\"Look things up by name\": three numbered lines (1. A dict holds key and value pairs; 2. You read a value with its key; 3. Keys are unique; adding an existing key replaces its value) and an analogy card: a fish-market price board: you look up the fish by name and read its price",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A dictionary stores pairs. A key, a colon, and a value. Curly brackets hold the pairs, with commas between them. Think of a fish market price board. You look up the fish by name, and read its price. You never need to know the position. Keys are unique. If you add a key that already exists, its value is replaced. Ask for a key that is not there, and Python raises a key error.",
+      "narration": "A dictionary stores pairs. A key, a colon, and a value. Curly brackets hold the pairs, with commas between them. Think of a fish market price board. You look up the fish by name, and read its price. You never need to know the position. Keys are unique. If you add a key that already exists, its value is replaced. Ask for a key that is not there, and Python raises a key error. Keys are usually strings or numbers. Values can be anything at all, even a list. Since Python three point seven, a dictionary keeps the pairs in the order you added them.",
       "props": {
         "lines": [
           "A dict holds key and value pairs",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 56,
-      "lengthSec": 40,
+      "startSec": 72,
+      "lengthSec": 51,
       "onScreen": "prices.py: three fish prices, one lookup, one new key",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A dictionary with three pairs. Each key is a fish name, and each value is a price. [HL 2] Square brackets with a key look up the value. Prawns is five hundred. [HL 3] Assign to a new key, and the pair is added. [HL 4] Print the whole dictionary. The new pair is at the end. [HL 5] Len counts the pairs. Four.",
+      "narration": "[HL 1] A dictionary with three pairs. Each key is a fish name, and each value is a price. [HL 2] Square brackets with a key look up the value. Prawns is five hundred. [HL 3] Assign to a new key, and the pair is added. [HL 4] Print the whole dictionary. The new pair is at the end. [HL 5] Len counts the pairs. Four. Notice that we used square brackets to read and to write. The same syntax does both jobs. If the key exists, Python reads or replaces. If it does not, a write adds it and a read fails.",
       "code": {
         "file": "prices.py",
         "source": "fish_price = {\"pomfret\": 350, \"prawns\": 500, \"mackerel\": 120}\nprint(fish_price[\"prawns\"])\nfish_price[\"tuna\"] = 400\nprint(fish_price)\nprint(len(fish_price))",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 96,
-      "lengthSec": 33,
+      "startSec": 123,
+      "lengthSec": 44,
       "onScreen": "The name fish_price tied to one dict holding four key and value pairs",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the picture. One name, fish price, tied to one dictionary object. Inside, each key points at a value. Pomfret points at three hundred fifty. Prawns points at five hundred. Each key has one value. Like a list, a dictionary changes in place. Adding tuna did not make a new dictionary. It grew the one we had.",
+      "narration": "Here is the picture. One name, fish price, tied to one dictionary object. Inside, each key points at a value. Pomfret points at three hundred fifty. Prawns points at five hundred. Each key has one value. Like a list, a dictionary changes in place. Adding tuna did not make a new dictionary. It grew the one we had. A dictionary finds a key in one step, even with a million pairs. A list has to walk item by item.",
       "memory": {
         "frames": [
           {
@@ -180,14 +180,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 129,
-      "lengthSec": 40,
+      "startSec": 167,
+      "lengthSec": 43,
       "onScreen": "update.py: replace a price, delete a pair, test a key with in",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A smaller dictionary. [HL 2] Assign to an existing key, and its value is replaced. Pomfret now costs three hundred eighty. [HL 3] The del statement removes a pair. Prawns is gone. [HL 4] Print what is left. [HL 5] The word in checks keys. Is prawns a key? False. Use in to check before you look up.",
+      "narration": "[HL 1] A smaller dictionary. [HL 2] Assign to an existing key, and its value is replaced. Pomfret now costs three hundred eighty. [HL 3] The del statement removes a pair. Prawns is gone. [HL 4] Print what is left. [HL 5] The word in checks keys. Is prawns a key? False. Use in to check before you look up. Del is a statement, not a method, so it has no dot. It works on lists too. Del of a list at index zero removes the first item.",
       "code": {
         "file": "update.py",
         "source": "fish_price = {\"pomfret\": 350, \"prawns\": 500}\nfish_price[\"pomfret\"] = 380\ndel fish_price[\"prawns\"]\nprint(fish_price)\nprint(\"prawns\" in fish_price)",
@@ -202,15 +202,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 169,
-      "lengthSec": 20,
+      "startSec": 210,
+      "lengthSec": 23,
       "onScreen": "Terminal: python update.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as update dot py. In the terminal, type python, space, update dot py. Only pomfret is left, at three hundred eighty. Then False.",
+      "narration": "Save the file as update dot py. In the terminal, type python, space, update dot py. Only pomfret is left, at three hundred eighty. Then False. Add the prawns line back, and the in test gives True again.",
       "props": {
         "lines": [
           {
@@ -231,7 +231,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 189,
+      "startSec": 233,
       "lengthSec": 36,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -252,15 +252,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 225,
-      "lengthSec": 40,
+      "startSec": 269,
+      "lengthSec": 44,
       "onScreen": "BUG OF THE DAY: a key that is not there",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We ask for the price of crab, but crab is not a key. Python says, key error, crab. The last line names the missing key. Check with the word in before you read. Then give a friendly message when the key is missing. Next episode, we meet a shorter way, called get.",
+      "narration": "Bug of the Day. We ask for the price of crab, but crab is not a key. Python says, key error, crab. The last line names the missing key. Check with the word in before you read. Then give a friendly message when the key is missing. Next episode, we meet a shorter way, called get. A key error always names the missing key. Check its spelling first. Keys are case sensitive, so Crab and crab are two different keys.",
       "props": {
         "wrongCode": "fish_price = {\"pomfret\": 350, \"prawns\": 500}\nprint(fish_price[\"crab\"])",
         "fixedCode": "fish_price = {\"pomfret\": 350, \"prawns\": 500}\nif \"crab\" in fish_price:\n    print(fish_price[\"crab\"])\nelse:\n    print(\"No crab today\")",
@@ -287,7 +287,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 265,
+      "startSec": 313,
       "lengthSec": 8,
       "onScreen": "Why did the dictionary win the quiz? It knew every key to the answer.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -299,19 +299,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 273,
-      "lengthSec": 20,
+      "startSec": 321,
+      "lengthSec": 24,
       "onScreen": "Task card: a price board with three items",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Make a dictionary of three drinks and their prices. Print the price of one, then add a fourth drink. Comment your answer below."
+      "narration": "Your challenge. Make a dictionary of three drinks and their prices. Print the price of one, then add a fourth drink. Hint: use the drink name as the key and the price as the value. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 293,
+      "startSec": 345,
       "lengthSec": 15,
       "onScreen": "Next: EP 34 · Dictionary methods and looping",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

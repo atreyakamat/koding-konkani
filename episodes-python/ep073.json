@@ -2,7 +2,7 @@
   "ep": 73,
   "title": "Iterators",
   "module": 8,
-  "lengthSec": 305,
+  "lengthSec": 356,
   "colours": {
     "bg": "#D9C9FF",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Iterators: How a for Loop Really Works | Python Programming EP 73",
-    "description": "In this episode you will explain what iter() and next() do, see how a for loop uses an iterator and write a class with __iter__ and __next__, with Xecxec the crab. 0:00 Intro · 0:15 One at a time · 0:59 A for loop by hand · 1:39 The list and its iterator · 2:09 Second program · 3:09 Recap · 3:42 Bug of the Day · 4:30 Challenge · 4:50 Next episode",
+    "description": "In this episode you will explain what iter() and next() do, see how a for loop uses an iterator and write a class with __iter__ and __next__, with Xecxec the crab. 0:00 Intro · 0:15 One at a time · 1:10 A for loop by hand · 1:53 The list and its iterator · 2:33 Second program · 3:51 Recap · 4:24 Bug of the Day · 5:16 Challenge · 5:41 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "One at a time"
       },
       {
-        "t": "0:59",
+        "t": "1:10",
         "label": "A for loop by hand"
       },
       {
-        "t": "1:39",
+        "t": "1:53",
         "label": "The list and its iterator"
       },
       {
-        "t": "2:09",
+        "t": "2:33",
         "label": "Second program"
       },
       {
-        "t": "3:09",
+        "t": "3:51",
         "label": "Recap"
       },
       {
-        "t": "3:42",
+        "t": "4:24",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:30",
+        "t": "5:16",
         "label": "Challenge"
       },
       {
-        "t": "4:50",
+        "t": "5:41",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 44,
+      "lengthSec": 55,
       "onScreen": "\"One at a time\": three numbered lines (1. iter(x) gives an iterator; 2. next(it) gives the next item; 3. StopIteration means: no more) and an analogy card: a ticket machine: each press gives you the next ticket, until the roll is empty",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "An iterable is anything you can loop over, such as a list or a string. The iter function turns it into an iterator, which hands out items one at a time. Each call to next gives the next item. When there are no more, Python raises a StopIteration, and the for loop quietly stops. Think of a ticket machine. Each press gives you the next ticket, until the roll is empty. And once the roll is empty, it stays empty.",
+      "narration": "An iterable is anything you can loop over, such as a list or a string. The iter function turns it into an iterator, which hands out items one at a time. Each call to next gives the next item. When there are no more, Python raises a StopIteration, and the for loop quietly stops. Think of a ticket machine. Each press gives you the next ticket, until the roll is empty. And once the roll is empty, it stays empty. Lists, strings, tuples, dictionaries, sets and files are all iterables. That is why one for loop works with all of them.",
       "props": {
         "lines": [
           "iter(x) gives an iterator",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 59,
-      "lengthSec": 40,
+      "startSec": 70,
+      "lengthSec": 43,
       "onScreen": "manual.py: iter and next, one step at a time",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A list of three numbers. [HL 2] The iter function gives us an iterator, tied to it. [HL 3] Next gives the first item. Ten. [HL 4] The second. Twenty. [HL 5] The third. Thirty. [HL 6] Now the roll is empty. [HL 7] Next raises a StopIteration. [HL 8] We catch it, and print, no more. A for loop does exactly this, and catches the StopIteration for you.",
+      "narration": "[HL 1] A list of three numbers. [HL 2] The iter function gives us an iterator, tied to it. [HL 3] Next gives the first item. Ten. [HL 4] The second. Twenty. [HL 5] The third. Thirty. [HL 6] Now the roll is empty. [HL 7] Next raises a StopIteration. [HL 8] We catch it, and print, no more. A for loop does exactly this, and catches the StopIteration for you. Notice that each next call remembers where the last one stopped. The iterator holds a position, and that position only moves forward.",
       "code": {
         "file": "manual.py",
         "source": "nums = [10, 20, 30]\nit = iter(nums)\nprint(next(it))\nprint(next(it))\nprint(next(it))\ntry:\n    print(next(it))\nexcept StopIteration:\n    print(\"no more\")",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 99,
-      "lengthSec": 30,
+      "startSec": 113,
+      "lengthSec": 40,
       "onScreen": "The name nums tied to a list; the name it tied to a separate list iterator that remembers its place",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the picture. The name nums is tied to the list. The name it is tied to a different object, a list iterator. The iterator does not copy the list. It points at it, and remembers how far it has walked. The list stays the same. Only the iterator moves forward.",
+      "narration": "Here is the picture. The name nums is tied to the list. The name it is tied to a different object, a list iterator. The iterator does not copy the list. It points at it, and remembers how far it has walked. The list stays the same. Only the iterator moves forward. You can make two iterators from one list. Each one keeps its own position, so they never disturb each other.",
       "memory": {
         "frames": [
           {
@@ -207,14 +207,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 129,
-      "lengthSec": 40,
+      "startSec": 153,
+      "lengthSec": 52,
       "onScreen": "countdown.py: a class with __iter__ and __next__",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A Countdown class. [HL 2] Init remembers where to start. [HL 5] Dunder iter returns the iterator. Here, the object itself. [HL 8] Dunder next hands out the next value. [HL 9] When we reach zero, [HL 10] raise StopIteration. [HL 11] Otherwise, keep the current value. [HL 12] Count down by one. [HL 13] And return it. [HL 15] A for loop uses the class like a list. [HL 16] Three, two, one. [HL 17] List can also consume an iterator. Five, four, three, two, one.",
+      "narration": "[HL 1] A Countdown class. [HL 2] Init remembers where to start. [HL 5] Dunder iter returns the iterator. Here, the object itself. [HL 8] Dunder next hands out the next value. [HL 9] When we reach zero, [HL 10] raise StopIteration. [HL 11] Otherwise, keep the current value. [HL 12] Count down by one. [HL 13] And return it. [HL 15] A for loop uses the class like a list. [HL 16] Three, two, one. [HL 17] List can also consume an iterator. Five, four, three, two, one. The two dunder methods are the whole iterator contract. Iter returns the iterator, and next gives the next value. Any class with these two methods works in a for loop.",
       "code": {
         "file": "countdown.py",
         "source": "class Countdown:\n    def __init__(self, start):\n        self.n = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.n <= 0:\n            raise StopIteration\n        value = self.n\n        self.n -= 1\n        return value\n\nfor i in Countdown(3):\n    print(i)\nprint(list(Countdown(5)))",
@@ -229,15 +229,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 169,
-      "lengthSec": 20,
+      "startSec": 205,
+      "lengthSec": 26,
       "onScreen": "Terminal: python countdown.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as countdown dot py. In the terminal, type python, space, countdown dot py. 10, 20, 30, no more. Then 3, 2, 1, and the list 5 to 1.",
+      "narration": "Save the file as countdown dot py. In the terminal, type python, space, countdown dot py. 10, 20, 30, no more. Then 3, 2, 1, and the list 5 to 1. Change the start to ten, and the list counts down from ten.",
       "props": {
         "lines": [
           {
@@ -266,7 +266,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 189,
+      "startSec": 231,
       "lengthSec": 33,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -287,15 +287,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 222,
-      "lengthSec": 40,
+      "startSec": 264,
+      "lengthSec": 44,
       "onScreen": "BUG OF THE DAY: an iterator is used up after one loop",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We sum the iterator twice. The first sum gives six. The second gives zero, with no error. The iterator was used up by the first sum. It never rewinds. Keep the data in a list, and every loop gets a fresh iterator. Or call iter again.",
+      "narration": "Bug of the Day. We sum the iterator twice. The first sum gives six. The second gives zero, with no error. The iterator was used up by the first sum. It never rewinds. Keep the data in a list, and every loop gets a fresh iterator. Or call iter again. Think of the ticket roll again. Once the tickets are gone, the roll is empty. A list is different, because every loop asks the list for a brand new roll.",
       "props": {
         "wrongCode": "it = iter([1, 2, 3])\nprint(sum(it))\nprint(sum(it))",
         "fixedCode": "nums = [1, 2, 3]\nprint(sum(nums))\nprint(sum(nums))",
@@ -321,7 +321,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 262,
+      "startSec": 308,
       "lengthSec": 8,
       "onScreen": "Why did the iterator go home early? It had nothing next to do.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -333,19 +333,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 270,
-      "lengthSec": 20,
+      "startSec": 316,
+      "lengthSec": 25,
       "onScreen": "Task card: walk a string",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Use iter and next on the string abc, and print each letter. Catch the StopIteration after the third. Comment your answer below."
+      "narration": "Your challenge. Use iter and next on the string abc, and print each letter. Catch the StopIteration after the third. Hint: call iter on the string once, then call next three times, and catch the error after that. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 290,
+      "startSec": 341,
       "lengthSec": 15,
       "onScreen": "Next: EP 74 · Generators",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

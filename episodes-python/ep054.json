@@ -2,7 +2,7 @@
   "ep": 54,
   "title": "try and except",
   "module": 6,
-  "lengthSec": 299,
+  "lengthSec": 346,
   "colours": {
     "bg": "#FFD8BE",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python try and except: Handle Errors | Python Programming EP 54",
-    "description": "In this episode you will catch an error with try and except, catch specific exception types and use else and finally, with Xecxec the crab. 0:00 Intro · 0:16 A safety net for errors · 0:54 Catching a ValueError · 1:34 Where Python jumps · 2:06 Second program · 3:06 Recap · 3:36 Bug of the Day · 4:24 Challenge · 4:44 Next episode",
+    "description": "In this episode you will catch an error with try and except, catch specific exception types and use else and finally, with Xecxec the crab. 0:00 Intro · 0:16 A safety net for errors · 1:05 Catching a ValueError · 1:51 Where Python jumps · 2:33 Second program · 3:44 Recap · 4:14 Bug of the Day · 5:09 Challenge · 5:31 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "A safety net for errors"
       },
       {
-        "t": "0:54",
+        "t": "1:05",
         "label": "Catching a ValueError"
       },
       {
-        "t": "1:34",
+        "t": "1:51",
         "label": "Where Python jumps"
       },
       {
-        "t": "2:06",
+        "t": "2:33",
         "label": "Second program"
       },
       {
-        "t": "3:06",
+        "t": "3:44",
         "label": "Recap"
       },
       {
-        "t": "3:36",
+        "t": "4:14",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:24",
+        "t": "5:09",
         "label": "Challenge"
       },
       {
-        "t": "4:44",
+        "t": "5:31",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 16,
-      "lengthSec": 38,
+      "lengthSec": 49,
       "onScreen": "\"A safety net for errors\": three numbered lines (1. try runs the risky code; 2. except handles one kind of error; 3. finally always runs at the end) and an analogy card: a safety net under a trapeze: if the artist falls, the net catches them, and the show goes on",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Put the risky code in a try block. If an error happens, Python jumps to a matching except block, instead of stopping. Name the error type, such as ValueError. Think of a safety net under a trapeze. If the artist falls, the net catches them, and the show goes on. Else runs when no error happened. Finally runs always, error or not. Catch only the errors you expect.",
+      "narration": "Put the risky code in a try block. If an error happens, Python jumps to a matching except block, instead of stopping. Name the error type, such as ValueError. Think of a safety net under a trapeze. If the artist falls, the net catches them, and the show goes on. Else runs when no error happened. Finally runs always, error or not. Catch only the errors you expect. Keep the try block small. Put only the risky line inside it. Then you know exactly which line the except is protecting.",
       "props": {
         "lines": [
           "try runs the risky code",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 54,
-      "lengthSec": 40,
+      "startSec": 65,
+      "lengthSec": 46,
       "onScreen": "tryex.py: int of a bad string inside try",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] The try block starts. [HL 2] This line fails, because abc is not a number. Python raises a value error, and jumps out of the try block at once. [HL 3] So this print is skipped. [HL 4] Except value error matches. [HL 5] Our message prints. [HL 6] And the program carries on. Without the net, it stops at line two.",
+      "narration": "[HL 1] The try block starts. [HL 2] This line fails, because abc is not a number. Python raises a value error, and jumps out of the try block at once. [HL 3] So this print is skipped. [HL 4] Except value error matches. [HL 5] Our message prints. [HL 6] And the program carries on. Without the net, it stops at line two. Notice that the error type matches the message you met in earlier episodes. Value error was the name of the crash when int read the word abc. Now we catch it.",
       "code": {
         "file": "tryex.py",
         "source": "try:\n    n = int(\"abc\")\n    print(n)\nexcept ValueError:\n    print(\"Not a number\")\nprint(\"Program continues\")",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 94,
-      "lengthSec": 32,
+      "startSec": 111,
+      "lengthSec": 42,
       "onScreen": "Flow: try block with a failing line; arrow jumps to the matching except; both rejoin before the next line",
       "animation": "A path enters a box, a lightning bolt hits one line, and the path jumps to a separate box before rejoining",
       "sfx": [],
-      "narration": "Look at the path. Python enters the try block, and runs line by line. At the failing line, it stops, and jumps to the except that matches the error type. After the except block, both paths rejoin, and the program continues with the next line. Lines after the failing one, inside the try block, are skipped.",
+      "narration": "Look at the path. Python enters the try block, and runs line by line. At the failing line, it stops, and jumps to the except that matches the error type. After the except block, both paths rejoin, and the program continues with the next line. Lines after the failing one, inside the try block, are skipped. Use try when a problem can happen even in good code, like bad user input or a missing file.",
       "props": {
         "lines": [
           "Look at the path.",
@@ -293,14 +293,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 126,
-      "lengthSec": 40,
+      "startSec": 153,
+      "lengthSec": 46,
       "onScreen": "finally.py: three inputs, three outcomes",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] [TRACK text=5] We try three inputs. [HL 3] Ten divided by the number. [HL 4] A bad number is a value error. [HL 6] Zero is a zero division error. Two except blocks, two different messages. [HL 8] Else runs only if nothing went wrong. [HL 10] Finally runs every time. For five, we see two, ok, done five. For x, bad number, done x. For zero, zero, done zero.",
+      "narration": "[HL 1] [TRACK text=5] We try three inputs. [HL 3] Ten divided by the number. [HL 4] A bad number is a value error. [HL 6] Zero is a zero division error. Two except blocks, two different messages. [HL 8] Else runs only if nothing went wrong. [HL 10] Finally runs every time. For five, we see two, ok, done five. For x, bad number, done x. For zero, zero, done zero. Finally is the place for clean up work. Closing a file or saying goodbye belong there, because finally runs whether the try worked or failed.",
       "code": {
         "file": "finally.py",
         "source": "for text in [\"5\", \"x\", \"0\"]:\n    try:\n        print(10 // int(text))\n    except ValueError:\n        print(\"bad number\")\n    except ZeroDivisionError:\n        print(\"zero!\")\n    else:\n        print(\"ok\")\n    finally:\n        print(\"done\", text)",
@@ -315,15 +315,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 166,
-      "lengthSec": 20,
+      "startSec": 199,
+      "lengthSec": 25,
       "onScreen": "Terminal: python finally.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as finally dot py. In the terminal, type python, space, finally dot py. Two, ok, done five. Bad number, done x. Zero, done zero.",
+      "narration": "Save the file as finally dot py. In the terminal, type python, space, finally dot py. Two, ok, done five. Bad number, done x. Zero, done zero. Add the text twenty to the list, and the program prints zero, ok, done twenty.",
       "props": {
         "lines": [
           {
@@ -360,7 +360,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 186,
+      "startSec": 224,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -381,15 +381,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 216,
-      "lengthSec": 40,
+      "startSec": 254,
+      "lengthSec": 47,
       "onScreen": "BUG OF THE DAY: a bare except hides the real bug",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We misspelled total. That is a name error. But the bare except catches it, and prints, please enter a number. A misleading message, and the real bug is hidden. Never use except with no type. Catch the specific error you expect, such as value error, and let other errors show themselves.",
+      "narration": "Bug of the Day. We misspelled total. That is a name error. But the bare except catches it, and prints, please enter a number. A misleading message, and the real bug is hidden. Never use except with no type. Catch the specific error you expect, such as value error, and let other errors show themselves. A wrong message is worse than a crash. The crash at least shows the real problem. Catch only what you can handle, and let every other error stop the program.",
       "props": {
         "wrongCode": "try:\n    print(totl)\nexcept:\n    print(\"Please enter a number\")",
         "fixedCode": "total = 5\ntry:\n    print(total)\nexcept ValueError:\n    print(\"Please enter a number\")",
@@ -414,7 +414,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 256,
+      "startSec": 301,
       "lengthSec": 8,
       "onScreen": "Why did the exception go to therapy? It could not handle it.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -426,19 +426,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 264,
-      "lengthSec": 20,
+      "startSec": 309,
+      "lengthSec": 22,
       "onScreen": "Task card: catch a ValueError",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Ask for a number with input, convert it with int, and print Not a number if the conversion fails. Comment your answer below."
+      "narration": "Your challenge. Ask for a number with input, convert it with int, and print Not a number if the conversion fails. Hint: put the int line in try, and catch value error. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 284,
+      "startSec": 331,
       "lengthSec": 15,
       "onScreen": "Next: EP 55 · Raising and custom exceptions",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

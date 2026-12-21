@@ -2,7 +2,7 @@
   "ep": 85,
   "title": "pathlib and os",
   "module": 9,
-  "lengthSec": 325,
+  "lengthSec": 390,
   "colours": {
     "bg": "#FFF4EC",
     "accent": "#FF6F59"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python pathlib: Work with Files and Folders the Right Way | Python Programming EP 85",
-    "description": "In this episode you will build paths with pathlib, read, write and list files and avoid hard-coded paths, with Xecxec the crab. 0:00 Intro · 0:15 Paths as objects · 1:06 Path objects · 1:50 Build, do not type · 2:28 Second program · 3:32 Recap · 4:02 Bug of the Day · 4:50 Challenge · 5:10 Next episode",
+    "description": "In this episode you will build paths with pathlib, read, write and list files and avoid hard-coded paths, with Xecxec the crab. 0:00 Intro · 0:15 Paths as objects · 1:22 Path objects · 2:17 Build, do not type · 3:02 Second program · 4:30 Recap · 5:00 Bug of the Day · 5:52 Challenge · 6:15 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Paths as objects"
       },
       {
-        "t": "1:06",
+        "t": "1:22",
         "label": "Path objects"
       },
       {
-        "t": "1:50",
+        "t": "2:17",
         "label": "Build, do not type"
       },
       {
-        "t": "2:28",
+        "t": "3:02",
         "label": "Second program"
       },
       {
-        "t": "3:32",
+        "t": "4:30",
         "label": "Recap"
       },
       {
-        "t": "4:02",
+        "t": "5:00",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:50",
+        "t": "5:52",
         "label": "Challenge"
       },
       {
-        "t": "5:10",
+        "t": "6:15",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 51,
+      "lengthSec": 67,
       "onScreen": "\"Paths as objects\": three numbered lines (1. Path(\"a\") / \"b\" joins pieces with the right slash; 2. p.exists(), p.read_text(), p.write_text(); 3. glob finds files by pattern) and an analogy card: a street address that works on every map: you build it from pieces, instead of writing the full road by hand",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Pathlib gives you a Path object for every file and folder. Join pieces with the slash operator, and Python uses the right separator for the computer it is running on. A Path can tell you its name, its stem, its suffix and its parent. It can check if it exists, read text, write text, and list the files in a folder with glob. Think of a street address that works on every map, built from pieces. Never write a full path like C colon backslash Users by hand. It breaks on another computer.",
+      "narration": "Pathlib gives you a Path object for every file and folder. Join pieces with the slash operator, and Python uses the right separator for the computer it is running on. A Path can tell you its name, its stem, its suffix and its parent. It can check if it exists, read text, write text, and list the files in a folder with glob. Think of a street address that works on every map, built from pieces. Never write a full path like C colon backslash Users by hand. It breaks on another computer. Pathlib is the modern way, and the os module is the older way. You see both in real code. For new code, prefer pathlib, because a Path object carries its own tools.",
       "props": {
         "lines": [
           "Path(\"a\") / \"b\" joins pieces with the right slash",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 66,
-      "lengthSec": 44,
+      "startSec": 82,
+      "lengthSec": 55,
       "onScreen": "paths.py: build a path, and ask it questions",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] Import Path. [HL 3] A path to a file. [HL 4] Does it exist? True. [HL 5] The stem is the name without the extension. The suffix is the extension. Notes, and dot txt. [HL 6] Read text gives the content in one step, with no open and no close. Two lines. [HL 7] The slash operator joins pieces, so the separator is always right for your computer. [HL 8] As posix shows the path with forward slashes, the same everywhere. [HL 9] The parent is the folder. The name is the last part.",
+      "narration": "[HL 1] Import Path. [HL 3] A path to a file. [HL 4] Does it exist? True. [HL 5] The stem is the name without the extension. The suffix is the extension. Notes, and dot txt. [HL 6] Read text gives the content in one step, with no open and no close. Two lines. [HL 7] The slash operator joins pieces, so the separator is always right for your computer. [HL 8] As posix shows the path with forward slashes, the same everywhere. [HL 9] The parent is the folder. The name is the last part. Notice that read text opens, reads and closes the file in one call. For small files, it saves the whole with block.",
       "code": {
         "file": "paths.py",
         "source": "from pathlib import Path\n\np = Path(\"notes.txt\")\nprint(p.exists())\nprint(p.stem, p.suffix)\nprint(p.read_text().splitlines())\nlog = Path(\"data\") / \"log.txt\"\nprint(log.as_posix())\nprint(log.parent.name, log.name)",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 110,
-      "lengthSec": 38,
+      "startSec": 137,
+      "lengthSec": 45,
       "onScreen": "Folder pieces snap together into a path; a Windows computer and a Linux computer each use their own separator",
       "animation": "Folder blocks labelled data and log.txt snap together with a slash symbol; two computers show different separators from the same code",
       "sfx": [],
-      "narration": "Here is the idea. You never write the separator yourself. You give Path the pieces, and the slash operator joins them. On Windows, Python joins with a backslash. On Mac and Linux, with a slash. The same code works on both. A path typed by hand works on one computer only. An example is C colon backslash Users backslash Asha. It often works for one person only.",
+      "narration": "Here is the idea. You never write the separator yourself. You give Path the pieces, and the slash operator joins them. On Windows, Python joins with a backslash. On Mac and Linux, with a slash. The same code works on both. A path typed by hand works on one computer only. An example is C colon backslash Users backslash Asha. It often works for one person only. Build paths from pieces, and your program works for every student, on every computer.",
       "props": {
         "lines": [
           "Here is the idea.",
@@ -266,14 +266,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 148,
-      "lengthSec": 40,
+      "startSec": 182,
+      "lengthSec": 51,
       "onScreen": "folder.py: glob, stat, write_text and iterdir",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] Import Path. [HL 3] A folder called data. [HL 4] Glob finds every file that ends in dot txt. Sorted gives a steady order. [HL 5] The name, and the size in bytes. A dot txt has three, b dot txt has five. [HL 6] A new path inside the folder. [HL 7] Write text creates the file. [HL 8] It exists now. True. [HL 9] Iterdir lists everything in the folder. Now there are three files.",
+      "narration": "[HL 1] Import Path. [HL 3] A folder called data. [HL 4] Glob finds every file that ends in dot txt. Sorted gives a steady order. [HL 5] The name, and the size in bytes. A dot txt has three, b dot txt has five. [HL 6] A new path inside the folder. [HL 7] Write text creates the file. [HL 8] It exists now. True. [HL 9] Iterdir lists everything in the folder. Now there are three files. Glob uses a star as a wildcard. Star dot txt means any name that ends in dot txt. Two stars in a glob pattern search every folder inside the folder too.",
       "code": {
         "file": "folder.py",
         "source": "from pathlib import Path\n\nfolder = Path(\"data\")\nfor f in sorted(folder.glob(\"*.txt\")):\n    print(f.name, f.stat().st_size)\nout = folder / \"new.txt\"\nout.write_text(\"hello\")\nprint(out.exists())\nprint(sorted(p.name for p in folder.iterdir()))",
@@ -288,15 +288,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 188,
-      "lengthSec": 24,
+      "startSec": 233,
+      "lengthSec": 37,
       "onScreen": "Terminal: python folder.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as folder dot py. In the terminal, type python, space, folder dot py. True, notes .txt, the two lines, data slash log dot txt, data log.txt. Then a.txt 3, b.txt 5, True, and the three file names.",
+      "narration": "Save the file as folder dot py. In the terminal, type python, space, folder dot py. True, then notes and dot txt, the two lines, data slash log dot txt, and data, log dot txt. Then a dot txt three, b dot txt five, True, and the three file names. Run it a second time. New dot txt already exists, and write text replaces its content.",
       "props": {
         "lines": [
           {
@@ -325,7 +325,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 212,
+      "startSec": 270,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -346,15 +346,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 242,
-      "lengthSec": 40,
+      "startSec": 300,
+      "lengthSec": 44,
       "onScreen": "BUG OF THE DAY: a hard-coded Windows path",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. The path says C colon, Users, Asha, notes. It works on Asha's laptop. On any other computer, with another user name, or on a Mac, there is no such folder. File not found error. Build the path from where your script lives, with pathlib, and it works anywhere.",
+      "narration": "Bug of the Day. The path says C colon, Users, Asha, notes. It works on Asha's laptop. On any other computer, with another user name, or on a Mac, there is no such folder. File not found error. Build the path from where your script lives, with pathlib, and it works anywhere. Path of dunder file dot parent gives the folder of the script itself. Join your file names to that folder, and the script finds its files from anywhere.",
       "props": {
         "wrongCode": "with open(\"C:\\\\Users\\\\Asha\\\\notes.txt\") as f:\n    print(f.read())",
         "fixedCode": "from pathlib import Path\n\nfolder = Path(__file__).parent\nprint((folder / \"notes.txt\").read_text().strip())",
@@ -381,7 +381,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 282,
+      "startSec": 344,
       "lengthSec": 8,
       "onScreen": "Why did the path get lost? It was hard-coded to the wrong address.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -393,19 +393,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 290,
-      "lengthSec": 20,
+      "startSec": 352,
+      "lengthSec": 23,
       "onScreen": "Task card: list your pictures",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Print the names of all dot png files in a folder called images, sorted, using pathlib. Comment your answer below."
+      "narration": "Your challenge. Print the names of all dot png files in a folder called images, sorted, using pathlib. Hint: use glob with star dot png, wrap it in sorted, and print each name. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 310,
+      "startSec": 375,
       "lengthSec": 15,
       "onScreen": "Next: EP 86 · Command-line scripts (sys.argv, argparse)",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

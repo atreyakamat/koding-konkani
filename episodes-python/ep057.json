@@ -2,7 +2,7 @@
   "ep": 57,
   "title": "Writing your own module",
   "module": 6,
-  "lengthSec": 303,
+  "lengthSec": 344,
   "colours": {
     "bg": "#FFD8BE",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python: if __name__ == \"__main__\" Explained | Python Programming EP 57",
-    "description": "In this episode you will put reusable functions in a module, explain what __name__ holds and keep test code from running on import, with Xecxec the crab. 0:00 Intro · 0:16 Run or imported? · 0:55 A module with a guard · 1:35 Two ways to start a file · 2:09 Second program · 3:09 Recap · 3:40 Bug of the Day · 4:28 Challenge · 4:48 Next episode",
+    "description": "In this episode you will put reusable functions in a module, explain what __name__ holds and keep test code from running on import, with Xecxec the crab. 0:00 Intro · 0:16 Run or imported? · 1:07 A module with a guard · 1:54 Two ways to start a file · 2:36 Second program · 3:41 Recap · 4:12 Bug of the Day · 5:05 Challenge · 5:29 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Run or imported?"
       },
       {
-        "t": "0:55",
+        "t": "1:07",
         "label": "A module with a guard"
       },
       {
-        "t": "1:35",
+        "t": "1:54",
         "label": "Two ways to start a file"
       },
       {
-        "t": "2:09",
+        "t": "2:36",
         "label": "Second program"
       },
       {
-        "t": "3:09",
+        "t": "3:41",
         "label": "Recap"
       },
       {
-        "t": "3:40",
+        "t": "4:12",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:28",
+        "t": "5:05",
         "label": "Challenge"
       },
       {
-        "t": "4:48",
+        "t": "5:29",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 16,
-      "lengthSec": 39,
+      "lengthSec": 51,
       "onScreen": "\"Run or imported?\": three numbered lines (1. Python sets __name__ for every file; 2. A file run directly has __name__ equal to \"__main__\"; 3. An imported file has its own file name instead) and an analogy card: a shop with a front counter and a storeroom: the demo runs only when the shop is opened directly, not when someone borrows a tool",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "When Python runs a file, it sets a special name called dunder name. If you run the file directly, dunder name is the text, dunder main. If another file imports it, dunder name is the module's own name. So you can put an if at the bottom, if dunder name equals dunder main. Code under that if runs only when the file is run directly, not when it is imported.",
+      "narration": "When Python runs a file, it sets a special name called dunder name. If you run the file directly, dunder name is the text, dunder main. If another file imports it, dunder name is the module's own name. So you can put an if at the bottom, if dunder name equals dunder main. Code under that if runs only when the file is run directly, not when it is imported. Dunder means double underscore. Python uses dunder names for its own special values. You meet many more of them when we study classes.",
       "props": {
         "lines": [
           "Python sets __name__ for every file",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 55,
-      "lengthSec": 40,
+      "startSec": 67,
+      "lengthSec": 47,
       "onScreen": "usearea.py: importing shape.py does not run its demo",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] Import our module. Python runs shape dot py from top to bottom. It defines area, and then reaches the guard. Dunder name is shape here, not main, so the test line is skipped. [HL 2] Use the module's function. Twenty. [HL 3] The module's name is simply shape. If you run shape dot py directly, you see its test print instead.",
+      "narration": "[HL 1] Import our module. Python runs shape dot py from top to bottom. It defines area, and then reaches the guard. Dunder name is shape here, not main, so the test line is skipped. [HL 2] Use the module's function. Twenty. [HL 3] The module's name is simply shape. If you run shape dot py directly, you see its test print instead. Notice that importing a file runs it from top to bottom. Every def and every top level line runs. The guard is what keeps the test line quiet.",
       "code": {
         "file": "usearea.py",
         "source": "import shape\nprint(shape.area(4, 5))\nprint(shape.__name__)",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 95,
-      "lengthSec": 34,
+      "startSec": 114,
+      "lengthSec": 42,
       "onScreen": "Two panels: running shape.py directly gives __name__ = '__main__' and the demo runs; importing it gives __name__ = 'shape' and the demo is skipped",
       "animation": "Two panels with the value of __name__ flipping; the guarded line lights up on the left and stays grey on the right",
       "sfx": [],
-      "narration": "Here are the two cases side by side. On the left, you run the file directly. The name is main, the guard is True, and the test code runs. On the right, another file imports it. The name is the module's own name, the guard is False, and the test is skipped. One file, two behaviours, chosen by one if.",
+      "narration": "Here are the two cases side by side. On the left, you run the file directly. The name is main, the guard is True, and the test code runs. On the right, another file imports it. The name is the module's own name, the guard is False, and the test is skipped. One file, two behaviours, chosen by one if. Almost every Python file you find online ends with this guard. Now you know why.",
       "props": {
         "lines": [
           "Here are the two cases side by side.",
@@ -247,14 +247,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 129,
-      "lengthSec": 40,
+      "startSec": 156,
+      "lengthSec": 42,
       "onScreen": "shape_run.py: print __name__ and use the guard in a script",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A small function. [HL 2] Return the product. [HL 3] Print the special name. When we run this file directly, it says dunder main. [HL 4] The guard. [HL 5] True, so the test line runs. Six. If another file imports this file, the guard is False. Only the function is defined.",
+      "narration": "[HL 1] A small function. [HL 2] Return the product. [HL 3] Print the special name. When we run this file directly, it says dunder main. [HL 4] The guard. [HL 5] True, so the test line runs. Six. If another file imports this file, the guard is False. Only the function is defined. Put the code that you use for trying out the module under the guard. Then the same file is both a library for others and a small program you can run.",
       "code": {
         "file": "shape_run.py",
         "source": "def area(w, h):\n    return w * h\nprint(__name__)\nif __name__ == \"__main__\":\n    print(area(2, 3))",
@@ -269,15 +269,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 169,
-      "lengthSec": 20,
+      "startSec": 198,
+      "lengthSec": 23,
       "onScreen": "Terminal: python shape_run.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as shape_run dot py. In the terminal, type python, space, shape_run dot py. Dunder main, then six.",
+      "narration": "Save the file as shape_run dot py. In the terminal, type python, space, shape_run dot py. Dunder main, then six. Remove the guard and import the file from another script. The six prints there too.",
       "props": {
         "lines": [
           {
@@ -298,7 +298,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 189,
+      "startSec": 221,
       "lengthSec": 31,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -319,15 +319,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 220,
-      "lengthSec": 40,
+      "startSec": 252,
+      "lengthSec": 45,
       "onScreen": "BUG OF THE DAY: test code runs on import",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. Our module prints a test line at the top level. We import it, and the test line appears in our own program's output. Every top level line of a module runs when it is imported. Wrap the test in the main guard, and now it runs only when you run the module directly.",
+      "narration": "Bug of the Day. Our module prints a test line at the top level. We import it, and the test line appears in our own program's output. Every top level line of a module runs when it is imported. Wrap the test in the main guard, and now it runs only when you run the module directly. Keep the top level of a module for definitions only. Functions, classes and constants are fine. Prints and input calls belong under the guard.",
       "props": {
         "wrongCode": "import shape\nprint(shape.area(4, 5))",
         "fixedCode": "import shape\nprint(shape.area(4, 5))",
@@ -350,7 +350,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 260,
+      "startSec": 297,
       "lengthSec": 8,
       "onScreen": "Why was the module so well behaved? It knew when it was main, and when it was only a guest.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -362,19 +362,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 268,
-      "lengthSec": 20,
+      "startSec": 305,
+      "lengthSec": 24,
       "onScreen": "Task card: guard a demo",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Write a module file with one function, and a demo print guarded by the main guard. Comment your answer below."
+      "narration": "Your challenge. Write a module file with one function, and a demo print guarded by the main guard. Hint: put the print under if dunder name equals dunder main, at the bottom of the file. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 288,
+      "startSec": 329,
       "lengthSec": 15,
       "onScreen": "Next: EP 58 · pip and virtual environments",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

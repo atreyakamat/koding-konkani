@@ -2,7 +2,7 @@
   "ep": 49,
   "title": "Higher-order functions",
   "module": 5,
-  "lengthSec": 301,
+  "lengthSec": 355,
   "colours": {
     "bg": "#D9C9FF",
     "accent": "#FF6F59"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Higher-Order Functions: Functions as Values | Python Programming EP 49",
-    "description": "In this episode you will pass a function as an argument, return a function from a function and tell passing a function from calling it, with Xecxec the crab. 0:00 Intro · 0:15 Functions are values · 0:57 Passing functions · 1:37 Passing versus calling · 2:08 Second program · 3:08 Recap · 3:38 Bug of the Day · 4:26 Challenge · 4:46 Next episode",
+    "description": "In this episode you will pass a function as an argument, return a function from a function and tell passing a function from calling it, with Xecxec the crab. 0:00 Intro · 0:15 Functions are values · 1:11 Passing functions · 2:01 Passing versus calling · 2:41 Second program · 3:53 Recap · 4:23 Bug of the Day · 5:15 Challenge · 5:40 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Functions are values"
       },
       {
-        "t": "0:57",
+        "t": "1:11",
         "label": "Passing functions"
       },
       {
-        "t": "1:37",
+        "t": "2:01",
         "label": "Passing versus calling"
       },
       {
-        "t": "2:08",
+        "t": "2:41",
         "label": "Second program"
       },
       {
-        "t": "3:08",
+        "t": "3:53",
         "label": "Recap"
       },
       {
-        "t": "3:38",
+        "t": "4:23",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:26",
+        "t": "5:15",
         "label": "Challenge"
       },
       {
-        "t": "4:46",
+        "t": "5:40",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 42,
+      "lengthSec": 56,
       "onScreen": "\"Functions are values\": three numbered lines (1. A function name is a value you can pass around; 2. Brackets mean call it now; 3. A function can return another function) and an analogy card: a chef handing a recipe card to an assistant: the card is passed around, and the cooking happens only when someone follows it",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A function name, without brackets, is a value. You can tie it to another name, put it in a list, or pass it to another function. Brackets mean, call it now. No brackets means, here is the function itself. Think of a chef handing a recipe card to an assistant. The card is passed around, and the cooking happens only when someone follows it. A function that takes or returns functions is called higher order.",
+      "narration": "A function name, without brackets, is a value. You can tie it to another name, put it in a list, or pass it to another function. Brackets mean, call it now. No brackets means, here is the function itself. Think of a chef handing a recipe card to an assistant. The card is passed around, and the cooking happens only when someone follows it. A function that takes or returns functions is called higher order. You already used this idea. Sorted with key equals len passes the len function to sorted. Map and filter take functions too. Now you can write such functions yourself.",
       "props": {
         "lines": [
           "A function name is a value you can pass around",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 57,
-      "lengthSec": 40,
+      "startSec": 71,
+      "lengthSec": 50,
       "onScreen": "hof.py: apply takes a function and a value",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] Apply takes a function and a value. [HL 2] It calls the function on the value. [HL 3] Double. [HL 4] Returns n times two. [HL 5] Square. [HL 6] Returns n times n. [HL 7] We pass double, with no brackets. Python gives it to apply, which calls it with five. Ten. [HL 8] Pass square instead, and the same apply gives twenty five. The behaviour is now a choice we make at the call.",
+      "narration": "[HL 1] Apply takes a function and a value. [HL 2] It calls the function on the value. [HL 3] Double. [HL 4] Returns n times two. [HL 5] Square. [HL 6] Returns n times n. [HL 7] We pass double, with no brackets. Python gives it to apply, which calls it with five. Ten. [HL 8] Pass square instead, and the same apply gives twenty five. The behaviour is now a choice we make at the call. Notice that apply never knows which function it gets. It only calls func of value. So you can add a third function later, and apply works with it at once.",
       "code": {
         "file": "hof.py",
         "source": "def apply(func, value):\n    return func(value)\ndef double(n):\n    return n * 2\ndef square(n):\n    return n * n\nprint(apply(double, 5))\nprint(apply(square, 5))",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 97,
-      "lengthSec": 31,
+      "startSec": 121,
+      "lengthSec": 40,
       "onScreen": "Two cards: double (the function itself, handed over) and double(5) (the answer 10)",
       "animation": "A function card slides to another box; a second card with brackets turns into a number",
       "sfx": [],
-      "narration": "Here is the distinction. Double, with no brackets, is the function itself, a card you can hand to someone. Double of five, with brackets, is the result of running it, the number ten. Passing and calling are different things. When a function wants a function, hand over the card. Do not run it first.",
+      "narration": "Here is the distinction. Double, with no brackets, is the function itself, a card you can hand to someone. Double of five, with brackets, is the result of running it, the number ten. Passing and calling are different things. When a function wants a function, hand over the card. Do not run it first. Read the brackets carefully in every line. They decide whether you pass a function or run it.",
       "props": {
         "lines": [
           "Here is the distinction.",
@@ -253,14 +253,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 128,
-      "lengthSec": 40,
+      "startSec": 161,
+      "lengthSec": 50,
       "onScreen": "compose.py: make_adder returns a new function",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A function that takes k. [HL 2] Inside, another function, add. [HL 3] It adds x and k. It remembers k from the outer function. [HL 4] We return add itself, with no brackets. [HL 5] Calling make adder with five gives back a new function, tied to add five. [HL 6] Add five of ten is fifteen. [HL 7] Or call twice in one line. Make adder one, then call it with one. Two.",
+      "narration": "[HL 1] A function that takes k. [HL 2] Inside, another function, add. [HL 3] It adds x and k. It remembers k from the outer function. [HL 4] We return add itself, with no brackets. [HL 5] Calling make adder with five gives back a new function, tied to add five. [HL 6] Add five of ten is fifteen. [HL 7] Or call twice in one line. Make adder one, then call it with one. Two. The inner function remembers k even after make adder returns. This memory is called a closure. Each call to make adder creates a new add with its own k.",
       "code": {
         "file": "compose.py",
         "source": "def make_adder(k):\n    def add(x):\n        return x + k\n    return add\nadd5 = make_adder(5)\nprint(add5(10))\nprint(make_adder(1)(1))",
@@ -275,15 +275,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 168,
-      "lengthSec": 20,
+      "startSec": 211,
+      "lengthSec": 22,
       "onScreen": "Terminal: python compose.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as compose dot py. In the terminal, type python, space, compose dot py. Fifteen, then two.",
+      "narration": "Save the file as compose dot py. In the terminal, type python, space, compose dot py. Fifteen, then two. Make an adder for one hundred, and call it with one. You get one hundred one.",
       "props": {
         "lines": [
           {
@@ -304,7 +304,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 188,
+      "startSec": 233,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -325,15 +325,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 218,
-      "lengthSec": 40,
+      "startSec": 263,
+      "lengthSec": 44,
       "onScreen": "BUG OF THE DAY: calling instead of passing",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We wrote double with brackets. That calls double right now, with no number. Python says, type error, double is missing one required positional argument, n. We wanted to hand over the function, not run it. Remove the brackets, and apply receives the function itself.",
+      "narration": "Bug of the Day. We wrote double with brackets. That calls double right now, with no number. Python says, type error, double is missing one required positional argument, n. We wanted to hand over the function, not run it. Remove the brackets, and apply receives the function itself. The message says a required argument is missing, which feels strange because we gave five to apply. But double ran first, with nothing at all. The brackets triggered the call too early.",
       "props": {
         "wrongCode": "def apply(func, value):\n    return func(value)\ndef double(n):\n    return n * 2\nprint(apply(double(), 5))",
         "fixedCode": "def apply(func, value):\n    return func(value)\ndef double(n):\n    return n * 2\nprint(apply(double, 5))",
@@ -360,7 +360,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 258,
+      "startSec": 307,
       "lengthSec": 8,
       "onScreen": "Why did the function pass the baton? It believed in teamwork.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -372,19 +372,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 266,
-      "lengthSec": 20,
+      "startSec": 315,
+      "lengthSec": 25,
       "onScreen": "Task card: pass a function into another",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Write apply twice of f, x that returns ff of x. Use it with a function that adds 3 to 10. Comment your answer below."
+      "narration": "Your challenge. Write apply twice of f, x that returns ff of x. Use it with a function that adds 3 to 10. Hint: inside apply twice, call f on x, then call f again on that result. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 286,
+      "startSec": 340,
       "lengthSec": 15,
       "onScreen": "Next: EP 50 · Mini project: Calculator",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

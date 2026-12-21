@@ -2,7 +2,7 @@
   "ep": 47,
   "title": "Recursion",
   "module": 5,
-  "lengthSec": 299,
+  "lengthSec": 353,
   "colours": {
     "bg": "#D9C9FF",
     "accent": "#FF6F59"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Recursion: Functions That Call Themselves | Python Programming EP 47",
-    "description": "In this episode you will write a function that calls itself, always include a base case and read a RecursionError, with Xecxec the crab. 0:00 Intro · 0:15 A function that calls itself · 0:54 Factorial · 1:34 The call stack · 2:06 Second program · 3:06 Recap · 3:36 Bug of the Day · 4:24 Challenge · 4:44 Next episode",
+    "description": "In this episode you will write a function that calls itself, always include a base case and read a RecursionError, with Xecxec the crab. 0:00 Intro · 0:15 A function that calls itself · 1:08 Factorial · 2:05 The call stack · 2:46 Second program · 3:48 Recap · 4:18 Bug of the Day · 5:10 Challenge · 5:38 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "A function that calls itself"
       },
       {
-        "t": "0:54",
+        "t": "1:08",
         "label": "Factorial"
       },
       {
-        "t": "1:34",
+        "t": "2:05",
         "label": "The call stack"
       },
       {
-        "t": "2:06",
+        "t": "2:46",
         "label": "Second program"
       },
       {
-        "t": "3:06",
+        "t": "3:48",
         "label": "Recap"
       },
       {
-        "t": "3:36",
+        "t": "4:18",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:24",
+        "t": "5:10",
         "label": "Challenge"
       },
       {
-        "t": "4:44",
+        "t": "5:38",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 39,
+      "lengthSec": 53,
       "onScreen": "\"A function that calls itself\": three numbered lines (1. The function calls itself on a smaller problem; 2. The base case stops the calls; 3. Every call waits for the one it started) and an analogy card: Russian dolls: open one and you find a smaller doll, until the smallest doll that does not open",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Recursion means a function calls itself, on a smaller version of the problem. Think of Russian dolls. Open one and you find a smaller doll, until you reach the smallest, which does not open. That smallest doll is the base case. It stops the calls. Without a base case, the function calls itself forever, until Python stops it with an error. Every call waits for the smaller call it started.",
+      "narration": "Recursion means a function calls itself, on a smaller version of the problem. Think of Russian dolls. Open one and you find a smaller doll, until you reach the smallest, which does not open. That smallest doll is the base case. It stops the calls. Without a base case, the function calls itself forever, until Python stops it with an error. Every call waits for the smaller call it started. Every recursive function has the same two parts. A base case that answers at once. And a recursive case that calls the function on a smaller problem.",
       "props": {
         "lines": [
           "The function calls itself on a smaller problem",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 54,
-      "lengthSec": 40,
+      "startSec": 68,
+      "lengthSec": 57,
       "onScreen": "fact.py: factorial of 5 by recursion",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A function that takes n. [HL 2] The base case. If n is one, [HL 3] the answer is one, and no more calls are made. [HL 4] The recursive case. Five times factorial of four. Python must first find factorial of four. That needs factorial of three, then two, down to one. [HL 5] Call it with five. Then the answers come back up. One, two, six, twenty four, one hundred twenty. Five factorial is one hundred twenty.",
+      "narration": "[HL 1] A function that takes n. [HL 2] The base case. If n is one, [HL 3] the answer is one, and no more calls are made. [HL 4] The recursive case. Five times factorial of four. Python must first find factorial of four. That needs factorial of three, then two, down to one. [HL 5] Call it with five. Then the answers come back up. One, two, six, twenty four, one hundred twenty. Five factorial is one hundred twenty. Notice that each call has its own n. Five, four, three, two and one all exist at the same time, each in its own call. That is why recursion uses more memory than a loop.",
       "code": {
         "file": "fact.py",
         "source": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\nprint(factorial(5))",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 94,
-      "lengthSec": 32,
+      "startSec": 125,
+      "lengthSec": 41,
       "onScreen": "Five boxes stacked: factorial(5) at the bottom waiting, up to factorial(1) at the top; then answers flow back down",
       "animation": "Boxes stack up with a pop for each call; the top box returns 1 and the boxes pop off one by one, each passing a value down",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the stack. Factorial of five calls factorial of four, and waits. That calls factorial of three, and waits. Down to factorial of one, which answers at once, with one. Now the waiting calls finish, one by one, from the top down. Two, six, twenty four, one hundred twenty. Each call keeps its own n.",
+      "narration": "Here is the stack. Factorial of five calls factorial of four, and waits. That calls factorial of three, and waits. Down to factorial of one, which answers at once, with one. Now the waiting calls finish, one by one, from the top down. Two, six, twenty four, one hundred twenty. Each call keeps its own n. Draw the stack on paper for small values. It is the best way to understand a recursive function.",
       "props": {
         "lines": [
           "Here is the stack.",
@@ -286,14 +286,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 126,
-      "lengthSec": 40,
+      "startSec": 166,
+      "lengthSec": 42,
       "onScreen": "countdown.py: count down, then stop at the base case",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A function that takes n. [HL 2] The base case. At zero, [HL 3] print Liftoff, [HL 4] and return. [HL 5] Otherwise, print n. [HL 6] And call countdown again with one less. Three, two, one, Liftoff. Each call makes the problem smaller, and the base case guarantees that it ends.",
+      "narration": "[HL 1] A function that takes n. [HL 2] The base case. At zero, [HL 3] print Liftoff, [HL 4] and return. [HL 5] Otherwise, print n. [HL 6] And call countdown again with one less. Three, two, one, Liftoff. Each call makes the problem smaller, and the base case guarantees that it ends. The print comes before the recursive call here. So the numbers print on the way down. Move the print after the call, and the numbers print in the opposite order, one, two, three.",
       "code": {
         "file": "countdown.py",
         "source": "def countdown(n):\n    if n == 0:\n        print(\"Liftoff\")\n        return\n    print(n)\n    countdown(n - 1)\ncountdown(3)",
@@ -308,7 +308,7 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 166,
+      "startSec": 208,
       "lengthSec": 20,
       "onScreen": "Terminal: python countdown.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
@@ -316,7 +316,7 @@
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as countdown dot py. In the terminal, type python, space, countdown dot py. Three, two, one, Liftoff.",
+      "narration": "Save the file as countdown dot py. In the terminal, type python, space, countdown dot py. Three, two, one, Liftoff. Call countdown with five, and you hear a longer countdown.",
       "props": {
         "lines": [
           {
@@ -345,7 +345,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 186,
+      "startSec": 228,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -366,15 +366,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 216,
-      "lengthSec": 40,
+      "startSec": 258,
+      "lengthSec": 44,
       "onScreen": "BUG OF THE DAY: a missing base case",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. Our countdown has no base case. It prints three, two, one, zero, minus one, and keeps going. After about a thousand calls, Python stops it with a recursion error, maximum recursion depth exceeded. Python protects itself from endless calls. Add a base case that returns, and the countdown ends.",
+      "narration": "Bug of the Day. Our countdown has no base case. It prints three, two, one, zero, minus one, and keeps going. After about a thousand calls, Python stops it with a recursion error, maximum recursion depth exceeded. Python protects itself from endless calls. Add a base case that returns, and the countdown ends. Always ask two questions about a recursive function. Does every call get closer to the base case? And does the base case really return without another call?",
       "props": {
         "wrongCode": "def countdown(n):\n    print(n)\n    countdown(n - 1)\ncountdown(3)",
         "fixedCode": "def countdown(n):\n    if n == 0:\n        print(\"Liftoff\")\n        return\n    print(n)\n    countdown(n - 1)\ncountdown(3)",
@@ -399,7 +399,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 256,
+      "startSec": 302,
       "lengthSec": 8,
       "onScreen": "To understand recursion, you must first understand recursion.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -411,19 +411,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 264,
-      "lengthSec": 20,
+      "startSec": 310,
+      "lengthSec": 28,
       "onScreen": "Task card: a recursive sum",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Write a recursive function total of n that returns 1 plus 2 plus ... plus n, and print total of 4. Comment your answer below."
+      "narration": "Your challenge. Write a recursive function total of n that returns 1 plus 2 plus ... plus n, and print total of 4. Hint: the base case is n equals one, and the recursive case is n plus total of n minus one. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 284,
+      "startSec": 338,
       "lengthSec": 15,
       "onScreen": "Next: EP 48 · Docstrings and type hints",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

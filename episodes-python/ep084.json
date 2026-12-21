@@ -2,7 +2,7 @@
   "ep": 84,
   "title": "Fetching web data (requests, JSON from an API)",
   "module": 9,
-  "lengthSec": 323,
+  "lengthSec": 388,
   "colours": {
     "bg": "#FFF4EC",
     "accent": "#FF6F59"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python: Fetch Data from a Web API (requests and JSON) | Python Programming EP 84",
-    "description": "In this episode you will read JSON that an API returns, know what requests.get looks like and always set a timeout, with Xecxec the crab. 0:00 Intro · 0:15 Ask, wait, read · 1:10 Reading a recorded response · 1:55 JSON becomes a dictionary · 2:27 Second program · 3:27 Recap · 4:00 Bug of the Day · 4:48 Challenge · 5:08 Next episode",
+    "description": "In this episode you will read JSON that an API returns, know what requests.get looks like and always set a timeout, with Xecxec the crab. 0:00 Intro · 0:15 Ask, wait, read · 1:27 Reading a recorded response · 2:26 JSON becomes a dictionary · 3:09 Second program · 4:18 Recap · 4:51 Bug of the Day · 5:47 Challenge · 6:13 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Ask, wait, read"
       },
       {
-        "t": "1:10",
+        "t": "1:27",
         "label": "Reading a recorded response"
       },
       {
-        "t": "1:55",
+        "t": "2:26",
         "label": "JSON becomes a dictionary"
       },
       {
-        "t": "2:27",
+        "t": "3:09",
         "label": "Second program"
       },
       {
-        "t": "3:27",
+        "t": "4:18",
         "label": "Recap"
       },
       {
-        "t": "4:00",
+        "t": "4:51",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:48",
+        "t": "5:47",
         "label": "Challenge"
       },
       {
-        "t": "5:08",
+        "t": "6:13",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 55,
+      "lengthSec": 72,
       "onScreen": "\"Ask, wait, read\": three numbered lines (1. You send a request, and an API sends back text; 2. That text is usually JSON; json.loads turns it into a dict; 3. Always give a timeout) and an analogy card: posting a letter and waiting for the reply: if the other side never answers, you need a deadline",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "An API is a web address that returns data instead of a page. You send a request, and the answer usually comes back as JSON text. Turn it into a dictionary with json dot loads, or with the response's json method. The popular requests package does the sending. One thing matters more than any other. Always set a timeout. Without it, if the other side never answers, your program waits forever. Think of posting a letter and waiting for a reply. If nobody answers, you need a deadline. In this episode, the answers are recorded responses, so the lesson works offline.",
+      "narration": "An API is a web address that returns data instead of a page. You send a request, and the answer usually comes back as JSON text. Turn it into a dictionary with json dot loads, or with the response's json method. The popular requests package does the sending. One thing matters more than any other. Always set a timeout. Without it, if the other side never answers, your program waits forever. Think of posting a letter and waiting for a reply. If nobody answers, you need a deadline. In this episode, the answers are recorded responses, so the lesson works offline. Most APIs send data in the same few shapes. A dictionary, a list of dictionaries, or a dictionary that holds lists. The nested data episode gave you every tool you need to read them.",
       "props": {
         "lines": [
           "You send a request, and an API sends back text",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 70,
-      "lengthSec": 45,
+      "startSec": 87,
+      "lengthSec": 59,
       "onScreen": "api.py: turn JSON text into a dictionary",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] Import json. [HL 3] A comment says this is a recorded response. The real answer arrives over the internet. Ours was saved earlier, so it works for everyone. [HL 4] The raw text is JSON. [HL 5] Json loads turns it into a dictionary. [HL 6] Read the city and the temperature. Panaji, thirty one. [HL 7] A list inside the dictionary. The first tag is humid. [HL 8] And the type is dict. With requests, the same last step is response dot json. Check the on screen code for the live version.",
+      "narration": "[HL 1] Import json. [HL 3] A comment says this is a recorded response. The real answer arrives over the internet. Ours was saved earlier, so it works for everyone. [HL 4] The raw text is JSON. [HL 5] Json loads turns it into a dictionary. [HL 6] Read the city and the temperature. Panaji, thirty one. [HL 7] A list inside the dictionary. The first tag is humid. [HL 8] And the type is dict. With requests, the same last step is response dot json. Check the on screen code for the live version. Notice that the temperature comes back as a number, not as text. JSON keeps the difference between numbers and strings, so you can do maths with it at once.",
       "code": {
         "file": "api.py",
         "source": "import json\n\n# recorded response (saved earlier from a weather API)\nraw = '{\"city\": \"Panaji\", \"temp_c\": 31, \"tags\": [\"humid\", \"sunny\"]}'\ndata = json.loads(raw)\nprint(data[\"city\"], data[\"temp_c\"])\nprint(data[\"tags\"][0])\nprint(type(data).__name__)",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 115,
-      "lengthSec": 32,
+      "startSec": 146,
+      "lengthSec": 43,
       "onScreen": "The name data tied to a dictionary holding text, a number and a list",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the picture. The name data is tied to one dictionary. Its keys are city, temp c and tags. The values are text, a number, and a list. JSON objects become dictionaries, JSON lists become lists, and JSON numbers and text become Python numbers and strings. After loading, you work with ordinary Python objects.",
+      "narration": "Here is the picture. The name data is tied to one dictionary. Its keys are city, temp c and tags. The values are text, a number, and a list. JSON objects become dictionaries, JSON lists become lists, and JSON numbers and text become Python numbers and strings. After loading, you work with ordinary Python objects. Print the loaded data once when you meet a new API. Look at its shape, then write the code that reads it.",
       "memory": {
         "frames": [
           {
@@ -167,14 +167,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 147,
-      "lengthSec": 40,
+      "startSec": 189,
+      "lengthSec": 46,
       "onScreen": "todos.py: list of JSON items, ticked or not",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] Import json. [HL 3] A list of recorded responses. [HL 4] The first item. In JSON, true is lower case. [HL 5] The second item. [HL 7] Loop over them. [HL 8] Load each into a dictionary. JSON true becomes Python True. [HL 9] Pick an x, or a space. [HL 10] Print the mark and the title. One is ticked, one is not.",
+      "narration": "[HL 1] Import json. [HL 3] A list of recorded responses. [HL 4] The first item. In JSON, true is lower case. [HL 5] The second item. [HL 7] Loop over them. [HL 8] Load each into a dictionary. JSON true becomes Python True. [HL 9] Pick an x, or a space. [HL 10] Print the mark and the title. One is ticked, one is not. The x or space trick uses a short if and else on one line. It picks one of two values. It is handy inside f-strings, where a full if statement does not fit.",
       "code": {
         "file": "todos.py",
         "source": "import json\n\nrecorded = [\n    '{\"id\": 1, \"title\": \"Learn Python\", \"done\": true}',\n    '{\"id\": 2, \"title\": \"Build a bot\", \"done\": false}',\n]\nfor text in recorded:\n    item = json.loads(text)\n    mark = \"x\" if item[\"done\"] else \" \"\n    print(f\"[{mark}] {item['title']}\")",
@@ -189,15 +189,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 187,
-      "lengthSec": 20,
+      "startSec": 235,
+      "lengthSec": 23,
       "onScreen": "Terminal: python todos.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as todos dot py. In the terminal, type python, space, todos dot py. Panaji 31, humid, dict. Then the two to-do lines.",
+      "narration": "Save the file as todos dot py. In the terminal, type python, space, todos dot py. Panaji 31, humid, dict. Then the two to-do lines. Change the second item to done true, and both lines get an x.",
       "props": {
         "lines": [
           {
@@ -218,7 +218,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 207,
+      "startSec": 258,
       "lengthSec": 33,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -239,15 +239,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 240,
-      "lengthSec": 40,
+      "startSec": 291,
+      "lengthSec": 48,
       "onScreen": "BUG OF THE DAY: no timeout, so the script hangs",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. This is a small stand in for a web server that never answers. We connect fine, and then wait for a reply. Nothing arrives, and the program hangs, with no error. In real code, requests dot get without a timeout does the same. Set a timeout, catch the timeout error, and decide what to do next.",
+      "narration": "Bug of the Day. This is a small stand in for a web server that never answers. We connect fine, and then wait for a reply. Nothing arrives, and the program hangs, with no error. In real code, requests dot get without a timeout does the same. Set a timeout, catch the timeout error, and decide what to do next. A good timeout is a few seconds. When it runs out, tell the user, and try again later. Never let one slow server freeze your whole program.",
       "props": {
         "wrongCode": "import socket\n\nserver = socket.socket()\nserver.bind((\"127.0.0.1\", 0))\nserver.listen(1)\nport = server.getsockname()[1]\n\nclient = socket.create_connection((\"127.0.0.1\", port))\nprint(\"connected, waiting for a reply\")\nprint(client.recv(10))\nprint(\"never reached\")",
         "fixedCode": "import socket\n\nserver = socket.socket()\nserver.bind((\"127.0.0.1\", 0))\nserver.listen(1)\nport = server.getsockname()[1]\n\nclient = socket.create_connection((\"127.0.0.1\", port))\nclient.settimeout(1)\nprint(\"connected, waiting for a reply\")\ntry:\n    print(client.recv(10))\nexcept TimeoutError:\n    print(\"timed out, giving up\")",
@@ -271,7 +271,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 280,
+      "startSec": 339,
       "lengthSec": 8,
       "onScreen": "Why did the request give up? It was tired of waiting for a response.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -283,19 +283,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 288,
-      "lengthSec": 20,
+      "startSec": 347,
+      "lengthSec": 26,
       "onScreen": "Task card: read a field",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. From the recorded JSON text 'a dictionary with name Asha, scores 90, 85', print the name and the average score. Comment your answer below."
+      "narration": "Your challenge. From the recorded JSON text 'a dictionary with name Asha, scores 90, 85', print the name and the average score. Hint: load the text with json loads, then divide the sum of the scores by their len. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 308,
+      "startSec": 373,
       "lengthSec": 15,
       "onScreen": "Next: EP 85 · pathlib and os",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

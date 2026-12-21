@@ -2,7 +2,7 @@
   "ep": 64,
   "title": "Methods",
   "module": 7,
-  "lengthSec": 301,
+  "lengthSec": 354,
   "colours": {
     "bg": "#BFD7FF",
     "accent": "#FFB88A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Methods: Give Objects Actions | Python Programming EP 64",
-    "description": "In this episode you will write methods that change an object, return values from methods and call methods with the right brackets, with Xecxec the crab. 0:00 Intro · 0:15 Objects that do things · 0:57 Deposit and withdraw · 1:37 One account object · 2:08 Second program · 3:08 Recap · 3:38 Bug of the Day · 4:26 Challenge · 4:46 Next episode",
+    "description": "In this episode you will write methods that change an object, return values from methods and call methods with the right brackets, with Xecxec the crab. 0:00 Intro · 0:15 Objects that do things · 1:10 Deposit and withdraw · 2:03 One account object · 2:42 Second program · 3:53 Recap · 4:23 Bug of the Day · 5:11 Challenge · 5:39 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Objects that do things"
       },
       {
-        "t": "0:57",
+        "t": "1:10",
         "label": "Deposit and withdraw"
       },
       {
-        "t": "1:37",
+        "t": "2:03",
         "label": "One account object"
       },
       {
-        "t": "2:08",
+        "t": "2:42",
         "label": "Second program"
       },
       {
-        "t": "3:08",
+        "t": "3:53",
         "label": "Recap"
       },
       {
-        "t": "3:38",
+        "t": "4:23",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:26",
+        "t": "5:11",
         "label": "Challenge"
       },
       {
-        "t": "4:46",
+        "t": "5:39",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 42,
+      "lengthSec": 55,
       "onScreen": "\"Objects that do things\": three numbered lines (1. A method is a function that belongs to a class; 2. Methods change self's attributes; 3. Call with brackets: obj.method()) and an analogy card: buttons on a vending machine: pressing one makes the machine do something to its own insides",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A method is a function that lives inside a class. It can read and change the attributes of its object through self. Some methods return an answer. Others just change the object, and return nothing. A bank account is a good example. Deposit adds to the balance. Withdraw takes from it. Think of buttons on a vending machine. Each button changes the machine's own insides. To call a method, always use brackets, even with no arguments.",
+      "narration": "A method is a function that lives inside a class. It can read and change the attributes of its object through self. Some methods return an answer. Others just change the object, and return nothing. A bank account is a good example. Deposit adds to the balance. Withdraw takes from it. Think of buttons on a vending machine. Each button changes the machine's own insides. To call a method, always use brackets, even with no arguments. Good methods protect the object. Withdraw refuses to take more than the balance. The rest of the program never has to check this rule again.",
       "props": {
         "lines": [
           "A method is a function that belongs to a class",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 57,
-      "lengthSec": 40,
+      "startSec": 70,
+      "lengthSec": 53,
       "onScreen": "account.py: a bank account that changes its own balance",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] An Account class. [HL 2] Init stores the owner and a starting balance. [HL 6] The deposit method adds the amount to this account's balance. [HL 9] Withdraw first checks the amount. [HL 10] Too much, so return False, and change nothing. [HL 12] Otherwise subtract the amount. [HL 13] And return True. [HL 15] An account for Asha, with one hundred. [HL 16] Deposit fifty. [HL 17] The balance is one fifty. [HL 18] Withdrawing five hundred fails, False. [HL 19] Withdrawing thirty works, True. [HL 20] The balance is one twenty.",
+      "narration": "[HL 1] An Account class. [HL 2] Init stores the owner and a starting balance. [HL 6] The deposit method adds the amount to this account's balance. [HL 9] Withdraw first checks the amount. [HL 10] Too much, so return False, and change nothing. [HL 12] Otherwise subtract the amount. [HL 13] And return True. [HL 15] An account for Asha, with one hundred. [HL 16] Deposit fifty. [HL 17] The balance is one fifty. [HL 18] Withdrawing five hundred fails, False. [HL 19] Withdrawing thirty works, True. [HL 20] The balance is one twenty. Notice that withdraw returns True or False. The caller can then decide what to tell the user. The method changes the object and also reports whether it worked.",
       "code": {
         "file": "account.py",
         "source": "class Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance = self.balance + amount\n\n    def withdraw(self, amount):\n        if amount > self.balance:\n            return False\n        self.balance = self.balance - amount\n        return True\n\nacc = Account(\"Asha\", 100)\nacc.deposit(50)\nprint(acc.balance)\nprint(acc.withdraw(500))\nprint(acc.withdraw(30))\nprint(acc.balance)",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 97,
-      "lengthSec": 31,
+      "startSec": 123,
+      "lengthSec": 39,
       "onScreen": "The name acc tied to one Account object holding the owner and the balance",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the picture. The name acc is tied to one account object. Inside live the owner and the balance. Each method call changes the balance inside this one object. The name stays the same, and the object quietly changes. That is the point of methods. The object looks after its own data.",
+      "narration": "Here is the picture. The name acc is tied to one account object. Inside live the owner and the balance. Each method call changes the balance inside this one object. The name stays the same, and the object quietly changes. That is the point of methods. The object looks after its own data. Change the balance only through the methods. Then every rule, like the check in withdraw, always runs.",
       "memory": {
         "frames": [
           {
@@ -167,14 +167,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 128,
-      "lengthSec": 40,
+      "startSec": 162,
+      "lengthSec": 46,
       "onScreen": "temperature.py: a method that returns a computed value, and one that calls another method",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A Temperature class. [HL 2] Init stores the Celsius value. [HL 5] A method that converts. [HL 6] Nine fifths of the value, plus thirty two. [HL 8] A second method. [HL 9] It calls the first one through self, to reuse it. [HL 10] And builds a sentence. [HL 12] A hundred degrees. [HL 13] Two hundred twelve. [HL 14] The describe method gives the full sentence. [HL 15] And zero degrees makes thirty two.",
+      "narration": "[HL 1] A Temperature class. [HL 2] Init stores the Celsius value. [HL 5] A method that converts. [HL 6] Nine fifths of the value, plus thirty two. [HL 8] A second method. [HL 9] It calls the first one through self, to reuse it. [HL 10] And builds a sentence. [HL 12] A hundred degrees. [HL 13] Two hundred twelve. [HL 14] The describe method gives the full sentence. [HL 15] And zero degrees makes thirty two. Describe calls to fahrenheit through self. Methods can use each other like this. Small methods that call each other keep each method short and easy to test.",
       "code": {
         "file": "temperature.py",
         "source": "class Temperature:\n    def __init__(self, celsius):\n        self.celsius = celsius\n\n    def to_fahrenheit(self):\n        return self.celsius * 9 / 5 + 32\n\n    def describe(self):\n        f = self.to_fahrenheit()\n        return f\"{self.celsius}C is {f}F\"\n\nt = Temperature(100)\nprint(t.to_fahrenheit())\nprint(t.describe())\nprint(Temperature(0).describe())",
@@ -189,15 +189,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 168,
-      "lengthSec": 20,
+      "startSec": 208,
+      "lengthSec": 25,
       "onScreen": "Terminal: python temperature.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as temperature dot py. In the terminal, type python, space, temperature dot py. 150, False, True, 120. Then 212.0 and the two sentences.",
+      "narration": "Save the file as temperature dot py. In the terminal, type python, space, temperature dot py. 150, False, True, 120. Then 212.0 and the two sentences. Try a temperature of thirty seven, which is body heat. It gives ninety eight point six.",
       "props": {
         "lines": [
           {
@@ -222,7 +222,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 188,
+      "startSec": 233,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -243,7 +243,7 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 218,
+      "startSec": 263,
       "lengthSec": 40,
       "onScreen": "BUG OF THE DAY: calling a method without brackets",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
@@ -251,7 +251,7 @@
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We wrote acc dot show, with no brackets. Python does not run the method. It prints the method itself, a bound method, with a memory address. No error, and no answer. Add the brackets, and the method runs, and returns the balance.",
+      "narration": "Bug of the Day. We wrote acc dot show, with no brackets. Python does not run the method. It prints the method itself, a bound method, with a memory address. No error, and no answer. Add the brackets, and the method runs, and returns the balance. Without brackets you get the method, not its result. This is the same rule as with plain functions. Brackets mean, run it now.",
       "props": {
         "wrongCode": "class Account:\n    def __init__(self, balance):\n        self.balance = balance\n\n    def show(self):\n        return f\"Balance: {self.balance}\"\n\nacc = Account(100)\nprint(acc.show)",
         "fixedCode": "class Account:\n    def __init__(self, balance):\n        self.balance = balance\n\n    def show(self):\n        return f\"Balance: {self.balance}\"\n\nacc = Account(100)\nprint(acc.show())",
@@ -276,7 +276,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 258,
+      "startSec": 303,
       "lengthSec": 8,
       "onScreen": "Why did the method go to therapy? It had too many unresolved calls.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -288,19 +288,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 266,
-      "lengthSec": 20,
+      "startSec": 311,
+      "lengthSec": 28,
       "onScreen": "Task card: a safer deposit",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Change deposit so that it ignores amounts that are zero or negative, and returns False for them. Return True for a good deposit. Comment your answer below."
+      "narration": "Your challenge. Change deposit so that it ignores amounts that are zero or negative, and returns False for them. Return True for a good deposit. Hint: add an if at the top of deposit that returns False when the amount is zero or less. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 286,
+      "startSec": 339,
       "lengthSec": 15,
       "onScreen": "Next: EP 65 · Class vs instance attributes",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

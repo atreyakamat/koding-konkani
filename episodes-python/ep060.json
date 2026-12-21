@@ -2,7 +2,7 @@
   "ep": 60,
   "title": "Mini project: Contact book",
   "module": 6,
-  "lengthSec": 301,
+  "lengthSec": 345,
   "colours": {
     "bg": "#FFD8BE",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Mini Project: Contact Book With JSON | Python Programming EP 60",
-    "description": "In this episode you will save a dictionary to a JSON file, load it back when the program starts and survive a missing or empty file, with Xecxec the crab. 0:00 Intro · 0:15 Planning the contact book · 0:53 Load, add, save · 1:33 Load, change, save · 2:06 Second program · 3:06 Recap · 3:38 Bug of the Day · 4:26 Challenge · 4:46 Next episode",
+    "description": "In this episode you will save a dictionary to a JSON file, load it back when the program starts and survive a missing or empty file, with Xecxec the crab. 0:00 Intro · 0:15 Planning the contact book · 1:06 Load, add, save · 1:52 Load, change, save · 2:35 Second program · 3:40 Recap · 4:12 Bug of the Day · 5:06 Challenge · 5:30 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Planning the contact book"
       },
       {
-        "t": "0:53",
+        "t": "1:06",
         "label": "Load, add, save"
       },
       {
-        "t": "1:33",
+        "t": "1:52",
         "label": "Load, change, save"
       },
       {
-        "t": "2:06",
+        "t": "2:35",
         "label": "Second program"
       },
       {
-        "t": "3:06",
+        "t": "3:40",
         "label": "Recap"
       },
       {
-        "t": "3:38",
+        "t": "4:12",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:26",
+        "t": "5:06",
         "label": "Challenge"
       },
       {
-        "t": "4:46",
+        "t": "5:30",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 38,
+      "lengthSec": 51,
       "onScreen": "\"Planning the contact book\": three numbered lines (1. Keep contacts in a dictionary of name to phone; 2. Load it from contacts.json at the start; 3. Save it back after every change) and an analogy card: a paper address book: you open it, add an entry, and put it back on the shelf",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the plan. Contacts live in a dictionary, name to phone number. At the start, we load the dictionary from a JSON file. If the file does not exist yet, we start with an empty dictionary. After every change, we save the dictionary back, with json dump. Now the contacts survive after the program ends. It uses files, JSON, exceptions, and dictionaries, everything from this module.",
+      "narration": "Here is the plan. Contacts live in a dictionary, name to phone number. At the start, we load the dictionary from a JSON file. If the file does not exist yet, we start with an empty dictionary. After every change, we save the dictionary back, with json dump. Now the contacts survive after the program ends. It uses files, JSON, exceptions, and dictionaries, everything from this module. Saving after every change is simple and safe. If the program crashes later, the last change is already on disk. Small apps rarely need anything more clever.",
       "props": {
         "lines": [
           "Keep contacts in a dictionary of name to phone",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 53,
-      "lengthSec": 40,
+      "startSec": 66,
+      "lengthSec": 46,
       "onScreen": "contacts.py: a missing file is fine; add a contact and save",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] Import json. [HL 2] Try to load. [HL 3] Open the contacts file. [HL 4] Load the dictionary from it. [HL 5] If the file does not exist yet, [HL 6] start with an empty dictionary. [HL 7] Add a contact. [HL 8] Open the file for writing. [HL 9] Dump the dictionary into it. [HL 10] Print the contacts. [HL 11] And how many there are. On the first run, there is one.",
+      "narration": "[HL 1] Import json. [HL 2] Try to load. [HL 3] Open the contacts file. [HL 4] Load the dictionary from it. [HL 5] If the file does not exist yet, [HL 6] start with an empty dictionary. [HL 7] Add a contact. [HL 8] Open the file for writing. [HL 9] Dump the dictionary into it. [HL 10] Print the contacts. [HL 11] And how many there are. On the first run, there is one. Notice the except line. File not found is normal on the first run, so we handle it quietly. Any other error still shows, because we only catch this one type.",
       "code": {
         "file": "contacts.py",
         "source": "import json\ntry:\n    with open(\"contacts.json\") as f:\n        contacts = json.load(f)\nexcept FileNotFoundError:\n    contacts = {}\ncontacts[\"Asha\"] = \"98220 11111\"\nwith open(\"contacts.json\", \"w\") as f:\n    json.dump(contacts, f)\nprint(contacts)\nprint(len(contacts))",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 93,
-      "lengthSec": 33,
+      "startSec": 112,
+      "lengthSec": 43,
       "onScreen": "A cycle: load from file, change the dictionary, save to file, repeat on the next run",
       "animation": "Three boxes in a loop with an arrow; a file icon sits in the middle",
       "sfx": [],
-      "narration": "Here is the cycle. Load the data from the file. Change it in memory. Save it back to the file. The next time the program runs, it loads what was saved. That is how every simple app remembers things. If the file is missing on the first run, start with an empty dictionary, and the cycle still works.",
+      "narration": "Here is the cycle. Load the data from the file. Change it in memory. Save it back to the file. The next time the program runs, it loads what was saved. That is how every simple app remembers things. If the file is missing on the first run, start with an empty dictionary, and the cycle still works. This pattern turns any dictionary into saved data. Scores, settings and to do lists all work the same way.",
       "props": {
         "lines": [
           "Here is the cycle.",
@@ -277,14 +277,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 126,
-      "lengthSec": 40,
+      "startSec": 155,
+      "lengthSec": 42,
       "onScreen": "showcontacts.py: load an existing file and list the contacts",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] Import json. [HL 2] Open the saved file. [HL 3] Load it into a dictionary. [HL 4] Loop over the pairs, in alphabetical order. [HL 5] Print each name and phone number. Ravi, nine eight two two zero, two two two two two. [HL 6] And check for a name that is not saved yet. Asha is not there, so False.",
+      "narration": "[HL 1] Import json. [HL 2] Open the saved file. [HL 3] Load it into a dictionary. [HL 4] Loop over the pairs, in alphabetical order. [HL 5] Print each name and phone number. Ravi, nine eight two two zero, two two two two two. [HL 6] And check for a name that is not saved yet. Asha is not there, so False. This second program only reads the file. It never writes. Keeping reading and writing in separate places makes the data harder to damage by mistake.",
       "code": {
         "file": "contacts.py",
         "source": "import json\ntry:\n    with open(\"contacts.json\") as f:\n        contacts = json.load(f)\nexcept FileNotFoundError:\n    contacts = {}\ncontacts[\"Asha\"] = \"98220 11111\"\nwith open(\"contacts.json\", \"w\") as f:\n    json.dump(contacts, f)\nprint(contacts)\nprint(len(contacts))",
@@ -299,15 +299,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 166,
-      "lengthSec": 20,
+      "startSec": 197,
+      "lengthSec": 23,
       "onScreen": "Terminal: python showcontacts.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as showcontacts dot py. In the terminal, type python, space, showcontacts dot py. Ravi and his number, then False.",
+      "narration": "Save the file as showcontacts dot py. In the terminal, type python, space, showcontacts dot py. Ravi and his number, then False. Run the first program, then run this one again, and Asha appears in the list.",
       "props": {
         "lines": [
           {
@@ -328,7 +328,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 186,
+      "startSec": 220,
       "lengthSec": 32,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -349,15 +349,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 218,
-      "lengthSec": 40,
+      "startSec": 252,
+      "lengthSec": 46,
       "onScreen": "BUG OF THE DAY: loading an empty JSON file",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. The file exists, but it is empty. Json load says, JSON decode error, expecting value, line two column one. An empty file is not valid JSON. Catch the error, along with file not found, and start with an empty dictionary. Your program now survives a missing file, and an empty one.",
+      "narration": "Bug of the Day. The file exists, but it is empty. Json load says, JSON decode error, expecting value, line two column one. An empty file is not valid JSON. Catch the error, along with file not found, and start with an empty dictionary. Your program now survives a missing file, and an empty one. Catch both errors in one except by putting them in brackets with a comma between them. Then one fallback line handles a missing file and an empty file.",
       "props": {
         "wrongCode": "import json\nwith open(\"contacts.json\") as f:\n    contacts = json.load(f)",
         "fixedCode": "import json\ntry:\n    with open(\"contacts.json\") as f:\n        contacts = json.load(f)\nexcept (FileNotFoundError, json.JSONDecodeError):\n    contacts = {}\nprint(contacts)",
@@ -382,7 +382,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 258,
+      "startSec": 298,
       "lengthSec": 8,
       "onScreen": "Why did the contact book never lose touch? It always saved everyone.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -394,19 +394,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 266,
-      "lengthSec": 20,
+      "startSec": 306,
+      "lengthSec": 24,
       "onScreen": "Task card: add a delete feature",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Add code to delete the contact Ravi from the dictionary if he is there, and save the file again. Comment your answer below."
+      "narration": "Your challenge. Add code to delete the contact Ravi from the dictionary if he is there, and save the file again. Hint: check Ravi in contacts, delete the pair with del, then dump the dictionary again. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 286,
+      "startSec": 330,
       "lengthSec": 15,
       "onScreen": "Next: EP 61 · Why classes?",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",
