@@ -35,6 +35,10 @@ TEMPLATE_FOR = {"memory": "Memory boxes", "trace": "Algorithm bars"}
 SCENE_ORDER = ["Title card", "Concept slide", "Code explain", None, "Code explain", "Terminal", "Concept slide",
                "Bug of the Day", "Pun card", "Challenge", "Outro"]
 FENCE = re.compile(r"^```(\w*)\n(.*?)\n```[ \t]*$", re.S | re.M)
+# Fence languages that count as a "Code shown" file, and the file-name rule. scripts/preflight_pilots.py
+# changes these two for the Java, Docker, Kubernetes, Jenkins and SonarQube pilots.
+CODE_FENCES: tuple[str, ...] = ("cpp",)
+FILE_NAME_OK = re.compile(r"[A-Za-z]+")
 UNESC = re.compile(r"\\([\[\]])")
 
 
@@ -226,13 +230,13 @@ def check_episode(ep: int, title: str, body: str, warns: list[str]) -> list[str]
     files = []
     pending = ""
     for pos, (lang, content) in enumerate(FENCE.findall(S.get("Code shown", ""))):
-        if lang == "cpp":
+        if lang in CODE_FENCES:
             files.append(content)
     names = re.findall(r"^File \d+: (\S+)", S.get("Code shown", ""), flags=re.M)
     if len(files) != 2 or len(names) != 2:
         errs.append(f"{len(files)} code files (need 2)")
     for nme in names:
-        if not nme.rsplit(".", 1)[0].isalpha():
+        if not FILE_NAME_OK.fullmatch(nme.rsplit(".", 1)[0]):
             errs.append(f"file name {nme} must be letters only")
     if S.get("Code shown", "").count("**Expected output:**") != len(files):
         errs.append("every code file needs Expected output")
