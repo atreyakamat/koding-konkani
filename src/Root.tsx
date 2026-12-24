@@ -1,10 +1,12 @@
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { LongVideo, calculateMetadata as calculateLongVideoMetadata } from "./compositions/LongVideo";
 import { Short, calculateMetadata as calculateShortMetadata } from "./compositions/Short";
 import { AudioTest, AUDIO_TEST_DURATION } from "./compositions/AudioTest";
 import { SceneGallery, SCENE_GALLERY_DURATION } from "./compositions/SceneGallery";
 import { VoiceTest } from "./compositions/VoiceTest";
 import { ScenePreview } from "./compositions/ScenePreview";
+import { Thumbnail } from "./compositions/Thumbnail";
+import { THUMB_HEIGHT, THUMB_WIDTH } from "./lib/thumbnail";
 
 export const FPS = 30;
 
@@ -48,6 +50,21 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ episodeNumber: 1, shortId }}
         />
       ))}
+      {/* YouTube thumbnail, one still per episode. scripts/publish_kit.mts passes the props. */}
+      <Still
+        id="Thumbnail"
+        component={Thumbnail}
+        width={THUMB_WIDTH}
+        height={THUMB_HEIGHT}
+        defaultProps={{
+          ep: 1,
+          courseLabel: "C++",
+          text: "HELLO, C++!",
+          bg: "#FFD8BE",
+          accent: "#FF6F59",
+          snippet: 'int main() {\n    std::cout << "Namaskar, Goa!" << std::endl;',
+        }}
+      />
       <Composition id="ScenePreview" component={ScenePreview} durationInFrames={3600} fps={FPS} width={1920} height={1080} />
       <Composition
         id="SceneGallery"

@@ -1,9 +1,11 @@
 import type { TransitionPresentation, TransitionPresentationComponentProps } from "@remotion/transitions";
 import { AbsoluteFill } from "remotion";
 import { palette } from "../theme/palette";
+import { TRANSITION_FRAMES } from "../lib/chapters";
 
-/** Shared max length per docs/STYLE.md: "Max length 12 frames (0.4s)". */
-export const TRANSITION_FRAMES = 12;
+/** Shared max length per docs/STYLE.md: "Max length 12 frames (0.4s)". Defined in lib/chapters so the
+ * chapter timings in scripts/publish_kit.mts use the same overlap as the render. */
+export { TRANSITION_FRAMES };
 
 type Props = Record<string, unknown>;
 

@@ -4,13 +4,15 @@
  * before an episode is rendered.
  *
  * Usage: node scripts/check_short_visuals.mts [episode-number...]   (default: every episode)
+ * Course: set KK_LANG=cpp or KK_LANG=python for the other courses (default C).
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { deriveShortVisuals, findDuplicateVisuals, signature } from "../src/lib/shortVisual.ts";
+import { episodesDir } from "./lib/course.mts";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([a-zA-Z]:)/, "$1");
-const dir = join(ROOT, "episodes");
+const dir = episodesDir(ROOT);
 const wanted = process.argv.slice(2).map(Number);
 const files = readdirSync(dir)
   .filter((f) => /^ep\d{3}\.json$/.test(f))
