@@ -281,6 +281,8 @@ for (let n = from; n <= to; n++) {
   // --- Thumbnail.
   const thumbFile = join(outDir, `${id}-thumb.png`);
   if (!noThumbs && (forceThumbs || !existsSync(thumbFile))) {
+    const artRel = `art/cpp/ep${String(n).padStart(3, "0")}.png`;
+    const artPath = LANG === "cpp" && existsSync(join(ROOT, "audio", artRel)) ? artRel : undefined;
     const props = {
       ep: n,
       courseLabel: COURSE_LABEL,
@@ -288,6 +290,7 @@ for (let n = from; n <= to; n++) {
       bg: e.colours.bg,
       accent: e.colours.accent,
       snippet: thumbnailSnippet(e.scenes),
+      ...(artPath ? { artPath } : {}),
     };
     console.log(`\n== ${id}: thumbnail ==`);
     if (!renderThumbnail(props, join(outDir, ".props-thumbnail.json"), thumbFile)) {

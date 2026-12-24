@@ -1,4 +1,4 @@
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Img, staticFile } from "remotion";
 import { palette, brutal } from "../theme/palette";
 import { fonts } from "../theme/fonts";
 import { Sticker, Chip, CodeBlock } from "../ui";
@@ -17,6 +17,8 @@ export type ThumbnailProps = {
   accent: string;
   /** 1 to 4 lines of the episode's main program (lib/thumbnail.ts thumbnailSnippet). May be empty. */
   snippet: string;
+  /** Optional relative path under audio/ (e.g. "art/cpp/ep001.png") for FLUX artwork. */
+  artPath?: string;
 };
 
 /**
@@ -31,6 +33,7 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({
   bg,
   accent,
   snippet,
+  artPath,
 }) => {
   const textSize = fitThumbText(text);
   return (
@@ -47,8 +50,16 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({
           border: `${brutal.borderThick}px solid ${palette.ink}`,
           boxShadow: `${brutal.shadow}px ${brutal.shadow}px 0 0 ${palette.ink}`,
           rotate: "6deg",
+          overflow: "hidden",
         }}
-      />
+      >
+        {artPath ? (
+          <Img
+            src={staticFile(artPath)}
+            style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.9 }}
+          />
+        ) : null}
+      </div>
       <div style={{ position: "absolute", right: 30, bottom: 40 }}>
         {/* frame 30: the claws-up lift has finished, so the still shows the full pose. */}
         <Xecxec pose="clawsUp" size={430} frame={30} />

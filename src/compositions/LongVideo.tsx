@@ -51,6 +51,7 @@ export type LongVideoProps = {
   lang?: Lang;
   episode?: Episode;
   sceneTimings?: SceneTiming[];
+  titleArtPath?: string;
 };
 
 export const TEMPLATE_COMPONENTS: Record<SceneTemplate, React.FC<Record<string, unknown>>> = {
@@ -123,9 +124,20 @@ export const calculateMetadata: CalculateMetadataFunction<LongVideoProps> = asyn
     previousTemplate = scene.template;
   }
 
+  let titleArtPath: string | undefined;
+  if (props.lang === "cpp") {
+    const candidate = `art/cpp/ep${String(props.episodeNumber).padStart(3, "0")}.png`;
+    const exists = await fetch(staticFile(candidate), { method: "HEAD" })
+      .then((r) => r.ok)
+      .catch(() => false);
+    if (exists) {
+      titleArtPath = candidate;
+    }
+  }
+
   return {
     durationInFrames: frame,
-    props: { ...props, episode, sceneTimings },
+    props: { ...props, episode, sceneTimings, titleArtPath },
   };
 };
 
@@ -136,7 +148,7 @@ const sfxSpread = (names: string[], durationInFrames: number): { name: SfxName; 
     at: Math.round((i === 0 ? 0.1 : (i + 0.3) / names.length) * durationInFrames),
   }));
 
-export const LongVideo: React.FC<LongVideoProps> = ({ episode, sceneTimings }) => {
+export const LongVideo: React.FC<LongVideoProps> = ({ episode, sceneTimings, titleArtPath }) => {
   if (!episode || !sceneTimings) {
     return null;
   }
@@ -181,6 +193,7 @@ export const LongVideo: React.FC<LongVideoProps> = ({ episode, sceneTimings }) =
                   ))}
                   <Component
                     {...sceneProps}
+                    {...(scene.template === "title-card" && titleArtPath ? { artPath: titleArtPath } : {})}
                     durationInFrames={timing.durationInFrames}
                     colours={colours}
                     cues={timing.cues}

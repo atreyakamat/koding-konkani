@@ -1,5 +1,5 @@
-import { AbsoluteFill, useCurrentFrame, interpolate } from "remotion";
-import { palette } from "../theme/palette";
+import { AbsoluteFill, Img, staticFile, useCurrentFrame, interpolate } from "remotion";
+import { palette, brutal } from "../theme/palette";
 import { fonts } from "../theme/fonts";
 import { Sticker, Chip } from "../ui";
 import { enterProgress, springs } from "../lib/motion";
@@ -12,10 +12,12 @@ export type TitleCardProps = BaseSceneProps & {
   ep: number;
   title: string;
   moduleLabel?: string;
+  /** Optional relative path under audio/ (e.g. "art/cpp/ep001.png") for FLUX artwork. */
+  artPath?: string;
 };
 
-/** Title card: EP sticker, huge outlined title that slams in, underline wipe, Xecxec scuttles in. */
-export const TitleCard: React.FC<TitleCardProps> = ({ ep, title, moduleLabel, colours }) => {
+/** Title card: EP sticker, huge outlined title that slams in, underline wipe, optional artwork card, Xecxec scuttles in. */
+export const TitleCard: React.FC<TitleCardProps> = ({ ep, title, moduleLabel, artPath, colours }) => {
   const frame = useCurrentFrame();
   const { size: titleSize } = fitTitle(title);
   const titleScale = interpolate(enterProgress(frame, 0, 12), [0, 1], [1.2, 1]);
@@ -73,6 +75,28 @@ export const TitleCard: React.FC<TitleCardProps> = ({ ep, title, moduleLabel, co
           }}
         />
       </AbsoluteFill>
+      {artPath ? (
+        <div
+          style={{
+            position: "absolute",
+            left: 96,
+            bottom: 72,
+            width: 460,
+            height: 270,
+            background: colours.accent,
+            border: `${brutal.borderThick}px solid ${palette.ink}`,
+            boxShadow: `${brutal.shadow}px ${brutal.shadow}px 0 0 ${palette.ink}`,
+            rotate: "-2deg",
+            overflow: "hidden",
+            opacity: titleOpacity,
+          }}
+        >
+          <Img
+            src={staticFile(artPath)}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        </div>
+      ) : null}
     </SceneFrame>
   );
 };
