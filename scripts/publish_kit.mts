@@ -282,7 +282,7 @@ for (let n = from; n <= to; n++) {
   const thumbFile = join(outDir, `${id}-thumb.png`);
   if (!noThumbs && (forceThumbs || !existsSync(thumbFile))) {
     const artRel = `art/cpp/ep${String(n).padStart(3, "0")}.png`;
-    const artPath = LANG === "cpp" && existsSync(join(ROOT, "audio", artRel)) ? artRel : undefined;
+    const artPath = COURSE_LABEL === "C++" && existsSync(join(ROOT, "audio", artRel)) ? artRel : undefined;
     const props = {
       ep: n,
       courseLabel: COURSE_LABEL,
