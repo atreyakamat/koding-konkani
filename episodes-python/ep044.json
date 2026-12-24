@@ -2,7 +2,7 @@
   "ep": 44,
   "title": "*args and **kwargs",
   "module": 5,
-  "lengthSec": 304,
+  "lengthSec": 349,
   "colours": {
     "bg": "#D9C9FF",
     "accent": "#FF6F59"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python *args and **kwargs Explained | Python Programming EP 44",
-    "description": "In this episode you will accept any number of values with *args, accept named extras with **kwargs and unpack a list into a call with *, with Xecxec the crab. 0:00 Intro · 0:15 Any number of arguments · 0:56 Collect with a star · 1:36 Collect and spread · 2:07 Second program · 3:07 Recap · 3:41 Bug of the Day · 4:29 Challenge · 4:49 Next episode",
+    "description": "In this episode you will accept any number of values with *args, accept named extras with **kwargs and unpack a list into a call with *, with Xecxec the crab. 0:00 Intro · 0:15 Any number of arguments · 1:09 Collect with a star · 1:53 Collect and spread · 2:36 Second program · 3:41 Recap · 4:15 Bug of the Day · 5:12 Challenge · 5:34 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Any number of arguments"
       },
       {
-        "t": "0:56",
+        "t": "1:09",
         "label": "Collect with a star"
       },
       {
-        "t": "1:36",
+        "t": "1:53",
         "label": "Collect and spread"
       },
       {
-        "t": "2:07",
+        "t": "2:36",
         "label": "Second program"
       },
       {
-        "t": "3:07",
+        "t": "3:41",
         "label": "Recap"
       },
       {
-        "t": "3:41",
+        "t": "4:15",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:29",
+        "t": "5:12",
         "label": "Challenge"
       },
       {
-        "t": "4:49",
+        "t": "5:34",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 41,
+      "lengthSec": 54,
       "onScreen": "\"Any number of arguments\": three numbered lines (1. *numbers collects extra values into a tuple; 2. **info collects named extras into a dictionary; 3. * in a call spreads a list into separate values) and an analogy card: a net on a fishing boat: it takes however many fish come, big haul or small",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A star in front of a parameter collects all the extra values into a tuple. A double star collects named extras into a dictionary. Think of a net on a fishing boat. It takes however many fish come. The names args and kwargs are only a habit, the stars do the work. And in a call, a star spreads a list out into separate values. Remember that star pair, one collects, the other spreads.",
+      "narration": "A star in front of a parameter collects all the extra values into a tuple. A double star collects named extras into a dictionary. Think of a net on a fishing boat. It takes however many fish come. The names args and kwargs are only a habit, the stars do the work. And in a call, a star spreads a list out into separate values. Remember that star pair, one collects, the other spreads. You meet these stars in real libraries all the time. The print function itself takes star args. That is why print accepts any number of values.",
       "props": {
         "lines": [
           "*numbers collects extra values into a tuple",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 56,
-      "lengthSec": 40,
+      "startSec": 69,
+      "lengthSec": 44,
       "onScreen": "varargs.py: a total of any number of values",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A star before the parameter. Whatever values arrive, Python collects them into a tuple called numbers. [HL 2] Sum adds up the tuple. [HL 3] Three values, total six. [HL 4] Two values, thirty. [HL 5] No values at all. The tuple is empty, and the sum is zero. One function, any number of calls.",
+      "narration": "[HL 1] A star before the parameter. Whatever values arrive, Python collects them into a tuple called numbers. [HL 2] Sum adds up the tuple. [HL 3] Three values, total six. [HL 4] Two values, thirty. [HL 5] No values at all. The tuple is empty, and the sum is zero. One function, any number of calls. Notice the empty call on line five. The function still works, because sum of an empty tuple is zero. Always test a star function with no values, one value, and many values.",
       "code": {
         "file": "varargs.py",
         "source": "def total(*numbers):\n    return sum(numbers)\nprint(total(1, 2, 3))\nprint(total(10, 20))\nprint(total())",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 96,
-      "lengthSec": 31,
+      "startSec": 113,
+      "lengthSec": 43,
       "onScreen": "Left: values dropping into a net labelled *args. Right: a list being spread into separate boxes by a star in the call",
       "animation": "Values fall into a net and become one box; a list opens and its items fly into separate parameter slots",
       "sfx": [],
-      "narration": "Here is the pair. In a def line, the star collects. Separate values flow in, and one tuple comes out. In a call, the star spreads. One list goes in, and separate values flow out into the parameters. Collect on the way in, spread on the way out. Two directions of the same star.",
+      "narration": "Here is the pair. In a def line, the star collects. Separate values flow in, and one tuple comes out. In a call, the star spreads. One list goes in, and separate values flow out into the parameters. Collect on the way in, spread on the way out. Two directions of the same star. Use the star in a call when your values are already in a list. It saves you from writing each index by hand.",
       "props": {
         "lines": [
           "Here is the pair.",
@@ -312,14 +312,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 127,
-      "lengthSec": 40,
+      "startSec": 156,
+      "lengthSec": 42,
       "onScreen": "kw.py: a function that takes any keyword arguments",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] Two stars. Every named extra is collected into a dictionary called info. [HL 2] We loop over the pairs. [HL 3] Print each key and value. [HL 4] Two named values, name and city. Python builds the dictionary for us. Name equals Asha. City equals Panjim. This is how many library functions accept flexible options.",
+      "narration": "[HL 1] Two stars. Every named extra is collected into a dictionary called info. [HL 2] We loop over the pairs. [HL 3] Print each key and value. [HL 4] Two named values, name and city. Python builds the dictionary for us. Name equals Asha. City equals Panjim. This is how many library functions accept flexible options. Inside the function, info is an ordinary dictionary. So you can use get, keys and in, as usual. The double star only changes how the values arrive.",
       "code": {
         "file": "kw.py",
         "source": "def describe(**info):\n    for key, value in info.items():\n        print(key, \"=\", value)\ndescribe(name=\"Asha\", city=\"Panjim\")",
@@ -334,15 +334,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 167,
-      "lengthSec": 20,
+      "startSec": 198,
+      "lengthSec": 23,
       "onScreen": "Terminal: python kw.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as kw dot py. In the terminal, type python, space, kw dot py. Name equals Asha. City equals Panjim.",
+      "narration": "Save the file as kw dot py. In the terminal, type python, space, kw dot py. Name equals Asha. City equals Panjim. Add a third named value, like beach equals Baga, and the loop prints three lines.",
       "props": {
         "lines": [
           {
@@ -363,7 +363,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 187,
+      "startSec": 221,
       "lengthSec": 34,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -384,15 +384,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 221,
-      "lengthSec": 40,
+      "startSec": 255,
+      "lengthSec": 49,
       "onScreen": "BUG OF THE DAY: passing a list instead of spreading it",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We have a list of three numbers, and a function with three parameters. We pass the list as it is. Python says, type error, add is missing two required positional arguments. The whole list went into the first parameter. Put a star in front of the list in the call, and the items spread out.",
+      "narration": "Bug of the Day. We have a list of three numbers, and a function with three parameters. We pass the list as it is. Python says, type error, add is missing two required positional arguments. The whole list went into the first parameter. Put a star in front of the list in the call, and the items spread out. The error message names the missing parameters, which is a strong clue. When a call is two arguments short, check whether a list needs a star in front of it.",
       "props": {
         "wrongCode": "def add(a, b, c):\n    return a + b + c\nnums = [1, 2, 3]\nprint(add(nums))",
         "fixedCode": "def add(a, b, c):\n    return a + b + c\nnums = [1, 2, 3]\nprint(add(*nums))",
@@ -419,7 +419,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 261,
+      "startSec": 304,
       "lengthSec": 8,
       "onScreen": "Why did the function love stars? It could take everything the sky sent.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -431,19 +431,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 269,
-      "lengthSec": 20,
+      "startSec": 312,
+      "lengthSec": 22,
       "onScreen": "Task card: average of any number of marks",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Write average of star marks that returns the sum divided by the count, and print average of 70, 80, 90. Comment your answer below."
+      "narration": "Your challenge. Write average of star marks that returns the sum divided by the count, and print average of 70, 80, 90. Hint: divide sum of marks by len of marks. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 289,
+      "startSec": 334,
       "lengthSec": 15,
       "onScreen": "Next: EP 45 · Scope: local vs global",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

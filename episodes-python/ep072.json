@@ -2,7 +2,7 @@
   "ep": 72,
   "title": "Mini project: Library system",
   "module": 7,
-  "lengthSec": 321,
+  "lengthSec": 391,
   "colours": {
     "bg": "#BFD7FF",
     "accent": "#FFB88A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python OOP Project: Build a Library System | Python Programming EP 72",
-    "description": "In this episode you will design a small program with two classes, let one object hold other objects and avoid a shared mutable default, with Xecxec the crab. 0:00 Intro · 0:15 Two classes, one idea · 0:59 Book and Library · 1:53 A library holds books · 2:25 Second program · 3:28 Recap · 3:58 Bug of the Day · 4:46 Challenge · 5:06 Next episode",
+    "description": "In this episode you will design a small program with two classes, let one object hold other objects and avoid a shared mutable default, with Xecxec the crab. 0:00 Intro · 0:15 Two classes, one idea · 1:12 Book and Library · 2:21 A library holds books · 3:02 Second program · 4:23 Recap · 4:53 Bug of the Day · 5:51 Challenge · 6:16 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Two classes, one idea"
       },
       {
-        "t": "0:59",
+        "t": "1:12",
         "label": "Book and Library"
       },
       {
-        "t": "1:53",
+        "t": "2:21",
         "label": "A library holds books"
       },
       {
-        "t": "2:25",
+        "t": "3:02",
         "label": "Second program"
       },
       {
-        "t": "3:28",
+        "t": "4:23",
         "label": "Recap"
       },
       {
-        "t": "3:58",
+        "t": "4:53",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:46",
+        "t": "5:51",
         "label": "Challenge"
       },
       {
-        "t": "5:06",
+        "t": "6:16",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 44,
+      "lengthSec": 57,
       "onScreen": "\"Two classes, one idea\": three numbered lines (1. Book: title, author, whether it is borrowed; 2. Library: a list of books and the actions on them; 3. Library methods use Book methods) and an analogy card: a real library: books are things, and the library is the thing that looks after them",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A good design starts by listing the things. Here we have books, and a library. A Book knows its title, its author, and whether it is out. A Library holds a list of books. It has actions, such as add a book, borrow, and list what is available. The library does not need to know how a book tracks borrowing. It just asks the book. Think of a real library. The books are things. The library looks after them.",
+      "narration": "A good design starts by listing the things. Here we have books, and a library. A Book knows its title, its author, and whether it is out. A Library holds a list of books. It has actions, such as add a book, borrow, and list what is available. The library does not need to know how a book tracks borrowing. It just asks the book. Think of a real library. The books are things. The library looks after them. Plan the classes on paper first. Write each class name, its data, and its actions. If a class has too many jobs, split it into two classes.",
       "props": {
         "lines": [
           "Book: title, author, whether it is borrowed",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 59,
-      "lengthSec": 54,
+      "startSec": 72,
+      "lengthSec": 69,
       "onScreen": "library.py: two classes working together",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] The Book class. [HL 2] Init stores a title and an author. [HL 5] And that the book is not borrowed. [HL 7] Repr gives a readable line. [HL 10] The Library class. [HL 12] Its own list of books, fresh for every library. [HL 14] Add puts a book on the list. [HL 17] Borrow looks through the books. [HL 19] Right title, and not already out. [HL 20] Mark it as borrowed. [HL 21] And hand it over. [HL 22] Otherwise, nothing, which is None. [HL 24] Available builds a list of books still on the shelf. [HL 27] A library. [HL 28] Add two books. [HL 30] Borrow Python 101. We get the book. [HL 31] Borrow again. It is out, so None. [HL 32] And only Crab Tales is available.",
+      "narration": "[HL 1] The Book class. [HL 2] Init stores a title and an author. [HL 5] And that the book is not borrowed. [HL 7] Repr gives a readable line. [HL 10] The Library class. [HL 12] Its own list of books, fresh for every library. [HL 14] Add puts a book on the list. [HL 17] Borrow looks through the books. [HL 19] Right title, and not already out. [HL 20] Mark it as borrowed. [HL 21] And hand it over. [HL 22] Otherwise, nothing, which is None. [HL 24] Available builds a list of books still on the shelf. [HL 27] A library. [HL 28] Add two books. [HL 30] Borrow Python 101. We get the book. [HL 31] Borrow again. It is out, so None. [HL 32] And only Crab Tales is available. Notice that borrow returns the book or None. The caller can check the result and print a clear message. This return value pattern is common in real libraries of code.",
       "code": {
         "file": "library.py",
         "source": "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n        self.borrowed = False\n\n    def __repr__(self):\n        return f\"{self.title} by {self.author}\"\n\nclass Library:\n    def __init__(self):\n        self.books = []\n\n    def add(self, book):\n        self.books.append(book)\n\n    def borrow(self, title):\n        for book in self.books:\n            if book.title == title and not book.borrowed:\n                book.borrowed = True\n                return book\n        return None\n\n    def available(self):\n        return [b for b in self.books if not b.borrowed]\n\nlib = Library()\nlib.add(Book(\"Python 101\", \"Rao\"))\nlib.add(Book(\"Crab Tales\", \"Xecxec\"))\nprint(lib.borrow(\"Python 101\"))\nprint(lib.borrow(\"Python 101\"))\nprint(lib.available())",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 113,
-      "lengthSec": 32,
+      "startSec": 141,
+      "lengthSec": 41,
       "onScreen": "The name lib tied to a Library object; its list holds two Book objects",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the picture. The name lib is tied to a library object. Inside it sits a list of books. Each book is its own object, with a title, an author, and a borrowed flag. Objects can hold other objects. That is how bigger programs are built, from small objects that each do one job.",
+      "narration": "Here is the picture. The name lib is tied to a library object. Inside it sits a list of books. Each book is its own object, with a title, an author, and a borrowed flag. Objects can hold other objects. That is how bigger programs are built, from small objects that each do one job. Each object guards its own data. The library manages the list, and each book manages its own flag.",
       "memory": {
         "frames": [
           {
@@ -167,14 +167,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 145,
-      "lengthSec": 40,
+      "startSec": 182,
+      "lengthSec": 50,
       "onScreen": "members.py: a Member class that uses the library",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A small Book class. [HL 3] A title. [HL 4] And a borrowed flag. [HL 6] A Member class. [HL 8] Each member has a name. [HL 9] And a list of loans, new for each member. [HL 11] Borrow checks the book. [HL 12] Already out, so [HL 13] False. [HL 14] Otherwise mark it borrowed. [HL 15] Remember the title in the loans. [HL 16] And return True. [HL 18] One book. [HL 19] Two members. [HL 21] Asha borrows. True. [HL 22] Ravi tries the same book, and gets False. [HL 23] Only Asha has a loan.",
+      "narration": "[HL 1] A small Book class. [HL 3] A title. [HL 4] And a borrowed flag. [HL 6] A Member class. [HL 8] Each member has a name. [HL 9] And a list of loans, new for each member. [HL 11] Borrow checks the book. [HL 12] Already out, so [HL 13] False. [HL 14] Otherwise mark it borrowed. [HL 15] Remember the title in the loans. [HL 16] And return True. [HL 18] One book. [HL 19] Two members. [HL 21] Asha borrows. True. [HL 22] Ravi tries the same book, and gets False. [HL 23] Only Asha has a loan. This second design puts loans on the member. Both designs work. Choose the one that answers the questions your program asks most often.",
       "code": {
         "file": "members.py",
         "source": "class Book:\n    def __init__(self, title):\n        self.title = title\n        self.borrowed = False\n\nclass Member:\n    def __init__(self, name):\n        self.name = name\n        self.loans = []\n\n    def borrow(self, book):\n        if book.borrowed:\n            return False\n        book.borrowed = True\n        self.loans.append(book.title)\n        return True\n\nb = Book(\"Python 101\")\nm1 = Member(\"Asha\")\nm2 = Member(\"Ravi\")\nprint(m1.borrow(b))\nprint(m2.borrow(b))\nprint(m1.loans, m2.loans)",
@@ -189,15 +189,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 185,
-      "lengthSec": 23,
+      "startSec": 232,
+      "lengthSec": 31,
       "onScreen": "Terminal: python members.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as members dot py. In the terminal, type python, space, members dot py. Python 101 by Rao, then None, then a list with Crab Tales by Xecxec. Then True, False, and the two loan lists.",
+      "narration": "Save the file as members dot py. In the terminal, type python, space, members dot py. Python 101 by Rao, then None, then a list with Crab Tales by Xecxec. Then True, False, and the two loan lists. Return the book and let Ravi borrow it, and his loan list gets the title.",
       "props": {
         "lines": [
           {
@@ -222,7 +222,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 208,
+      "startSec": 263,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -243,15 +243,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 238,
-      "lengthSec": 40,
+      "startSec": 293,
+      "lengthSec": 50,
       "onScreen": "BUG OF THE DAY: a mutable default shared by every library",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We add a book to the north library, and it appears in the south library too. The default list in the init brackets is built only once, and every library without its own list shares it. No error appears. Use None as the default, and create a fresh list inside init.",
+      "narration": "Bug of the Day. We add a book to the north library, and it appears in the south library too. The default list in the init brackets is built only once, and every library without its own list shares it. No error appears. Use None as the default, and create a fresh list inside init. This is the same bug we met with function defaults. The default list is made once, when Python reads the def. None as the default, and a new list inside, gives each object its own list.",
       "props": {
         "wrongCode": "class Library:\n    def __init__(self, books=[]):\n        self.books = books\n\n    def add(self, title):\n        self.books.append(title)\n\nnorth = Library()\nsouth = Library()\nnorth.add(\"Python 101\")\nprint(south.books)",
         "fixedCode": "class Library:\n    def __init__(self, books=None):\n        self.books = [] if books is None else books\n\n    def add(self, title):\n        self.books.append(title)\n\nnorth = Library()\nsouth = Library()\nnorth.add(\"Python 101\")\nprint(south.books)",
@@ -276,7 +276,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 278,
+      "startSec": 343,
       "lengthSec": 8,
       "onScreen": "Why did the library project get a good grade? It was well catalogued.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -288,19 +288,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 286,
-      "lengthSec": 20,
+      "startSec": 351,
+      "lengthSec": 25,
       "onScreen": "Task card: add a return method",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Add a give back of title method to the Library that marks a borrowed book as available again. Test it. Comment your answer below."
+      "narration": "Your challenge. Add a give back of title method to the Library that marks a borrowed book as available again. Test it. Hint: loop over the books, find the matching title, and set borrowed back to False. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 306,
+      "startSec": 376,
       "lengthSec": 15,
       "onScreen": "Next: EP 73 · Iterators",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

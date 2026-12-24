@@ -2,7 +2,7 @@
   "ep": 74,
   "title": "Generators",
   "module": 8,
-  "lengthSec": 314,
+  "lengthSec": 377,
   "colours": {
     "bg": "#D9C9FF",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Generators and yield Explained | Python Programming EP 74",
-    "description": "In this episode you will write a generator function with yield, see that a generator runs lazily and know that a generator can be used only once, with Xecxec the crab. 0:00 Intro · 0:15 Pause and resume · 1:01 A generator function · 1:46 Pause and resume · 2:18 Second program · 3:20 Recap · 3:51 Bug of the Day · 4:39 Challenge · 4:59 Next episode",
+    "description": "In this episode you will write a generator function with yield, see that a generator runs lazily and know that a generator can be used only once, with Xecxec the crab. 0:00 Intro · 0:15 Pause and resume · 1:13 A generator function · 2:11 Pause and resume · 2:51 Second program · 4:13 Recap · 4:44 Bug of the Day · 5:33 Challenge · 6:02 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Pause and resume"
       },
       {
-        "t": "1:01",
+        "t": "1:13",
         "label": "A generator function"
       },
       {
-        "t": "1:46",
+        "t": "2:11",
         "label": "Pause and resume"
       },
       {
-        "t": "2:18",
+        "t": "2:51",
         "label": "Second program"
       },
       {
-        "t": "3:20",
+        "t": "4:13",
         "label": "Recap"
       },
       {
-        "t": "3:51",
+        "t": "4:44",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:39",
+        "t": "5:33",
         "label": "Challenge"
       },
       {
-        "t": "4:59",
+        "t": "6:02",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 46,
+      "lengthSec": 58,
       "onScreen": "\"Pause and resume\": three numbered lines (1. yield hands out a value and pauses; 2. The function resumes where it stopped; 3. Values are made one at a time) and an analogy card: a conveyor belt that makes the next cookie only when you reach for it",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A generator is a function that uses yield instead of return. Calling it does not run the body. It gives back a generator object. Each time you ask for the next value, the function runs to the next yield. It hands the value out, and pauses. The next request resumes right after the yield. Nothing is stored in a big list, so a generator can even be endless. Think of a conveyor belt that makes the next cookie only when you reach for it.",
+      "narration": "A generator is a function that uses yield instead of return. Calling it does not run the body. It gives back a generator object. Each time you ask for the next value, the function runs to the next yield. It hands the value out, and pauses. The next request resumes right after the yield. Nothing is stored in a big list, so a generator can even be endless. Think of a conveyor belt that makes the next cookie only when you reach for it. Generators replace most iterator classes. The pause and resume work happens for you. You write a normal function, and yield does the rest.",
       "props": {
         "lines": [
           "yield hands out a value and pauses",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 61,
-      "lengthSec": 45,
+      "startSec": 73,
+      "lengthSec": 58,
       "onScreen": "gen.py: yield pauses the function",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A function with yield. [HL 2] This print only runs when we first ask. [HL 3] Loop while n is above zero. [HL 4] Yield hands out n, and pauses here. [HL 5] When resumed, count down. [HL 6] After the loop, print done. [HL 8] Calling countdown runs nothing yet. We only get a generator object. [HL 9] Made it. Nothing has started. [HL 10] The first next runs the body. Start. Then yield three. [HL 11] The second next resumes after the yield. Two. [HL 12] A for loop takes the rest. [HL 13] One. Then done, and the loop ends.",
+      "narration": "[HL 1] A function with yield. [HL 2] This print only runs when we first ask. [HL 3] Loop while n is above zero. [HL 4] Yield hands out n, and pauses here. [HL 5] When resumed, count down. [HL 6] After the loop, print done. [HL 8] Calling countdown runs nothing yet. We only get a generator object. [HL 9] Made it. Nothing has started. [HL 10] The first next runs the body. Start. Then yield three. [HL 11] The second next resumes after the yield. Two. [HL 12] A for loop takes the rest. [HL 13] One. Then done, and the loop ends. Notice the order of the output. Made it prints before start. That proves that calling countdown ran nothing at all. The first next started the body.",
       "code": {
         "file": "gen.py",
         "source": "def countdown(n):\n    print(\"start\")\n    while n > 0:\n        yield n\n        n -= 1\n    print(\"done\")\n\ng = countdown(3)\nprint(\"made it\")\nprint(next(g))\nprint(next(g))\nfor x in g:\n    print(x)",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 106,
-      "lengthSec": 32,
+      "startSec": 131,
+      "lengthSec": 40,
       "onScreen": "A function box with a bookmark at the yield line; each next moves the bookmark forward",
       "animation": "A function box with a bookmark at the yield line; each next call hops the bookmark one step and ejects a value ticket",
       "sfx": [],
-      "narration": "Here is the picture. A generator keeps a bookmark at the yield line. Each next call resumes from the bookmark. It runs to the next yield, hands out a value, and places the bookmark again. All local variables stay alive between calls. When the function ends, the bookmark is gone, and the generator raises StopIteration.",
+      "narration": "Here is the picture. A generator keeps a bookmark at the yield line. Each next call resumes from the bookmark. It runs to the next yield, hands out a value, and places the bookmark again. All local variables stay alive between calls. When the function ends, the bookmark is gone, and the generator raises StopIteration. Because the local variables stay alive, a generator remembers its place without any self dot attributes.",
       "props": {
         "lines": [
           "Here is the picture.",
@@ -265,14 +265,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 138,
-      "lengthSec": 42,
+      "startSec": 171,
+      "lengthSec": 56,
       "onScreen": "squares.py: a generator that never ends, and a take-three loop",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A generator that never ends. [HL 2] Start at one. [HL 3] Forever. [HL 4] Yield the number. [HL 5] Then add one. [HL 7] A second generator, built on the first. [HL 8] It pulls numbers one at a time. [HL 9] Past the limit, [HL 10] return, and the generator ends. [HL 11] Otherwise yield the square. [HL 13] The squares up to five. One, four, nine, sixteen, twenty five. [HL 14] The sum of squares up to ten. Three eighty five. The endless generator never filled memory, because values were made only when asked.",
+      "narration": "[HL 1] A generator that never ends. [HL 2] Start at one. [HL 3] Forever. [HL 4] Yield the number. [HL 5] Then add one. [HL 7] A second generator, built on the first. [HL 8] It pulls numbers one at a time. [HL 9] Past the limit, [HL 10] return, and the generator ends. [HL 11] Otherwise yield the square. [HL 13] The squares up to five. One, four, nine, sixteen, twenty five. [HL 14] The sum of squares up to ten. Three eighty five. The endless generator never filled memory, because values were made only when asked. Naturals never ends, yet the program finishes. Squares stops asking for numbers once it passes the limit. Lazy values make endless sources safe, as long as somebody stops asking.",
       "code": {
         "file": "squares.py",
         "source": "def naturals():\n    n = 1\n    while True:\n        yield n\n        n += 1\n\ndef squares(limit):\n    for n in naturals():\n        if n > limit:\n            return\n        yield n * n\n\nprint(list(squares(5)))\nprint(sum(squares(10)))",
@@ -287,15 +287,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 180,
-      "lengthSec": 20,
+      "startSec": 227,
+      "lengthSec": 26,
       "onScreen": "Terminal: python squares.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as squares dot py. In the terminal, type python, space, squares dot py. Made it, start, 3, 2, then 1, done. Then the five squares, then 385.",
+      "narration": "Save the file as squares dot py. In the terminal, type python, space, squares dot py. Made it, start, 3, 2, then 1, done. Then the five squares, then 385. Change the limit to three, and the list holds only one, four and nine.",
       "props": {
         "lines": [
           {
@@ -316,7 +316,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 200,
+      "startSec": 253,
       "lengthSec": 31,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -337,15 +337,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 231,
-      "lengthSec": 40,
+      "startSec": 284,
+      "lengthSec": 41,
       "onScreen": "BUG OF THE DAY: a generator is used up after one loop",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We turn the same generator into a list twice. The first list is zero, two, four. The second list is empty, with no error. The generator was used up. To loop again, call evens again, and get a fresh generator.",
+      "narration": "Bug of the Day. We turn the same generator into a list twice. The first list is zero, two, four. The second list is empty, with no error. The generator was used up. To loop again, call evens again, and get a fresh generator. Generators behave like the iterators from the last episode. Each one is a single pass. A function call is cheap, so make a new generator whenever you need another pass.",
       "props": {
         "wrongCode": "def evens():\n    for n in range(0, 6, 2):\n        yield n\n\ng = evens()\nprint(list(g))\nprint(list(g))",
         "fixedCode": "def evens():\n    for n in range(0, 6, 2):\n        yield n\n\nprint(list(evens()))\nprint(list(evens()))",
@@ -371,7 +371,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 271,
+      "startSec": 325,
       "lengthSec": 8,
       "onScreen": "Why did the generator get tired? It kept giving without getting anything back.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -383,19 +383,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 279,
-      "lengthSec": 20,
+      "startSec": 333,
+      "lengthSec": 29,
       "onScreen": "Task card: generate evens",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Write a generator evens of limit. It yields the even numbers from 0 up to limit. It includes limit if limit is even. Comment your answer below."
+      "narration": "Your challenge. Write a generator evens of limit. It yields the even numbers from 0 up to limit. It includes limit if limit is even. Hint: loop from zero to limit plus one, and yield the numbers that have no remainder when divided by two. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 299,
+      "startSec": 362,
       "lengthSec": 15,
       "onScreen": "Next: EP 75 · Generator expressions",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

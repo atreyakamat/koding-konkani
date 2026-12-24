@@ -2,7 +2,7 @@
   "ep": 90,
   "title": "What's next",
   "module": 10,
-  "lengthSec": 333,
+  "lengthSec": 397,
   "colours": {
     "bg": "#B8F2D0",
     "accent": "#FF6F59"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python: What to Learn Next After This Course | Python Programming EP 90",
-    "description": "In this episode you will review the big ideas of the course, spot a classic bug in a quiz and choose your next project, with Xecxec the crab. 0:00 Intro · 0:15 You can code now · 1:11 A taste of everything · 1:58 Roads to choose from · 2:35 Second program · 3:37 Recap · 4:07 Bug of the Day · 4:55 Challenge · 5:15 Next episode",
+    "description": "In this episode you will review the big ideas of the course, spot a classic bug in a quiz and choose your next project, with Xecxec the crab. 0:00 Intro · 0:15 You can code now · 1:25 A taste of everything · 2:25 Roads to choose from · 3:11 Second program · 4:25 Recap · 4:55 Bug of the Day · 5:54 Challenge · 6:19 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "You can code now"
       },
       {
-        "t": "1:11",
+        "t": "1:25",
         "label": "A taste of everything"
       },
       {
-        "t": "1:58",
+        "t": "2:25",
         "label": "Roads to choose from"
       },
       {
-        "t": "2:35",
+        "t": "3:11",
         "label": "Second program"
       },
       {
-        "t": "3:37",
+        "t": "4:25",
         "label": "Recap"
       },
       {
-        "t": "4:07",
+        "t": "4:55",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:55",
+        "t": "5:54",
         "label": "Challenge"
       },
       {
-        "t": "5:15",
+        "t": "6:19",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 56,
+      "lengthSec": 70,
       "onScreen": "\"You can code now\": three numbered lines (1. You know variables, loops, functions, classes and files; 2. You can read errors and fix them; 3. The best next step is a project of your own) and an analogy card: a map with several roads: you have learned to drive, now choose where to go",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Look at how far you have come. You can store data in variables, lists, dictionaries and sets. You can make decisions and repeat work with loops. You can write functions, classes, and generators. You can read and write files, handle errors, and test your code. You can use the standard library. Most of all, you can read an error message, and fix the problem. That is the real skill. The best next step is a project of your own. Pick something small that you use yourself. Think of a map with several roads. You have learned to drive. Now choose where to go.",
+      "narration": "Look at how far you have come. You can store data in variables, lists, dictionaries and sets. You can make decisions and repeat work with loops. You can write functions, classes, and generators. You can read and write files, handle errors, and test your code. You can use the standard library. Most of all, you can read an error message, and fix the problem. That is the real skill. The best next step is a project of your own. Pick something small that you use yourself. Think of a map with several roads. You have learned to drive. Now choose where to go. Keep coding a little every day. Twenty minutes daily teaches more than one long session a week. Read other people's code too, and ask how they solved each problem.",
       "props": {
         "lines": [
           "You know variables, loops, functions, classes and files",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 71,
-      "lengthSec": 47,
+      "startSec": 85,
+      "lengthSec": 60,
       "onScreen": "review.py: a small program that mixes several ideas from the course",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A tool from the standard library. [HL 3] A function, with a default argument. [HL 4] It uses Counter, and returns the top items. [HL 6] A dictionary for prices. [HL 7] A list of orders. [HL 8] A generator expression adds the prices. [HL 9] The most common order. Tea, three times. [HL 10] An f string for the bill. Seventy. [HL 11] A set removes duplicates, a condition filters, and sorted makes the order steady. Chai and coffee. Dictionaries, lists, sets, functions, f strings, generators and a standard library module, all in eleven lines. You learned every one of them.",
+      "narration": "[HL 1] A tool from the standard library. [HL 3] A function, with a default argument. [HL 4] It uses Counter, and returns the top items. [HL 6] A dictionary for prices. [HL 7] A list of orders. [HL 8] A generator expression adds the prices. [HL 9] The most common order. Tea, three times. [HL 10] An f string for the bill. Seventy. [HL 11] A set removes duplicates, a condition filters, and sorted makes the order steady. Chai and coffee. Dictionaries, lists, sets, functions, f strings, generators and a standard library module, all in eleven lines. You learned every one of them. Notice how each line uses something from a different module of this course. Read it slowly, and name the episode where you met each tool.",
       "code": {
         "file": "review.py",
         "source": "from collections import Counter\n\ndef top(words, n=1):\n    return Counter(words).most_common(n)\n\nmenu = {\"tea\": 10, \"chai\": 15, \"coffee\": 25}\norders = [\"tea\", \"chai\", \"tea\", \"coffee\", \"tea\"]\nbill = sum(menu[o] for o in orders)\nprint(top(orders))\nprint(f\"Bill: {bill}\")\nprint(sorted(o for o in set(orders) if menu[o] > 12))",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 118,
-      "lengthSec": 37,
+      "startSec": 145,
+      "lengthSec": 46,
       "onScreen": "A crossroads with signs: web with Flask, data with pandas, games with pygame, automation, and testing with pytest",
       "animation": "A crossroads with five signposts, each lighting up in turn with a small icon",
       "sfx": [],
-      "narration": "Here are the roads. For websites, look at Flask or Django. For data and charts, try pandas and matplotlib. For games, there is pygame. For automation, write scripts that rename files, send reports or tidy your folders. For testing, learn pytest. You do not have to choose forever. Pick one road, build a small project, and see if you enjoy it. If not, try another.",
+      "narration": "Here are the roads. For websites, look at Flask or Django. For data and charts, try pandas and matplotlib. For games, there is pygame. For automation, write scripts that rename files, send reports or tidy your folders. For testing, learn pytest. You do not have to choose forever. Pick one road, build a small project, and see if you enjoy it. If not, try another. Whatever road you choose, the basics stay the same. Variables, loops, functions and data structures come with you everywhere.",
       "props": {
         "lines": [
           "Here are the roads.",
@@ -278,14 +278,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 155,
-      "lengthSec": 40,
+      "startSec": 191,
+      "lengthSec": 46,
       "onScreen": "roadmap.py: a numbered list of next steps",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A list of next steps. [HL 2] Web, with Flask. [HL 3] Data, with pandas. [HL 4] Games, with pygame. [HL 5] Automation, with scripts of your own. [HL 6] Testing, with pytest. [HL 8] Enumerate numbers the topics from one. [HL 9] Print each. [HL 10] And one last line. Pick one, and build something small this week. A small finished project teaches more than ten unfinished big ones.",
+      "narration": "[HL 1] A list of next steps. [HL 2] Web, with Flask. [HL 3] Data, with pandas. [HL 4] Games, with pygame. [HL 5] Automation, with scripts of your own. [HL 6] Testing, with pytest. [HL 8] Enumerate numbers the topics from one. [HL 9] Print each. [HL 10] And one last line. Pick one, and build something small this week. A small finished project teaches more than ten unfinished big ones. Look at the size of this program. Ten lines, and it uses a list, a loop, enumerate and a string. Small programs like this are where every big project begins.",
       "code": {
         "file": "roadmap.py",
         "source": "topics = [\n    \"web: Flask\",\n    \"data: pandas\",\n    \"games: pygame\",\n    \"automation: your own scripts\",\n    \"testing: pytest\",\n]\nfor i, topic in enumerate(topics, start=1):\n    print(i, topic)\nprint(\"Pick one, and build something small this week.\")",
@@ -300,15 +300,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 195,
-      "lengthSec": 22,
+      "startSec": 237,
+      "lengthSec": 28,
       "onScreen": "Terminal: python roadmap.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as roadmap dot py. In the terminal, type python, space, roadmap dot py. Tea three times, then Bill 70, then chai and coffee. Then the five numbered topics and the final line.",
+      "narration": "Save the file as roadmap dot py. In the terminal, type python, space, roadmap dot py. Tea three times, then Bill 70, then chai and coffee. Then the five numbered topics and the final line. Add your own next step to the list, and run it again.",
       "props": {
         "lines": [
           {
@@ -345,7 +345,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 217,
+      "startSec": 265,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -366,15 +366,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 247,
-      "lengthSec": 40,
+      "startSec": 295,
+      "lengthSec": 51,
       "onScreen": "BUG OF THE DAY: quiz: spot the bug",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Final quiz. Spot the bug. We remove every even number from the list, and print. We expect an empty list. We get four and eight. The loop walks the list by position. When we remove an item, the next one slides into its place, and the loop jumps over it. Never change a list while looping over it. Build a new list with a comprehension instead.",
+      "narration": "Final quiz. Spot the bug. We remove every even number from the list, and print. We expect an empty list. We get four and eight. The loop walks the list by position. When we remove an item, the next one slides into its place, and the loop jumps over it. Never change a list while looping over it. Build a new list with a comprehension instead. This bug appeared earlier in the course, and here it is again. Programmers meet the same bugs many times. Recognising them quickly is a sign of real progress.",
       "props": {
         "wrongCode": "nums = [2, 4, 6, 8]\nfor n in nums:\n    if n % 2 == 0:\n        nums.remove(n)\nprint(nums)",
         "fixedCode": "nums = [2, 4, 6, 8]\nnums = [n for n in nums if n % 2 != 0]\nprint(nums)",
@@ -399,7 +399,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 287,
+      "startSec": 346,
       "lengthSec": 8,
       "onScreen": "Why did the student finish the course with a smile? Because they finally got the last laugh, and the last loop.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -411,19 +411,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 295,
-      "lengthSec": 20,
+      "startSec": 354,
+      "lengthSec": 25,
       "onScreen": "Task card: start your project",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Write down one small project that you use yourself. Write its first three functions as empty def lines with pass. Comment your answer below."
+      "narration": "Your challenge. Write down one small project that you use yourself. Write its first three functions as empty def lines with pass. Hint: choose something you use every week, like a study timer or a shopping list. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 315,
+      "startSec": 379,
       "lengthSec": 18,
       "onScreen": "That is the course! Keep building.",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

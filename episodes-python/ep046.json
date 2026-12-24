@@ -2,7 +2,7 @@
   "ep": 46,
   "title": "lambda, map and filter",
   "module": 5,
-  "lengthSec": 302,
+  "lengthSec": 358,
   "colours": {
     "bg": "#D9C9FF",
     "accent": "#FF6F59"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python lambda, map and filter | Python Programming EP 46",
-    "description": "In this episode you will write a one-line function with lambda, transform items with map and keep some with filter and use lambda as a sort key, with Xecxec the crab. 0:00 Intro · 0:15 Tiny functions · 0:57 lambda, map, filter · 1:37 Map and filter pipelines · 2:07 Second program · 3:07 Recap · 3:39 Bug of the Day · 4:27 Challenge · 4:47 Next episode",
+    "description": "In this episode you will write a one-line function with lambda, transform items with map and keep some with filter and use lambda as a sort key, with Xecxec the crab. 0:00 Intro · 0:15 Tiny functions · 1:15 lambda, map, filter · 2:08 Map and filter pipelines · 2:49 Second program · 3:54 Recap · 4:26 Bug of the Day · 5:20 Challenge · 5:43 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Tiny functions"
       },
       {
-        "t": "0:57",
+        "t": "1:15",
         "label": "lambda, map, filter"
       },
       {
-        "t": "1:37",
+        "t": "2:08",
         "label": "Map and filter pipelines"
       },
       {
-        "t": "2:07",
+        "t": "2:49",
         "label": "Second program"
       },
       {
-        "t": "3:07",
+        "t": "3:54",
         "label": "Recap"
       },
       {
-        "t": "3:39",
+        "t": "4:26",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:27",
+        "t": "5:20",
         "label": "Challenge"
       },
       {
-        "t": "4:47",
+        "t": "5:43",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 42,
+      "lengthSec": 60,
       "onScreen": "\"Tiny functions\": three numbered lines (1. lambda args: expression makes a nameless function; 2. map applies a function to every item; 3. filter keeps the items where the function is True) and an analogy card: a sticky-note instruction: too small to deserve a name, but handy for one quick job",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A lambda is a tiny function without a name. The word lambda, the parameters, a colon, and one expression. The value of that expression is returned automatically. Think of a sticky note instruction. Too small to deserve a name, but handy for one quick job. Map applies a function to every item. Filter keeps only the items for which the function says True. Both give back a lazy object, which you wrap in list to see.",
+      "narration": "A lambda is a tiny function without a name. The word lambda, the parameters, a colon, and one expression. The value of that expression is returned automatically. Think of a sticky note instruction. Too small to deserve a name, but handy for one quick job. Map applies a function to every item. Filter keeps only the items for which the function says True. Both give back a lazy object, which you wrap in list to see. Use a lambda only for short rules that fit on one line. If the rule needs a name or more than one line, write a def. A named function is easier to test and to read.",
       "props": {
         "lines": [
           "lambda args: expression makes a nameless function",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 57,
-      "lengthSec": 40,
+      "startSec": 75,
+      "lengthSec": 53,
       "onScreen": "lam.py: a doubling lambda, then map and filter on a list",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A lambda tied to the name double. Parameter n, expression n times two. No return word is needed. [HL 2] Call it like any function. Ten. [HL 3] A list of four numbers. [HL 4] Map applies the lambda to every item. List turns the result into a list we can print. Two, four, six, eight. [HL 5] Filter keeps items where the lambda gives True. Only the even numbers survive.",
+      "narration": "[HL 1] A lambda tied to the name double. Parameter n, expression n times two. No return word is needed. [HL 2] Call it like any function. Ten. [HL 3] A list of four numbers. [HL 4] Map applies the lambda to every item. List turns the result into a list we can print. Two, four, six, eight. [HL 5] Filter keeps items where the lambda gives True. Only the even numbers survive. Notice that line one ties a lambda to a name. That works, but most programmers prefer def for named functions. Lambdas shine in lines four and five, where they are used once and never named.",
       "code": {
         "file": "lam.py",
         "source": "double = lambda n: n * 2\nprint(double(5))\nnums = [1, 2, 3, 4]\nprint(list(map(lambda n: n * 2, nums)))\nprint(list(filter(lambda n: n % 2 == 0, nums)))",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 97,
-      "lengthSec": 30,
+      "startSec": 128,
+      "lengthSec": 41,
       "onScreen": "Items flow through a map machine that doubles them, and through a filter gate that lets only even numbers pass",
       "animation": "Number tokens move along a belt through a transform box, then through a gate that drops the odd ones",
       "sfx": [],
-      "narration": "Picture two machines. The map machine takes every item, changes it, and sends it on. The count of items stays the same. The filter gate checks each item and lets only some through. The count can shrink. Both are lazy. Nothing happens until you ask for the results, for example with list.",
+      "narration": "Picture two machines. The map machine takes every item, changes it, and sends it on. The count of items stays the same. The filter gate checks each item and lets only some through. The count can shrink. Both are lazy. Nothing happens until you ask for the results, for example with list. A list comprehension can do the same jobs as map and filter. Choose the version that reads more clearly to you.",
       "props": {
         "lines": [
           "Picture two machines.",
@@ -309,14 +309,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 127,
-      "lengthSec": 40,
+      "startSec": 169,
+      "lengthSec": 45,
       "onScreen": "sortkey.py: sort words by their last letter",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] Three words. [HL 2] Sorted, with a key that is a lambda. For each word, the key is its last letter. Banana ends in a, apple ends in e, and fig ends in g. So the order is banana, apple, fig. A lambda is perfect here, because the rule is used once, in one place.",
+      "narration": "[HL 1] Three words. [HL 2] Sorted, with a key that is a lambda. For each word, the key is its last letter. Banana ends in a, apple ends in e, and fig ends in g. So the order is banana, apple, fig. A lambda is perfect here, because the rule is used once, in one place. Key functions often look like this. The lambda takes one item and returns the thing to compare. Sorted calls it once for each item, then sorts by those results.",
       "code": {
         "file": "sortkey.py",
         "source": "words = [\"banana\", \"fig\", \"apple\"]\nprint(sorted(words, key=lambda w: w[-1]))",
@@ -331,7 +331,7 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 167,
+      "startSec": 214,
       "lengthSec": 20,
       "onScreen": "Terminal: python sortkey.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
@@ -339,7 +339,7 @@
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as sortkey dot py. In the terminal, type python, space, sortkey dot py. Banana, apple, fig.",
+      "narration": "Save the file as sortkey dot py. In the terminal, type python, space, sortkey dot py. Banana, apple, fig. Add the word kiwi. It ends in i, so it comes last.",
       "props": {
         "lines": [
           {
@@ -356,7 +356,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 187,
+      "startSec": 234,
       "lengthSec": 32,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -377,15 +377,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 219,
-      "lengthSec": 40,
+      "startSec": 266,
+      "lengthSec": 46,
       "onScreen": "BUG OF THE DAY: map is not a list",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We print the result of map, and get a strange line, map object at a long address. Map does not make a list. It gives a lazy object that makes values only when asked. Wrap the map in list, and you see the real values. Filter works the same way.",
+      "narration": "Bug of the Day. We print the result of map, and get a strange line, map object at a long address. Map does not make a list. It gives a lazy object that makes values only when asked. Wrap the map in list, and you see the real values. Filter works the same way. A lazy object also runs out. Once you read all its values, a second read gives nothing. So wrap it in list once, and keep that list in a name.",
       "props": {
         "wrongCode": "nums = [1, 2, 3]\nprint(map(lambda n: n * 2, nums))",
         "fixedCode": "nums = [1, 2, 3]\nprint(list(map(lambda n: n * 2, nums)))",
@@ -410,7 +410,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 259,
+      "startSec": 312,
       "lengthSec": 8,
       "onScreen": "Why did the lambda go unnamed? It preferred a life without labels.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -422,19 +422,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 267,
-      "lengthSec": 20,
+      "startSec": 320,
+      "lengthSec": 23,
       "onScreen": "Task card: square every number with map",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Use map and a lambda to square the numbers in 1, 2, 3, 4, and print the list. Comment your answer below."
+      "narration": "Your challenge. Use map and a lambda to square the numbers in 1, 2, 3, 4, and print the list. Hint: the lambda is n times n, and map takes it with the list. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 287,
+      "startSec": 343,
       "lengthSec": 15,
       "onScreen": "Next: EP 47 · Recursion",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

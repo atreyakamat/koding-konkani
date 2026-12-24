@@ -2,7 +2,7 @@
   "ep": 30,
   "title": "Sorting",
   "module": 3,
-  "lengthSec": 298,
+  "lengthSec": 347,
   "colours": {
     "bg": "#B8F2D0",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Sorting: sort(), sorted() and key | Python Programming EP 30",
-    "description": "In this episode you will sort a list in place with sort(), make a sorted copy with sorted() and sort by a rule using key=, with Xecxec the crab. 0:00 Intro · 0:15 Two ways to sort · 0:53 sort and sorted · 1:33 In-place sorting · 2:05 Second program · 3:05 Recap · 3:35 Bug of the Day · 4:23 Challenge · 4:43 Next episode",
+    "description": "In this episode you will sort a list in place with sort(), make a sorted copy with sorted() and sort by a rule using key=, with Xecxec the crab. 0:00 Intro · 0:15 Two ways to sort · 1:08 sort and sorted · 1:50 In-place sorting · 2:33 Second program · 3:47 Recap · 4:17 Bug of the Day · 5:12 Challenge · 5:32 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Two ways to sort"
       },
       {
-        "t": "0:53",
+        "t": "1:08",
         "label": "sort and sorted"
       },
       {
-        "t": "1:33",
+        "t": "1:50",
         "label": "In-place sorting"
       },
       {
-        "t": "2:05",
+        "t": "2:33",
         "label": "Second program"
       },
       {
-        "t": "3:05",
+        "t": "3:47",
         "label": "Recap"
       },
       {
-        "t": "3:35",
+        "t": "4:17",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:23",
+        "t": "5:12",
         "label": "Challenge"
       },
       {
-        "t": "4:43",
+        "t": "5:32",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 38,
+      "lengthSec": 53,
       "onScreen": "\"Two ways to sort\": three numbered lines (1. list.sort() reorders the list itself; 2. sorted(list) returns a new sorted list; 3. key= sorts by a rule, reverse=True flips the order) and an analogy card: lining up students by height: you can reorder the real line, or just write down a sorted copy on paper",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Python has two ways to sort. The sort method reorders the list itself, in place, and returns nothing. The sorted function leaves the original alone, and gives you a new sorted list. Think of lining up students by height. You can move the real students, or you can write a sorted copy on paper. Reverse equals True flips the order. And key lets you sort by a rule.",
+      "narration": "Python has two ways to sort. The sort method reorders the list itself, in place, and returns nothing. The sorted function leaves the original alone, and gives you a new sorted list. Think of lining up students by height. You can move the real students, or you can write a sorted copy on paper. Reverse equals True flips the order. And key lets you sort by a rule. Sorting works on numbers and on text. Python compares text letter by letter, so capital letters come before small letters. Keep your words in one case before you sort them.",
       "props": {
         "lines": [
           "list.sort() reorders the list itself",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 53,
-      "lengthSec": 40,
+      "startSec": 68,
+      "lengthSec": 42,
       "onScreen": "sorting.py: sort in place; sorted makes a new list",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A list of four numbers, not in order. [HL 2] Sort reorders the list itself, smallest to biggest. [HL 3] Printing it shows five, eight, twelve, thirty. [HL 4] Sorted builds a new list, from a different list, and reverse equals True makes it biggest first. [HL 5] The nums list is still in its sorted order. Sorted did not touch it.",
+      "narration": "[HL 1] A list of four numbers, not in order. [HL 2] Sort reorders the list itself, smallest to biggest. [HL 3] Printing it shows five, eight, twelve, thirty. [HL 4] Sorted builds a new list, from a different list, and reverse equals True makes it biggest first. [HL 5] The nums list is still in its sorted order. Sorted did not touch it. Remember which tool changes what. Sort changes the list it is called on. Sorted takes any collection and returns a new list.",
       "code": {
         "file": "sorting.py",
         "source": "nums = [30, 5, 12, 8]\nnums.sort()\nprint(nums)\nprint(sorted([3, 1, 2], reverse=True))\nprint(nums)",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 93,
-      "lengthSec": 32,
+      "startSec": 110,
+      "lengthSec": 43,
       "onScreen": "The name nums tied to one list; sort reorders that same list",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the picture. Nums is tied to one list. When we call sort, that same list is reordered, and the name stays tied to it. Nothing new is made. Sorted, on the other hand, builds a second list. In this program, we gave that new list no name, so Python forgot it after the print.",
+      "narration": "Here is the picture. Nums is tied to one list. When we call sort, that same list is reordered, and the name stays tied to it. Nothing new is made. Sorted, on the other hand, builds a second list. In this program, we gave that new list no name, so Python forgot it after the print. If you need the original order later, use sorted and keep both lists. If not, sort in place and save memory.",
       "memory": {
         "frames": [
           {
@@ -180,14 +180,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 125,
-      "lengthSec": 40,
+      "startSec": 153,
+      "lengthSec": 48,
       "onScreen": "key_demo.py: sorting words alphabetically and by length",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A list of three words. [HL 2] Sorted with no options puts words in alphabetical order. Apple, banana, fig. [HL 3] With key equals len, Python measures each word first, and sorts by that number. Fig has three letters, apple five, banana six. Notice that we wrote len with no brackets. We hand Python the tool, and Python uses it on each item.",
+      "narration": "[HL 1] A list of three words. [HL 2] Sorted with no options puts words in alphabetical order. Apple, banana, fig. [HL 3] With key equals len, Python measures each word first, and sorts by that number. Fig has three letters, apple five, banana six. Notice that we wrote len with no brackets. We hand Python the tool, and Python uses it on each item. A key can be any function that takes one item. Key equals str dot lower sorts words without caring about capital letters. The words themselves do not change.",
       "code": {
         "file": "key_demo.py",
         "source": "words = [\"banana\", \"fig\", \"apple\"]\nprint(sorted(words))\nprint(sorted(words, key=len))",
@@ -202,15 +202,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 165,
-      "lengthSec": 20,
+      "startSec": 201,
+      "lengthSec": 26,
       "onScreen": "Terminal: python key_demo.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as key_demo dot py. In the terminal, type python, space, key_demo dot py. Apple, banana, fig. Then fig, apple, banana.",
+      "narration": "Save the file as key_demo dot py. In the terminal, type python, space, key_demo dot py. Apple, banana, fig. Then fig, apple, banana. Add the word kiwi to the list. It has four letters, so it lands between fig and apple.",
       "props": {
         "lines": [
           {
@@ -231,7 +231,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 185,
+      "startSec": 227,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -252,15 +252,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 215,
-      "lengthSec": 40,
+      "startSec": 257,
+      "lengthSec": 47,
       "onScreen": "BUG OF THE DAY: sort returns None",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We sort the list and save the result. We print it, and get None. Sort changes the list in place, and returns nothing, just like append. If you want a new sorted list to save, use the sorted function. Or call sort on its own line, and keep using the original list.",
+      "narration": "Bug of the Day. We sort the list and save the result. We print it, and get None. Sort changes the list in place, and returns nothing, just like append. If you want a new sorted list to save, use the sorted function. Or call sort on its own line, and keep using the original list. Append, sort, insert and remove all return None. Pop is the exception, because it gives back the item. Learn this short list, and the bug never surprises you again.",
       "props": {
         "wrongCode": "nums = [3, 1, 2]\nresult = nums.sort()\nprint(result)",
         "fixedCode": "nums = [3, 1, 2]\nresult = sorted(nums)\nprint(result)",
@@ -285,7 +285,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 255,
+      "startSec": 304,
       "lengthSec": 8,
       "onScreen": "Why was the list so organised? It always knew its place in line.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -297,19 +297,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 263,
+      "startSec": 312,
       "lengthSec": 20,
       "onScreen": "Task card: sort marks high to low",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Sort the list 64, 91, 72, 88 from highest to lowest and print it. Comment your answer below."
+      "narration": "Your challenge. Sort the list 64, 91, 72, 88 from highest to lowest and print it. Hint: use sorted with reverse equals True. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 283,
+      "startSec": 332,
       "lengthSec": 15,
       "onScreen": "Next: EP 31 · 2D lists",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

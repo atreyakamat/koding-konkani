@@ -2,7 +2,7 @@
   "ep": 43,
   "title": "Default and keyword arguments",
   "module": 5,
-  "lengthSec": 300,
+  "lengthSec": 338,
   "colours": {
     "bg": "#D9C9FF",
     "accent": "#FF6F59"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Default and Keyword Arguments | Python Programming EP 43",
-    "description": "In this episode you will give a parameter a default value, pass arguments by keyword and avoid mutable default arguments, with Xecxec the crab. 0:00 Intro · 0:15 Optional and named · 0:55 Defaults and keywords · 1:35 Which value wins? · 2:06 Second program · 3:06 Recap · 3:37 Bug of the Day · 4:25 Challenge · 4:45 Next episode",
+    "description": "In this episode you will give a parameter a default value, pass arguments by keyword and avoid mutable default arguments, with Xecxec the crab. 0:00 Intro · 0:15 Optional and named · 1:09 Defaults and keywords · 1:51 Which value wins? · 2:32 Second program · 3:35 Recap · 4:06 Bug of the Day · 4:58 Challenge · 5:23 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Optional and named"
       },
       {
-        "t": "0:55",
+        "t": "1:09",
         "label": "Defaults and keywords"
       },
       {
-        "t": "1:35",
+        "t": "1:51",
         "label": "Which value wins?"
       },
       {
-        "t": "2:06",
+        "t": "2:32",
         "label": "Second program"
       },
       {
-        "t": "3:06",
+        "t": "3:35",
         "label": "Recap"
       },
       {
-        "t": "3:37",
+        "t": "4:06",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:25",
+        "t": "4:58",
         "label": "Challenge"
       },
       {
-        "t": "4:45",
+        "t": "5:23",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 40,
+      "lengthSec": 54,
       "onScreen": "\"Optional and named\": three numbered lines (1. name=value in the def gives a default; 2. Callers can leave the argument out; 3. Keyword arguments name the parameter in the call) and an analogy card: a tea stall order: tea comes with sugar by default, unless you say 'no sugar'",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A default value goes in the def line. Greeting equals Hello. If the caller leaves that argument out, the default is used. Think of a tea stall. Tea comes with sugar by default, unless you say, no sugar. You can also pass arguments by name. Greeting equals Hi. Then the order does not matter, and the call explains itself. Be careful with one thing. Never use a list as a default.",
+      "narration": "A default value goes in the def line. Greeting equals Hello. If the caller leaves that argument out, the default is used. Think of a tea stall. Tea comes with sugar by default, unless you say, no sugar. You can also pass arguments by name. Greeting equals Hi. Then the order does not matter, and the call explains itself. Be careful with one thing. Never use a list as a default. Defaults make a function easier to call. Put the common choice in the def line. Then most calls stay short, and the rare calls can still change it.",
       "props": {
         "lines": [
           "name=value in the def gives a default",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 55,
-      "lengthSec": 40,
+      "startSec": 69,
+      "lengthSec": 42,
       "onScreen": "defaults.py: a greeting with a default word",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] Two parameters. The second has a default, Hello. [HL 2] Join the greeting and the name. [HL 3] Only the name is passed, so the default greeting is used. Hello, Asha. [HL 4] Two values by position. Namaste replaces the default. [HL 5] Keyword arguments. We name each one, so the order does not matter. Hi, Maya.",
+      "narration": "[HL 1] Two parameters. The second has a default, Hello. [HL 2] Join the greeting and the name. [HL 3] Only the name is passed, so the default greeting is used. Hello, Asha. [HL 4] Two values by position. Namaste replaces the default. [HL 5] Keyword arguments. We name each one, so the order does not matter. Hi, Maya. The third call reads almost like a sentence. Greeting equals Hi, name equals Maya. When a function has many parameters, keyword arguments stop you mixing them up.",
       "code": {
         "file": "defaults.py",
         "source": "def greet(name, greeting=\"Hello\"):\n    return greeting + \", \" + name\nprint(greet(\"Asha\"))\nprint(greet(\"Ravi\", \"Namaste\"))\nprint(greet(greeting=\"Hi\", name=\"Maya\"))",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 95,
-      "lengthSec": 31,
+      "startSec": 111,
+      "lengthSec": 41,
       "onScreen": "Three calls side by side; the default is crossed out when a value is passed",
       "animation": "Three call cards; the default value glows when used and fades when replaced",
       "sfx": [],
-      "narration": "Here is the rule. If the caller gives a value, that value wins. If not, the default is used. Parameters with defaults must come after the ones without. In the call, positional arguments come first, then keyword ones. Keyword arguments make long calls much easier to read, because every value carries its own label.",
+      "narration": "Here is the rule. If the caller gives a value, that value wins. If not, the default is used. Parameters with defaults must come after the ones without. In the call, positional arguments come first, then keyword ones. Keyword arguments make long calls much easier to read, because every value carries its own label. Python checks these rules when it reads the def line. A default before a plain parameter is a syntax error.",
       "props": {
         "lines": [
           "Here is the rule.",
@@ -257,14 +257,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 126,
+      "startSec": 152,
       "lengthSec": 40,
       "onScreen": "power.py: power defaults to squaring",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] Exp defaults to two. [HL 2] Return base to the power exp. [HL 3] One value, so exp is two. Five squared is twenty five. [HL 4] Two values. Two to the power ten is one thousand twenty four. [HL 5] By keyword, in any order. Two cubed is eight.",
+      "narration": "[HL 1] Exp defaults to two. [HL 2] Return base to the power exp. [HL 3] One value, so exp is two. Five squared is twenty five. [HL 4] Two values. Two to the power ten is one thousand twenty four. [HL 5] By keyword, in any order. Two cubed is eight. Power of five uses the default and gives a square. The same function also gives cubes and higher powers. One default turns one function into a family of tools.",
       "code": {
         "file": "power.py",
         "source": "def power(base, exp=2):\n    return base ** exp\nprint(power(5))\nprint(power(2, 10))\nprint(power(exp=3, base=2))",
@@ -279,15 +279,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 166,
-      "lengthSec": 20,
+      "startSec": 192,
+      "lengthSec": 23,
       "onScreen": "Terminal: python power.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as power dot py. In the terminal, type python, space, power dot py. Twenty five, then one thousand twenty four, then eight.",
+      "narration": "Save the file as power dot py. In the terminal, type python, space, power dot py. Twenty five, then one thousand twenty four, then eight. Call power with base ten and no exp, and you get one hundred.",
       "props": {
         "lines": [
           {
@@ -312,7 +312,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 186,
+      "startSec": 215,
       "lengthSec": 31,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -333,15 +333,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 217,
-      "lengthSec": 40,
+      "startSec": 246,
+      "lengthSec": 44,
       "onScreen": "BUG OF THE DAY: a list as a default",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We add fish, then rice, to two separate baskets. But the second basket also holds fish. The default list was made only once, when the def ran. Every call shares it. Use None as the default instead. Inside, if basket is None, make a brand new list, and each call gets its own.",
+      "narration": "Bug of the Day. We add fish, then rice, to two separate baskets. But the second basket also holds fish. The default list was made only once, when the def ran. Every call shares it. Use None as the default instead. Inside, if basket is None, make a brand new list, and each call gets its own. Numbers, strings and None are safe defaults, because they never change. Lists and dictionaries can change, so one shared default collects every call.",
       "props": {
         "wrongCode": "def add_item(item, basket=[]):\n    basket.append(item)\n    return basket\nprint(add_item(\"fish\"))\nprint(add_item(\"rice\"))",
         "fixedCode": "def add_item(item, basket=None):\n    if basket is None:\n        basket = []\n    basket.append(item)\n    return basket\nprint(add_item(\"fish\"))\nprint(add_item(\"rice\"))",
@@ -367,7 +367,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 257,
+      "startSec": 290,
       "lengthSec": 8,
       "onScreen": "Why did the parameter relax? It already had a default plan.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -379,19 +379,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 265,
-      "lengthSec": 20,
+      "startSec": 298,
+      "lengthSec": 25,
       "onScreen": "Task card: a greeting with a default",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Write welcome of name, place equals Goa that returns a welcome message, and call it with and without place. Comment your answer below."
+      "narration": "Your challenge. Write welcome of name, place equals Goa that returns a welcome message, and call it with and without place. Hint: put place equals Goa as the second parameter, and call welcome once with a different place. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 285,
+      "startSec": 323,
       "lengthSec": 15,
       "onScreen": "Next: EP 44 · *args and **kwargs",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

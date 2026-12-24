@@ -159,7 +159,7 @@ def build_episode(mod: dict, ep: dict, nxt: dict | None) -> str:
         "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding")
     add("Pun card", "Pun", ep["pun"], ep["pun"], 8,
         "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw", fixed=8)
-    add("Challenge", "Challenge", f"Task card: {ep['task']}", f"Your challenge. {spoken(ep['challenge'])} Comment your answer below.", 20,
+    add("Challenge", "Challenge", f"Task card: {ep['task']}", f"Your challenge. {spoken(ep['challenge'])} {ep.get('challenge_hint', '')} Comment your answer below.".replace("  ", " "), 20,
         "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen")
     nxt_line = (f"Next: EP {nxt['n']:02d} · {nxt['title']}" if nxt else ep["next_line"])
     nxt_say = (f"Next time: {nxt['spoken']}." if nxt else ep["next_say"])
@@ -315,9 +315,61 @@ def build_episode(mod: dict, ep: dict, nxt: dict | None) -> str:
     return "\n".join(L)
 
 
+def apply_ext(ep: dict, ext: dict) -> dict:
+    """Add the longer narration from ext_mNN.py to the end of the matching texts. Nothing else changes.
+
+    Keys: intro, concept, A (first code scene), mid (memory scene or second concept slide), B (second code scene,
+    or the A-again scene when the episode has no B), term, bug, hint (goes into the challenge scene).
+    The Shorts keep their own scripts, so they do not change.
+    """
+    e = ext.get(ep["n"])
+    if not e:
+        return ep
+    unknown = set(e) - {"intro", "concept", "A", "mid", "B", "term", "bug", "hint"}
+    if unknown:
+        raise SystemExit(f"EP {ep['n']}: unknown ext keys {sorted(unknown)}")
+    ep = {**ep, "A": dict(ep["A"]), "bug": dict(ep["bug"])}
+    if ep.get("B"):
+        ep["B"] = dict(ep["B"])
+    if ep.get("mem"):
+        ep["mem"] = dict(ep["mem"])
+    elif ep.get("c2"):
+        ep["c2"] = dict(ep["c2"])
+
+    def join(a: str, b: str) -> str:
+        return a.rstrip() + " " + b.strip()
+
+    if "intro" in e:
+        ep["intro"] = join(ep["intro"], e["intro"])
+    if "concept" in e:
+        ep["concept"] = join(ep["concept"], e["concept"])
+    if "A" in e:
+        ep["A"]["narr"] = join(ep["A"]["narr"], e["A"])
+    if "mid" in e:
+        key = "mem" if ep.get("mem") else "c2"
+        ep[key]["narr"] = join(ep[key]["narr"], e["mid"])
+    if "B" in e:
+        if ep.get("B"):
+            ep["B"]["narr"] = join(ep["B"]["narr"], e["B"])
+        else:
+            ep["A"]["narr2"] = join(ep["A"]["narr2"], e["B"])
+    if "term" in e:
+        ep["term"] = join(ep["term"], e["term"])
+    if "bug" in e:
+        ep["bug"]["narr"] = join(ep["bug"]["narr"], e["bug"])
+    if "hint" in e:
+        ep["challenge_hint"] = e["hint"].strip()
+    return ep
+
+
 def build_module(name: str) -> int:
     m = importlib.import_module(name)
     mod, eps = m.MODULE, m.EPISODES
+    try:
+        ext = importlib.import_module("ext_" + name).EXT
+    except ModuleNotFoundError:
+        ext = {}
+    eps = [apply_ext(e, ext) for e in eps]
     nxt_mod = getattr(m, "NEXT_AFTER", None)
     out = [f"# Python Module {mod['id']} — {mod['name']}\n",
            f"Episodes {mod['range']} · {mod['colours']} · Every sample run with Python 3.13 "

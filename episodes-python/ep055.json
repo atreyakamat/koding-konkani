@@ -2,7 +2,7 @@
   "ep": 55,
   "title": "Raising and custom exceptions",
   "module": 6,
-  "lengthSec": 303,
+  "lengthSec": 351,
   "colours": {
     "bg": "#FFD8BE",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python raise and Custom Exceptions | Python Programming EP 55",
-    "description": "In this episode you will raise an exception with raise, read the message with as e and define your own exception type, with Xecxec the crab. 0:00 Intro · 0:15 Blowing the whistle · 0:55 Raise a ValueError · 1:35 The error travels up · 2:09 Second program · 3:09 Recap · 3:40 Bug of the Day · 4:28 Challenge · 4:48 Next episode",
+    "description": "In this episode you will raise an exception with raise, read the message with as e and define your own exception type, with Xecxec the crab. 0:00 Intro · 0:15 Blowing the whistle · 1:10 Raise a ValueError · 1:59 The error travels up · 2:45 Second program · 3:52 Recap · 4:23 Bug of the Day · 5:12 Challenge · 5:36 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Blowing the whistle"
       },
       {
-        "t": "0:55",
+        "t": "1:10",
         "label": "Raise a ValueError"
       },
       {
-        "t": "1:35",
+        "t": "1:59",
         "label": "The error travels up"
       },
       {
-        "t": "2:09",
+        "t": "2:45",
         "label": "Second program"
       },
       {
-        "t": "3:09",
+        "t": "3:52",
         "label": "Recap"
       },
       {
-        "t": "3:40",
+        "t": "4:23",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:28",
+        "t": "5:12",
         "label": "Challenge"
       },
       {
-        "t": "4:48",
+        "t": "5:36",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 40,
+      "lengthSec": 55,
       "onScreen": "\"Blowing the whistle\": three numbered lines (1. raise stops the function with an error; 2. except ... as e gives you the error object; 3. A custom exception is a class that extends Exception) and an analogy card: a referee: when a rule is broken, the referee blows the whistle and stops the play",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "You can raise an error yourself. Raise, an exception type, and a message. It stops the function, and travels to the nearest matching except. Think of a referee. When a rule is broken, the referee blows the whistle and stops the play. Except as e gives you the error object, so you can print its message. For your own error type, make a class that extends Exception. It needs only one line.",
+      "narration": "You can raise an error yourself. Raise, an exception type, and a message. It stops the function, and travels to the nearest matching except. Think of a referee. When a rule is broken, the referee blows the whistle and stops the play. Except as e gives you the error object, so you can print its message. For your own error type, make a class that extends Exception. It needs only one line. Raise an error when a function gets a value that makes no sense. It is better to stop early with a clear message than to carry on with bad data.",
       "props": {
         "lines": [
           "raise stops the function with an error",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 55,
-      "lengthSec": 40,
+      "startSec": 70,
+      "lengthSec": 49,
       "onScreen": "raiseit.py: set_age rejects a negative age",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A function that sets an age. [HL 2] If the age is negative, [HL 3] raise a value error, with a message. The function stops right here. [HL 4] Otherwise, return the age. [HL 5] We try. [HL 6] A bad value. [HL 7] Except value error as e catches it, and ties the error to e. [HL 8] Printing e shows our message. [HL 9] A good age goes straight through, and prints twenty.",
+      "narration": "[HL 1] A function that sets an age. [HL 2] If the age is negative, [HL 3] raise a value error, with a message. The function stops right here. [HL 4] Otherwise, return the age. [HL 5] We try. [HL 6] A bad value. [HL 7] Except value error as e catches it, and ties the error to e. [HL 8] Printing e shows our message. [HL 9] A good age goes straight through, and prints twenty. Notice that the message travels with the error. When we print e, we see the text we wrote in the raise line. Write messages that tell the user what to fix.",
       "code": {
         "file": "raiseit.py",
         "source": "def set_age(age):\n    if age < 0:\n        raise ValueError(\"age cannot be negative\")\n    return age\ntry:\n    set_age(-5)\nexcept ValueError as e:\n    print(\"Error:\", e)\nprint(set_age(20))",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 95,
-      "lengthSec": 34,
+      "startSec": 119,
+      "lengthSec": 46,
       "onScreen": "A raise inside a function; the arrow leaves the function and lands in the except block of the caller",
       "animation": "A red arrow leaves a function box upward and lands in an except box; a second arrow shows the error passing through if no match",
       "sfx": [],
-      "narration": "Here is what raise does. The error starts inside the function, at the line that raised it. The function stops there. The error travels up to the caller, and looks for a matching except. If it finds one, that block runs. If not, it keeps travelling, and finally stops the program with a traceback. You decide who handles the error.",
+      "narration": "Here is what raise does. The error starts inside the function, at the line that raised it. The function stops there. The error travels up to the caller, and looks for a matching except. If it finds one, that block runs. If not, it keeps travelling, and finally stops the program with a traceback. You decide who handles the error. Handle the error at the level that knows what to do. Often that is the part of the program that talks to the user.",
       "props": {
         "lines": [
           "Here is what raise does.",
@@ -254,14 +254,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 129,
-      "lengthSec": 40,
+      "startSec": 165,
+      "lengthSec": 47,
       "onScreen": "custom.py: BillError extends Exception",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A new exception type. The name in brackets says it builds on Exception. We study classes soon. [HL 2] Pass means, nothing more is needed. [HL 3] A payment function. [HL 4] If the amount is zero or less, [HL 5] raise our own error, with a message. [HL 6] Return the amount otherwise. [HL 7] Try. [HL 8] A bad payment. [HL 9] Except bill error as e catches only our type. [HL 10] Bill problem, amount must be positive.",
+      "narration": "[HL 1] A new exception type. The name in brackets says it builds on Exception. We study classes soon. [HL 2] Pass means, nothing more is needed. [HL 3] A payment function. [HL 4] If the amount is zero or less, [HL 5] raise our own error, with a message. [HL 6] Return the amount otherwise. [HL 7] Try. [HL 8] A bad payment. [HL 9] Except bill error as e catches only our type. [HL 10] Bill problem, amount must be positive. A custom error type makes your except blocks precise. Except bill error catches only payment problems, and leaves every other error alone.",
       "code": {
         "file": "custom.py",
         "source": "class BillError(Exception):\n    pass\ndef pay(amount):\n    if amount <= 0:\n        raise BillError(\"amount must be positive\")\n    return amount\ntry:\n    pay(0)\nexcept BillError as e:\n    print(\"Bill problem:\", e)",
@@ -276,7 +276,7 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 169,
+      "startSec": 212,
       "lengthSec": 20,
       "onScreen": "Terminal: python custom.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
@@ -284,7 +284,7 @@
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as custom dot py. In the terminal, type python, space, custom dot py. Bill problem, amount must be positive.",
+      "narration": "Save the file as custom dot py. In the terminal, type python, space, custom dot py. Bill problem, amount must be positive. Call pay with fifty instead, and no error appears.",
       "props": {
         "lines": [
           {
@@ -301,7 +301,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 189,
+      "startSec": 232,
       "lengthSec": 31,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -322,15 +322,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 220,
-      "lengthSec": 40,
+      "startSec": 263,
+      "lengthSec": 41,
       "onScreen": "BUG OF THE DAY: the except blocks are in the wrong order",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We have a value error block, but the output says general. Python tries the except blocks in order, and uses the first match. Exception matches every error, so it wins, and the value error block never runs. Put the most specific block first, and the general one last.",
+      "narration": "Bug of the Day. We have a value error block, but the output says general. Python tries the except blocks in order, and uses the first match. Exception matches every error, so it wins, and the value error block never runs. Put the most specific block first, and the general one last. Order except blocks like a sieve, from fine to coarse. The narrow error types come first, and the wide Exception comes last.",
       "props": {
         "wrongCode": "try:\n    int(\"x\")\nexcept Exception:\n    print(\"general\")\nexcept ValueError:\n    print(\"value\")",
         "fixedCode": "try:\n    int(\"x\")\nexcept ValueError:\n    print(\"value\")\nexcept Exception:\n    print(\"general\")",
@@ -355,7 +355,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 260,
+      "startSec": 304,
       "lengthSec": 8,
       "onScreen": "Why was the referee so good at coding? It knew when to raise a flag.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -367,19 +367,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 268,
-      "lengthSec": 20,
+      "startSec": 312,
+      "lengthSec": 24,
       "onScreen": "Task card: raise an error for a bad score",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Write check score of score that raises ValueError if score is above 100, and test it with 120. Comment your answer below."
+      "narration": "Your challenge. Write check score of score that raises ValueError if score is above 100, and test it with 120. Hint: compare the score with one hundred, and raise value error with a short message. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 288,
+      "startSec": 336,
       "lengthSec": 15,
       "onScreen": "Next: EP 56 · Modules and import",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

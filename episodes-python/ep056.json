@@ -2,7 +2,7 @@
   "ep": 56,
   "title": "Modules and import",
   "module": 6,
-  "lengthSec": 303,
+  "lengthSec": 347,
   "colours": {
     "bg": "#FFD8BE",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Modules and import Explained | Python Programming EP 56",
-    "description": "In this episode you will import a module and use its names, import a single name with from and import your own file as a module, with Xecxec the crab. 0:00 Intro · 0:15 Borrowing code · 1:00 Import in action · 1:40 Where import looks · 2:10 Second program · 3:10 Recap · 3:40 Bug of the Day · 4:28 Challenge · 4:48 Next episode",
+    "description": "In this episode you will import a module and use its names, import a single name with from and import your own file as a module, with Xecxec the crab. 0:00 Intro · 0:15 Borrowing code · 1:16 Import in action · 2:07 Where import looks · 2:46 Second program · 3:52 Recap · 4:22 Bug of the Day · 5:10 Challenge · 5:32 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Borrowing code"
       },
       {
-        "t": "1:00",
+        "t": "1:16",
         "label": "Import in action"
       },
       {
-        "t": "1:40",
+        "t": "2:07",
         "label": "Where import looks"
       },
       {
-        "t": "2:10",
+        "t": "2:46",
         "label": "Second program"
       },
       {
-        "t": "3:10",
+        "t": "3:52",
         "label": "Recap"
       },
       {
-        "t": "3:40",
+        "t": "4:22",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:28",
+        "t": "5:10",
         "label": "Challenge"
       },
       {
-        "t": "4:48",
+        "t": "5:32",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 45,
+      "lengthSec": 61,
       "onScreen": "\"Borrowing code\": three numbered lines (1. import module makes its names available as module.name; 2. from module import name brings one name in directly; 3. Every .py file is a module) and an analogy card: a toolbox in a garage: you fetch the box you need, and use the tools inside",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A module is a file of ready-made code. Import brings it in. After import math, you write math, a dot, and the name you want. From math import floor brings floor in directly, with no prefix. Python ships with hundreds of modules, called the standard library. Think of a toolbox in a garage. You fetch the box you need, and use the tools inside. Any dot py file you write is also a module, if it sits in the same folder.",
+      "narration": "A module is a file of ready-made code. Import brings it in. After import math, you write math, a dot, and the name you want. From math import floor brings floor in directly, with no prefix. Python ships with hundreds of modules, called the standard library. Think of a toolbox in a garage. You fetch the box you need, and use the tools inside. Any dot py file you write is also a module, if it sits in the same folder. Put your imports at the top of the file. A reader then sees at once which tools the program needs. Python runs a module only once, even if two files import it.",
       "props": {
         "lines": [
           "import module makes its names available as module.name",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 60,
-      "lengthSec": 40,
+      "startSec": 76,
+      "lengthSec": 51,
       "onScreen": "usemod.py: import your own module, and two standard ones",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] Import our own file, shacktools dot py, from the same folder. [HL 2] Use its function with the module name and a dot. [HL 3] Import the math module from the standard library. [HL 4] Square root of sixteen is four point zero. [HL 5] From, the module, import, a name. Now label works without the prefix. [HL 6] Colva in brackets. [HL 7] And pi, with every digit a float can hold.",
+      "narration": "[HL 1] Import our own file, shacktools dot py, from the same folder. [HL 2] Use its function with the module name and a dot. [HL 3] Import the math module from the standard library. [HL 4] Square root of sixteen is four point zero. [HL 5] From, the module, import, a name. Now label works without the prefix. [HL 6] Colva in brackets. [HL 7] And pi, with every digit a float can hold. Notice the two styles. Shacktools dot label tells the reader where label comes from. The plain label is shorter, but the reader must look at the import line to find its home.",
       "code": {
         "file": "usemod.py",
         "source": "import shacktools\nprint(shacktools.label(\"Baga\"))\nimport math\nprint(math.sqrt(16))\nfrom shacktools import label\nprint(label(\"Colva\"))\nprint(math.pi)",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 100,
-      "lengthSec": 30,
+      "startSec": 127,
+      "lengthSec": 39,
       "onScreen": "A search path: the current folder first, then the standard library, then installed packages",
       "animation": "A path of three boxes lights up in order; a matching box stops the search",
       "sfx": [],
-      "narration": "Here is where Python looks. First, the folder of your script. Then the standard library. Then the packages you installed. The first match wins. So never name your own file the same as a standard module, like random or math. Your file hides the real one. Then strange errors follow.",
+      "narration": "Here is where Python looks. First, the folder of your script. Then the standard library. Then the packages you installed. The first match wins. So never name your own file the same as a standard module, like random or math. Your file hides the real one. Then strange errors follow. To see what a module offers, import it in the Python shell and type dir of the module name.",
       "props": {
         "lines": [
           "Here is where Python looks.",
@@ -275,14 +275,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 130,
-      "lengthSec": 40,
+      "startSec": 166,
+      "lengthSec": 45,
       "onScreen": "alias.py: import with as, and from with several names",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] Import math, and give it the short name m. [HL 2] From math, import floor and ceil, two names at once. [HL 3] Use the alias. Floor of two point seven is two. [HL 4] Use the names directly. Floor gives two, ceil of two point one gives three. Aliases save typing, and from imports save more. Use whichever keeps your code clear.",
+      "narration": "[HL 1] Import math, and give it the short name m. [HL 2] From math, import floor and ceil, two names at once. [HL 3] Use the alias. Floor of two point seven is two. [HL 4] Use the names directly. Floor gives two, ceil of two point one gives three. Aliases save typing, and from imports save more. Use whichever keeps your code clear. Floor always goes down to a whole number, and ceil always goes up. Round goes to the nearest one. Three tools, three different rules.",
       "code": {
         "file": "alias.py",
         "source": "import math as m\nfrom math import floor, ceil\nprint(m.floor(2.7))\nprint(floor(2.7), ceil(2.1))",
@@ -297,15 +297,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 170,
-      "lengthSec": 20,
+      "startSec": 211,
+      "lengthSec": 21,
       "onScreen": "Terminal: python alias.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as alias dot py. In the terminal, type python, space, alias dot py. Two, then two three.",
+      "narration": "Save the file as alias dot py. In the terminal, type python, space, alias dot py. Two, then two three. Change two point seven to minus two point seven, and floor gives minus three.",
       "props": {
         "lines": [
           {
@@ -326,7 +326,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 190,
+      "startSec": 232,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -347,7 +347,7 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 220,
+      "startSec": 262,
       "lengthSec": 40,
       "onScreen": "BUG OF THE DAY: a module that does not exist",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
@@ -355,7 +355,7 @@
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We import maths, with an s. There is no such module. Python says, module not found error, no module named maths. Check the spelling of the module name. The error shows exactly what it looked for. Fix the name, and the import works.",
+      "narration": "Bug of the Day. We import maths, with an s. There is no such module. Python says, module not found error, no module named maths. Check the spelling of the module name. The error shows exactly what it looked for. Fix the name, and the import works. If the spelling is right and the error stays, the module may be a package that you must install first. The next episode shows how.",
       "props": {
         "wrongCode": "import maths\nprint(maths.sqrt(16))",
         "fixedCode": "import math\nprint(math.sqrt(16))",
@@ -381,7 +381,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 260,
+      "startSec": 302,
       "lengthSec": 8,
       "onScreen": "Why did the programmer love imports? Someone else had already done the hard work.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -393,19 +393,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 268,
-      "lengthSec": 20,
+      "startSec": 310,
+      "lengthSec": 22,
       "onScreen": "Task card: use math for a circle area",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Import math and print the area of a circle of radius 3, rounded to 2 decimals. Comment your answer below."
+      "narration": "Your challenge. Import math and print the area of a circle of radius 3, rounded to 2 decimals. Hint: multiply math dot pi by three times three, then round to two places. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 288,
+      "startSec": 332,
       "lengthSec": 15,
       "onScreen": "Next: EP 57 · Writing your own module",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

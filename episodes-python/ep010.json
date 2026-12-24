@@ -2,7 +2,7 @@
   "ep": 10,
   "title": "f-strings and formatting",
   "module": 1,
-  "lengthSec": 297,
+  "lengthSec": 367,
   "colours": {
     "bg": "#BFD7FF",
     "accent": "#FF6F59"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python f-strings: Print Values the Easy Way | Python Programming EP 10",
-    "description": "In this episode you will put values inside text with f-strings, do a small calculation inside curly brackets and format decimals and align columns, with Xecxec the crab. 0:00 Intro · 0:16 Fill in the blanks · 0:54 f-strings in action · 1:34 Values stay in their names · 2:04 Second program · 3:04 Recap · 3:34 Bug of the Day · 4:22 Challenge · 4:42 Next episode",
+    "description": "In this episode you will put values inside text with f-strings, do a small calculation inside curly brackets and format decimals and align columns, with Xecxec the crab. 0:00 Intro · 0:16 Fill in the blanks · 1:11 f-strings in action · 2:05 Values stay in their names · 2:43 Second program · 4:00 Recap · 4:30 Bug of the Day · 5:25 Challenge · 5:52 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Fill in the blanks"
       },
       {
-        "t": "0:54",
+        "t": "1:11",
         "label": "f-strings in action"
       },
       {
-        "t": "1:34",
+        "t": "2:05",
         "label": "Values stay in their names"
       },
       {
-        "t": "2:04",
+        "t": "2:43",
         "label": "Second program"
       },
       {
-        "t": "3:04",
+        "t": "4:00",
         "label": "Recap"
       },
       {
-        "t": "3:34",
+        "t": "4:30",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:22",
+        "t": "5:25",
         "label": "Challenge"
       },
       {
-        "t": "4:42",
+        "t": "5:52",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 16,
-      "lengthSec": 38,
+      "lengthSec": 55,
       "onScreen": "\"Fill in the blanks\": three numbered lines (1. Put f before the opening quote; 2. Write values inside curly brackets; 3. Add a format after a colon, like :.2f) and an analogy card: a printed bill with blank spaces: the f tells Python to fill the spaces with real values",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "An f-string is a string with the letter f in front. Inside it, curly brackets hold names or sums. Python fills them in. Think of a printed bill with blank spaces. The f tells Python to fill the blanks with real values. After a colon inside the brackets, you can add a format. A colon, dot, two, f means, show two decimal places. Neat bills, no extra effort.",
+      "narration": "An f-string is a string with the letter f in front. Inside it, curly brackets hold names or sums. Python fills them in. Think of a printed bill with blank spaces. The f tells Python to fill the blanks with real values. After a colon inside the brackets, you can add a format. A colon, dot, two, f means, show two decimal places. Neat bills, no extra effort. Inside the curly brackets you can put any value. A name, a sum, or a function call all work. Python works out the value, turns it into text, and puts it in the gap.",
       "props": {
         "lines": [
           "Put f before the opening quote",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 54,
-      "lengthSec": 40,
+      "startSec": 71,
+      "lengthSec": 54,
       "onScreen": "fstr.py: a value, a sum and a two-decimal format",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] Fish is three. [HL 2] Price is one hundred twenty and a half. [HL 3] The f before the quote turns the string into an f-string. The curly brackets hold the name fish, and Python puts the value in. [HL 4] Brackets can hold a sum too. Python works it out first. [HL 5] After the colon, dot two f says, show two decimal places. So we get three hundred sixty one point five zero.",
+      "narration": "[HL 1] Fish is three. [HL 2] Price is one hundred twenty and a half. [HL 3] The f before the quote turns the string into an f-string. The curly brackets hold the name fish, and Python puts the value in. [HL 4] Brackets can hold a sum too. Python works it out first. [HL 5] After the colon, dot two f says, show two decimal places. So we get three hundred sixty one point five zero. Compare the last two lines. The values are the same, but the second line has the format. Money looks better with exactly two decimal places. Use this format for every price you print.",
       "code": {
         "file": "fstr.py",
         "source": "fish = 3\nprice = 120.5\nprint(f\"Fish: {fish}\")\nprint(f\"Total: {fish * price}\")\nprint(f\"Total: {fish * price:.2f}\")",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 94,
-      "lengthSec": 30,
+      "startSec": 125,
+      "lengthSec": 38,
       "onScreen": "Two name tags, fish and price, tied to an int and a float",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Nothing changes in memory when we print. Fish stays tied to the int three. Price stays tied to the float one hundred twenty and a half. The f-string builds a brand new string for each print line, and then that string is gone. The names and values you made are untouched.",
+      "narration": "Nothing changes in memory when we print. Fish stays tied to the int three. Price stays tied to the float one hundred twenty and a half. The f-string builds a brand new string for each print line, and then that string is gone. The names and values you made are untouched. This is why f-strings are safe to use. They read your values, but they never change them.",
       "memory": {
         "frames": [
           {
@@ -189,14 +189,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 124,
-      "lengthSec": 40,
+      "startSec": 163,
+      "lengthSec": 52,
       "onScreen": "receipt.py: aligning a name and an amount in columns",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] [TRACK item=Fish thali] The item name. [HL 2] [TRACK cost=249.5] The cost. [HL 3] [TRACK qty=2] The quantity. [HL 4] Less than twelve pads the text on the right to twelve spaces. Greater than eight pads the number on the left, with two decimals. The bars let us see the columns. [HL 5] The total uses a sum inside the brackets. Notice the single quotes inside the double quotes, so the quotes do not clash.",
+      "narration": "[HL 1] [TRACK item=Fish thali] The item name. [HL 2] [TRACK cost=249.5] The cost. [HL 3] [TRACK qty=2] The quantity. [HL 4] Less than twelve pads the text on the right to twelve spaces. Greater than eight pads the number on the left, with two decimals. The bars let us see the columns. [HL 5] The total uses a sum inside the brackets. Notice the single quotes inside the double quotes, so the quotes do not clash. The less than and greater than signs set the alignment. Text usually goes on the left, and numbers on the right. Then the decimal points line up in one column, like on a real bill.",
       "code": {
         "file": "receipt.py",
         "source": "item = \"Fish thali\"\ncost = 249.5\nqty = 2\nprint(f\"{item:<12}|{cost:>8.2f}|\")\nprint(f\"{'Total':<12}|{cost * qty:>8.2f}|\")",
@@ -211,15 +211,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 164,
-      "lengthSec": 20,
+      "startSec": 215,
+      "lengthSec": 25,
       "onScreen": "Terminal: python receipt.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as receipt dot py. In the terminal, type python, space, receipt dot py. Two neat lines, with the bars lined up under each other.",
+      "narration": "Save the file as receipt dot py. In the terminal, type python, space, receipt dot py. Two neat lines, with the bars lined up under each other. Change the item name to a longer one, and see the columns stay in line.",
       "props": {
         "lines": [
           {
@@ -240,7 +240,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 184,
+      "startSec": 240,
       "lengthSec": 30,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -261,15 +261,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 214,
-      "lengthSec": 40,
+      "startSec": 270,
+      "lengthSec": 47,
       "onScreen": "BUG OF THE DAY: forgetting the f",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We forgot the f. Python does not complain. It prints Hello, curly bracket name curly bracket, exactly as typed, because without the f the brackets are just characters. Add the f in front of the opening quote, and Python fills in the name. When you see curly brackets in your output, check for the f.",
+      "narration": "Bug of the Day. We forgot the f. Python does not complain. It prints Hello, curly bracket name curly bracket, exactly as typed, because without the f the brackets are just characters. Add the f in front of the opening quote, and Python fills in the name. When you see curly brackets in your output, check for the f. This bug shows no error, so look at the output carefully. Every f-string needs the f directly before the first quote, with no space between them.",
       "props": {
         "wrongCode": "name = \"Asha\"\nprint(\"Hello, {name}\")",
         "fixedCode": "name = \"Asha\"\nprint(f\"Hello, {name}\")",
@@ -294,7 +294,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 254,
+      "startSec": 317,
       "lengthSec": 8,
       "onScreen": "Why did the f-string get promoted? It always knew what to fill in.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -306,19 +306,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 262,
-      "lengthSec": 20,
+      "startSec": 325,
+      "lengthSec": 27,
       "onScreen": "Task card: print a bill line with two decimals",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Make price equals 99 point 5 and qty equals 3. Then print a line like Total: 298 point 50. Use an f-string with two decimals. Comment your answer below."
+      "narration": "Your challenge. Make price equals 99 point 5 and qty equals 3. Then print a line like Total: 298 point 50. Use an f-string with two decimals. Hint: multiply price by qty inside the curly brackets, then add the two decimal format. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 282,
+      "startSec": 352,
       "lengthSec": 15,
       "onScreen": "Next: EP 11 · Booleans and comparisons",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

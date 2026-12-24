@@ -2,7 +2,7 @@
   "ep": 89,
   "title": "Capstone 3: Tests and polish",
   "module": 10,
-  "lengthSec": 324,
+  "lengthSec": 389,
   "colours": {
     "bg": "#B8F2D0",
     "accent": "#FF6F59"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Capstone: Tests and Polish for Your Project | Python Programming EP 89",
-    "description": "In this episode you will test the money functions with unittest, check that a function raises the right error and print a tidy report with f-string alignment, with Xecxec the crab. 0:00 Intro · 0:15 Check, then shine · 1:04 Testing the money functions · 1:51 Tests as a safety net · 2:30 Second program · 3:30 Recap · 4:01 Bug of the Day · 4:49 Challenge · 5:09 Next episode",
+    "description": "In this episode you will test the money functions with unittest, check that a function raises the right error and print a tidy report with f-string alignment, with Xecxec the crab. 0:00 Intro · 0:15 Check, then shine · 1:18 Testing the money functions · 2:19 Tests as a safety net · 3:07 Second program · 4:27 Recap · 4:58 Bug of the Day · 5:51 Challenge · 6:14 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Check, then shine"
       },
       {
-        "t": "1:04",
+        "t": "1:18",
         "label": "Testing the money functions"
       },
       {
-        "t": "1:51",
+        "t": "2:19",
         "label": "Tests as a safety net"
       },
       {
-        "t": "2:30",
+        "t": "3:07",
         "label": "Second program"
       },
       {
-        "t": "3:30",
+        "t": "4:27",
         "label": "Recap"
       },
       {
-        "t": "4:01",
+        "t": "4:58",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:49",
+        "t": "5:51",
         "label": "Challenge"
       },
       {
-        "t": "5:09",
+        "t": "6:14",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 49,
+      "lengthSec": 63,
       "onScreen": "\"Check, then shine\": three numbered lines (1. Tests keep money code honest; 2. assertRaises checks that bad input is rejected; 3. f-string alignment makes a neat report) and an analogy card: a final inspection before the shop opens: everything checked, then polished",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Money code deserves tests. We write a test case with a few checks. Assert equal for exact answers. Assert raises, as a context manager, to check that bad input raises the right error. Run the tests after every change. Then polish the report. Inside an f string, a colon, a less than sign and a number left aligns text in a column. A greater than sign right aligns, and dot two f shows two decimals. Think of a final inspection before the shop opens. Everything is checked, then polished.",
+      "narration": "Money code deserves tests. We write a test case with a few checks. Assert equal for exact answers. Assert raises, as a context manager, to check that bad input raises the right error. Run the tests after every change. Then polish the report. Inside an f string, a colon, a less than sign and a number left aligns text in a column. A greater than sign right aligns, and dot two f shows two decimals. Think of a final inspection before the shop opens. Everything is checked, then polished. Write a test for every bug you fix. The point two nine test is a good example. If the bug ever comes back, the test catches it at once.",
       "props": {
         "lines": [
           "Tests keep money code honest",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 64,
-      "lengthSec": 47,
+      "startSec": 78,
+      "lengthSec": 61,
       "onScreen": "test_money.py: three tests, including one for bad input",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] We need io. [HL 2] And unittest. [HL 3] And Decimal. [HL 5] The same to cents function. [HL 11] And the money function. [HL 14] A test case. [HL 15] The first test. [HL 16] Point two nine must become exactly twenty nine. This is the very bug from last time. [HL 18] The second test. [HL 19] Twelve thousand fifty cents must read one twenty point five zero. [HL 21] The third test. [HL 22] Assert raises, as a with block, passes only if the code inside raises a value error. [HL 23] Minus five must be rejected. [HL 25] Load the tests. [HL 26] Run them, quietly. [HL 27] Three tests, all passing.",
+      "narration": "[HL 1] We need io. [HL 2] And unittest. [HL 3] And Decimal. [HL 5] The same to cents function. [HL 11] And the money function. [HL 14] A test case. [HL 15] The first test. [HL 16] Point two nine must become exactly twenty nine. This is the very bug from last time. [HL 18] The second test. [HL 19] Twelve thousand fifty cents must read one twenty point five zero. [HL 21] The third test. [HL 22] Assert raises, as a with block, passes only if the code inside raises a value error. [HL 23] Minus five must be rejected. [HL 25] Load the tests. [HL 26] Run them, quietly. [HL 27] Three tests, all passing. Notice that each test has a name that reads like a sentence. Test exact, test format, test rejects negative. When one fails, the name tells you what broke.",
       "code": {
         "file": "test_money.py",
         "source": "import io\nimport unittest\nfrom decimal import Decimal\n\ndef to_cents(text):\n    value = Decimal(text)\n    if value <= 0:\n        raise ValueError(\"amount must be positive\")\n    return int(value * 100)\n\ndef money(cents):\n    return f\"{cents // 100}.{cents % 100:02d}\"\n\nclass TestMoney(unittest.TestCase):\n    def test_exact(self):\n        self.assertEqual(to_cents(\"0.29\"), 29)\n\n    def test_format(self):\n        self.assertEqual(money(12050), \"120.50\")\n\n    def test_rejects_negative(self):\n        with self.assertRaises(ValueError):\n            to_cents(\"-5\")\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(TestMoney)\nresult = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(result.testsRun, result.wasSuccessful())",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 111,
-      "lengthSec": 39,
+      "startSec": 139,
+      "lengthSec": 48,
       "onScreen": "A tightrope walker with a net labelled tests; a change causes a red cross and the net catches it",
       "animation": "A walker on a rope steps, wobbles, and a net labelled tests catches a falling red cross card",
       "sfx": [],
-      "narration": "Here is why we test. Imagine you change the money function next month. Without tests, you hope nothing broke. With tests, you run them. In a second you see a green tick, or a red cross with the name of the failed test. The net catches the fall before your users see it. Good tests are small, fast, and each checks one thing, with a name that says what.",
+      "narration": "Here is why we test. Imagine you change the money function next month. Without tests, you hope nothing broke. With tests, you run them. In a second you see a green tick, or a red cross with the name of the failed test. The net catches the fall before your users see it. Good tests are small, fast, and each checks one thing, with a name that says what. Small tests run in less than a second, so you can run them after every change without waiting.",
       "props": {
         "lines": [
           "Here is why we test.",
@@ -237,14 +237,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 150,
-      "lengthSec": 40,
+      "startSec": 187,
+      "lengthSec": 53,
       "onScreen": "report.py: align columns with f-string format specs",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] Expenses in cents. [HL 2] Totals by category. [HL 3] Loop over the expenses. [HL 4] Add the cents. [HL 5] A header. Less than ten, left aligns in ten columns. Greater than ten right aligns the total. [HL 6] For each category, in order. [HL 7] The name, left aligned. The total, divided by one hundred, right aligned, with two decimals. [HL 8] A line of twenty dashes. [HL 9] The grand total, in the same columns. The columns line up, and the report looks professional.",
+      "narration": "[HL 1] Expenses in cents. [HL 2] Totals by category. [HL 3] Loop over the expenses. [HL 4] Add the cents. [HL 5] A header. Less than ten, left aligns in ten columns. Greater than ten right aligns the total. [HL 6] For each category, in order. [HL 7] The name, left aligned. The total, divided by one hundred, right aligned, with two decimals. [HL 8] A line of twenty dashes. [HL 9] The grand total, in the same columns. The columns line up, and the report looks professional. The header and the rows use the same widths, ten and ten. That is what makes the columns line up. Change one width, and change it everywhere.",
       "code": {
         "file": "report.py",
         "source": "expenses = [(\"food\", 12050), (\"travel\", 6000), (\"food\", 8000)]\ntotals = {}\nfor category, cents in expenses:\n    totals[category] = totals.get(category, 0) + cents\nprint(f\"{'Category':<10}{'Total':>10}\")\nfor category in sorted(totals):\n    print(f\"{category:<10}{totals[category] / 100:>10.2f}\")\nprint(\"-\" * 20)\nprint(f\"{'All':<10}{sum(totals.values()) / 100:>10.2f}\")",
@@ -259,15 +259,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 190,
-      "lengthSec": 20,
+      "startSec": 240,
+      "lengthSec": 27,
       "onScreen": "Terminal: python report.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as report dot py. In the terminal, type python, space, report dot py. 3 True. Then the aligned table, food 200.50, travel 60.00, and All 260.50.",
+      "narration": "Save the file as report dot py. In the terminal, type python, space, report dot py. 3 True. Then the aligned table, food 200.50, travel 60.00, and All 260.50. Add an expense of fifty rupees in a new category, and the table grows by one row.",
       "props": {
         "lines": [
           {
@@ -300,7 +300,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 210,
+      "startSec": 267,
       "lengthSec": 31,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -321,15 +321,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 241,
-      "lengthSec": 40,
+      "startSec": 298,
+      "lengthSec": 45,
       "onScreen": "BUG OF THE DAY: a test that always passes",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. The test passes, and the function is wrong. It turns point two nine into twenty eight. The test compares the result with the same function called again, so it can never fail. A test needs a known answer, written by you. Compare with twenty nine, and the bug is caught at once.",
+      "narration": "Bug of the Day. The test passes, and the function is wrong. It turns point two nine into twenty eight. The test compares the result with the same function called again, so it can never fail. A test needs a known answer, written by you. Compare with twenty nine, and the bug is caught at once. Write the expected answer by hand, from a calculator or from the problem itself. A test that asks the code to check itself proves nothing.",
       "props": {
         "wrongCode": "def to_cents(text):\n    return int(float(text) * 100)\n\ndef test_cents():\n    result = to_cents(\"0.29\")\n    assert result == to_cents(\"0.29\")\n\ntest_cents()\nprint(\"test passed\")",
         "fixedCode": "def to_cents(text):\n    return int(float(text) * 100)\n\ndef test_cents():\n    result = to_cents(\"0.29\")\n    assert result == 29\n\ntry:\n    test_cents()\n    print(\"test passed\")\nexcept AssertionError:\n    print(\"test failed: caught the bug\")",
@@ -354,7 +354,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 281,
+      "startSec": 343,
       "lengthSec": 8,
       "onScreen": "Why did the test never fail? It was always comparing itself with itself.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -366,19 +366,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 289,
-      "lengthSec": 20,
+      "startSec": 351,
+      "lengthSec": 23,
       "onScreen": "Task card: test the report",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Write one test that checks money of 5 returns 0 point 05, and run it. Comment your answer below."
+      "narration": "Your challenge. Write one test that checks money of 5 returns 0 point 05, and run it. Hint: write a test method that compares money of five with the text zero point zero five. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 309,
+      "startSec": 374,
       "lengthSec": 15,
       "onScreen": "Next: EP 90 · What's next",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

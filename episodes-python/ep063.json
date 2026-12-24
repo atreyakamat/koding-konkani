@@ -2,7 +2,7 @@
   "ep": 63,
   "title": "__init__ and attributes",
   "module": 7,
-  "lengthSec": 304,
+  "lengthSec": 356,
   "colours": {
     "bg": "#BFD7FF",
     "accent": "#FFB88A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python __init__ and Attributes Explained | Python Programming EP 63",
-    "description": "In this episode you will write an __init__ method, store data in self attributes and pass arguments when creating an object, with Xecxec the crab. 0:00 Intro · 0:15 The setup method · 0:59 Setting up with __init__ · 1:39 Attributes live inside each object · 2:09 Second program · 3:09 Recap · 3:41 Bug of the Day · 4:29 Challenge · 4:49 Next episode",
+    "description": "In this episode you will write an __init__ method, store data in self attributes and pass arguments when creating an object, with Xecxec the crab. 0:00 Intro · 0:15 The setup method · 1:11 Setting up with __init__ · 2:06 Attributes live inside each object · 2:44 Second program · 3:52 Recap · 4:24 Bug of the Day · 5:15 Challenge · 5:41 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "The setup method"
       },
       {
-        "t": "0:59",
+        "t": "1:11",
         "label": "Setting up with __init__"
       },
       {
-        "t": "1:39",
+        "t": "2:06",
         "label": "Attributes live inside each object"
       },
       {
-        "t": "2:09",
+        "t": "2:44",
         "label": "Second program"
       },
       {
-        "t": "3:09",
+        "t": "3:52",
         "label": "Recap"
       },
       {
-        "t": "3:41",
+        "t": "4:24",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:29",
+        "t": "5:15",
         "label": "Challenge"
       },
       {
-        "t": "4:49",
+        "t": "5:41",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 44,
+      "lengthSec": 56,
       "onScreen": "\"The setup method\": three numbered lines (1. __init__ runs when the object is created; 2. self.name = name stores data on the object; 3. Arguments go in the brackets of the class name) and an analogy card: a form that every new student fills in at the door, before they enter the class",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Python has a special method named init, with two underscores on each side. It runs automatically, the moment an object is created. Inside it, you store data on the object with self dot name equals name. The words after self are the arguments you pass when you build the object. Think of a form every new student fills in at the door. Nobody enters the class without name and marks. The values stored on the object are called attributes.",
+      "narration": "Python has a special method named init, with two underscores on each side. It runs automatically, the moment an object is created. Inside it, you store data on the object with self dot name equals name. The words after self are the arguments you pass when you build the object. Think of a form every new student fills in at the door. Nobody enters the class without name and marks. The values stored on the object are called attributes. Init is the best place to set every attribute an object needs. Then every object starts complete, and no method finds a missing attribute.",
       "props": {
         "lines": [
           "__init__ runs when the object is created",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 59,
-      "lengthSec": 40,
+      "startSec": 71,
+      "lengthSec": 55,
       "onScreen": "student.py: a Student built with a name and marks",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] The Student blueprint. [HL 2] The special method init. Self first, then the values we want. [HL 3] Store the name on this object. [HL 4] Store the marks on this object. [HL 6] Build a student with a name and marks. Python calls init for us, and passes the arguments after self. [HL 7] A second student. [HL 8] Asha ninety one. [HL 9] Ravi seventy eight. [HL 10] We can change an attribute later. [HL 11] Asha is now ninety five, and Ravi is still seventy eight.",
+      "narration": "[HL 1] The Student blueprint. [HL 2] The special method init. Self first, then the values we want. [HL 3] Store the name on this object. [HL 4] Store the marks on this object. [HL 6] Build a student with a name and marks. Python calls init for us, and passes the arguments after self. [HL 7] A second student. [HL 8] Asha ninety one. [HL 9] Ravi seventy eight. [HL 10] We can change an attribute later. [HL 11] Asha is now ninety five, and Ravi is still seventy eight. Notice that self dot name and the parameter name are two different names. The parameter lives only during init. Self dot name stays on the object for its whole life.",
       "code": {
         "file": "student.py",
         "source": "class Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\na = Student(\"Asha\", 91)\nb = Student(\"Ravi\", 78)\nprint(a.name, a.marks)\nprint(b.name, b.marks)\na.marks = 95\nprint(a.marks, b.marks)",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 99,
-      "lengthSec": 30,
+      "startSec": 126,
+      "lengthSec": 38,
       "onScreen": "The names a and b tied to two Student objects, each holding its own name and marks",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the picture. The name a is tied to one student object. Inside it live two attributes, name and marks. The name b is tied to another student, with its own attributes. Same blueprint, different data. Init filled both objects in, at the moment they were born.",
+      "narration": "Here is the picture. The name a is tied to one student object. Inside it live two attributes, name and marks. The name b is tied to another student, with its own attributes. Same blueprint, different data. Init filled both objects in, at the moment they were born. Each object gets its own copy of every attribute. That is why changing Asha's marks left Ravi's marks alone.",
       "memory": {
         "frames": [
           {
@@ -189,14 +189,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 129,
-      "lengthSec": 40,
+      "startSec": 164,
+      "lengthSec": 43,
       "onScreen": "rectangle.py: init with a default value, and a method that uses the attributes",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A Rectangle class. [HL 2] Init takes a width, and a height that defaults to one. [HL 3] Store the width. [HL 4] Store the height. [HL 6] A method named area. [HL 7] It multiplies the two attributes of this object, and returns the answer. [HL 9] Four by three. [HL 10] Five, with the default height of one. [HL 11] Twelve. [HL 12] Five. [HL 13] And the default height is one.",
+      "narration": "[HL 1] A Rectangle class. [HL 2] Init takes a width, and a height that defaults to one. [HL 3] Store the width. [HL 4] Store the height. [HL 6] A method named area. [HL 7] It multiplies the two attributes of this object, and returns the answer. [HL 9] Four by three. [HL 10] Five, with the default height of one. [HL 11] Twelve. [HL 12] Five. [HL 13] And the default height is one. Defaults work in init exactly as they do in any function. Here a rectangle with one number becomes a strip, one unit high.",
       "code": {
         "file": "rectangle.py",
         "source": "class Rectangle:\n    def __init__(self, width, height=1):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\nr1 = Rectangle(4, 3)\nr2 = Rectangle(5)\nprint(r1.area())\nprint(r2.area())\nprint(r2.height)",
@@ -211,15 +211,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 169,
-      "lengthSec": 20,
+      "startSec": 207,
+      "lengthSec": 25,
       "onScreen": "Terminal: python rectangle.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as rectangle dot py. In the terminal, type python, space, rectangle dot py. Asha 91, Ravi 78, then 95 78. Then 12, 5 and 1.",
+      "narration": "Save the file as rectangle dot py. In the terminal, type python, space, rectangle dot py. Asha 91, Ravi 78, then 95 78. Then 12, 5 and 1. Build a rectangle of six by six, and its area is thirty six.",
       "props": {
         "lines": [
           {
@@ -244,7 +244,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 189,
+      "startSec": 232,
       "lengthSec": 32,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -265,15 +265,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 221,
-      "lengthSec": 40,
+      "startSec": 264,
+      "lengthSec": 43,
       "onScreen": "BUG OF THE DAY: forgot self. on the attribute",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We wrote name equals name, without self dot. That creates a plain local variable, which vanishes when init ends. The object has no name at all. So s dot name raises an attribute error, Student object has no attribute name. Always write self dot, to store data on the object.",
+      "narration": "Bug of the Day. We wrote name equals name, without self dot. That creates a plain local variable, which vanishes when init ends. The object has no name at all. So s dot name raises an attribute error, Student object has no attribute name. Always write self dot, to store data on the object. Read every line of init and check that it starts with self dot. A single missing self dot leaves the object without that attribute.",
       "props": {
         "wrongCode": "class Student:\n    def __init__(self, name):\n        name = name\n\ns = Student(\"Asha\")\nprint(s.name)",
         "fixedCode": "class Student:\n    def __init__(self, name):\n        self.name = name\n\ns = Student(\"Asha\")\nprint(s.name)",
@@ -300,7 +300,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 261,
+      "startSec": 307,
       "lengthSec": 8,
       "onScreen": "Why was the object so well prepared? It always had a good init.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -312,19 +312,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 269,
-      "lengthSec": 20,
+      "startSec": 315,
+      "lengthSec": 26,
       "onScreen": "Task card: build a Book class",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Write a Book class whose init takes a title and a price. Add a method discount of percent that returns the reduced price. Comment your answer below."
+      "narration": "Your challenge. Write a Book class whose init takes a title and a price. Add a method discount of percent that returns the reduced price. Hint: discount returns the price times one hundred minus percent, divided by one hundred. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 289,
+      "startSec": 341,
       "lengthSec": 15,
       "onScreen": "Next: EP 64 · Methods",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

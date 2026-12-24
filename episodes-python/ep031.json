@@ -2,7 +2,7 @@
   "ep": 31,
   "title": "2D lists",
   "module": 3,
-  "lengthSec": 303,
+  "lengthSec": 360,
   "colours": {
     "bg": "#B8F2D0",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python 2D Lists: Lists of Lists Explained | Python Programming EP 31",
-    "description": "In this episode you will build a list of lists, read and change one cell with two indexes and loop over rows and cells, with Xecxec the crab. 0:00 Intro · 0:15 A grid of values · 0:55 Rows and cells · 1:35 Lists inside a list · 2:09 Second program · 3:09 Recap · 3:40 Bug of the Day · 4:28 Challenge · 4:48 Next episode",
+    "description": "In this episode you will build a list of lists, read and change one cell with two indexes and loop over rows and cells, with Xecxec the crab. 0:00 Intro · 0:15 A grid of values · 1:10 Rows and cells · 1:58 Lists inside a list · 2:45 Second program · 3:51 Recap · 4:22 Bug of the Day · 5:19 Challenge · 5:45 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "A grid of values"
       },
       {
-        "t": "0:55",
+        "t": "1:10",
         "label": "Rows and cells"
       },
       {
-        "t": "1:35",
+        "t": "1:58",
         "label": "Lists inside a list"
       },
       {
-        "t": "2:09",
+        "t": "2:45",
         "label": "Second program"
       },
       {
-        "t": "3:09",
+        "t": "3:51",
         "label": "Recap"
       },
       {
-        "t": "3:40",
+        "t": "4:22",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:28",
+        "t": "5:19",
         "label": "Challenge"
       },
       {
-        "t": "4:48",
+        "t": "5:45",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 40,
+      "lengthSec": 55,
       "onScreen": "\"A grid of values\": three numbered lines (1. A 2D list is a list of lists; 2. board[row][col] picks one cell; 3. Loop rows with an outer loop and cells with an inner loop) and an analogy card: a cinema seating chart: a row number and a seat number find one seat",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A two dimensional list is a list whose items are lists. Each inner list is a row. Think of a cinema seating chart. A row number and a seat number find one seat. In Python, board, bracket, row, bracket, column. The first bracket picks the row. The second picks the item in that row. You loop over a grid with an outer loop for rows and an inner loop for cells.",
+      "narration": "A two dimensional list is a list whose items are lists. Each inner list is a row. Think of a cinema seating chart. A row number and a seat number find one seat. In Python, board, bracket, row, bracket, column. The first bracket picks the row. The second picks the item in that row. You loop over a grid with an outer loop for rows and an inner loop for cells. Read the brackets from left to right. Board of one gives a row. Board of one, then of two gives one cell in that row. Rows first, columns second, every time.",
       "props": {
         "lines": [
           "A 2D list is a list of lists",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 55,
-      "lengthSec": 40,
+      "startSec": 70,
+      "lengthSec": 48,
       "onScreen": "board.py: a 2 by 3 grid, one row, one cell, one change",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A list with two items, and each item is a list of three numbers. Two rows, three columns. [HL 2] Board bracket zero is the whole first row. [HL 3] Board bracket one, bracket two. Row one, column two. The six. [HL 4] Assign to a cell, and that one number changes. [HL 5] Print the whole board, and the nine sits at the start of row zero.",
+      "narration": "[HL 1] A list with two items, and each item is a list of three numbers. Two rows, three columns. [HL 2] Board bracket zero is the whole first row. [HL 3] Board bracket one, bracket two. Row one, column two. The six. [HL 4] Assign to a cell, and that one number changes. [HL 5] Print the whole board, and the nine sits at the start of row zero. Notice that the rows can have different lengths. Python does not force a square. Most grids keep every row the same length, so the loops stay simple.",
       "code": {
         "file": "board.py",
         "source": "board = [[1, 2, 3], [4, 5, 6]]\nprint(board[0])\nprint(board[1][2])\nboard[0][0] = 9\nprint(board)",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 95,
-      "lengthSec": 34,
+      "startSec": 118,
+      "lengthSec": 47,
       "onScreen": "One name, board, tied to a list of two row lists",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the picture. One name, board, tied to one outer list. The outer list holds two arrows, one for each row. Each row is its own list, with its own numbers. A grid in Python is not a flat block. It is a list that points at other lists. That fact matters for the bug of the day.",
+      "narration": "Here is the picture. One name, board, tied to one outer list. The outer list holds two arrows, one for each row. Each row is its own list, with its own numbers. A grid in Python is not a flat block. It is a list that points at other lists. That fact matters for the bug of the day. Each row has its own arrow, so changing a cell in one row leaves the other rows alone. Unless two arrows point at the same row.",
       "memory": {
         "frames": [
           {
@@ -167,14 +167,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 129,
-      "lengthSec": 40,
+      "startSec": 165,
+      "lengthSec": 46,
       "onScreen": "grid_total.py: an outer loop for rows, an inner loop for cells",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] The same board. [HL 2] A running total, starting at zero. [HL 3] The outer loop walks over the rows. Each row is a list. [HL 4] The inner loop walks over the cells of that row. [HL 5] Add each cell to the total. [HL 6] After all six cells, the total is twenty one. This is the accumulator pattern, inside a nested loop.",
+      "narration": "[HL 1] The same board. [HL 2] A running total, starting at zero. [HL 3] The outer loop walks over the rows. Each row is a list. [HL 4] The inner loop walks over the cells of that row. [HL 5] Add each cell to the total. [HL 6] After all six cells, the total is twenty one. This is the accumulator pattern, inside a nested loop. Count the rounds again. Two rows times three cells is six additions. The same pattern works for any size of grid, because the loops read the lengths for you.",
       "code": {
         "file": "grid_total.py",
         "source": "board = [[1, 2, 3], [4, 5, 6]]\ntotal = 0\nfor row in board:\n    for cell in row:\n        total = total + cell\nprint(total)",
@@ -189,7 +189,7 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 169,
+      "startSec": 211,
       "lengthSec": 20,
       "onScreen": "Terminal: python grid_total.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
@@ -197,7 +197,7 @@
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as grid_total dot py. In the terminal, type python, space, grid_total dot py. Twenty one.",
+      "narration": "Save the file as grid_total dot py. In the terminal, type python, space, grid_total dot py. Twenty one. Change the six to sixty, and the total becomes seventy five.",
       "props": {
         "lines": [
           {
@@ -214,7 +214,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 189,
+      "startSec": 231,
       "lengthSec": 31,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -235,15 +235,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 220,
-      "lengthSec": 40,
+      "startSec": 262,
+      "lengthSec": 49,
       "onScreen": "BUG OF THE DAY: rows that share one list",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We build a three by three grid of zeros, and set the top left cell to one. But three cells changed, one in every row. Multiplying a list repeats the same inner list three times. All three rows are one list. Build each row separately in a loop, and each row gets its own list.",
+      "narration": "Bug of the Day. We build a three by three grid of zeros, and set the top left cell to one. But three cells changed, one in every row. Multiplying a list repeats the same inner list three times. All three rows are one list. Build each row separately in a loop, and each row gets its own list. The star on a list copies the arrows, not the rows. So three arrows point at one row. Draw the picture whenever a grid change appears in more than one place.",
       "props": {
         "wrongCode": "grid = [[0] * 3] * 3\ngrid[0][0] = 1\nprint(grid)",
         "fixedCode": "grid = []\nfor row in range(3):\n    grid.append([0] * 3)\ngrid[0][0] = 1\nprint(grid)",
@@ -268,7 +268,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 260,
+      "startSec": 311,
       "lengthSec": 8,
       "onScreen": "Why did the 2D list never get lost? It always knew its row and column.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -280,19 +280,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 268,
-      "lengthSec": 20,
+      "startSec": 319,
+      "lengthSec": 26,
       "onScreen": "Task card: make a 3 by 3 grid and change the middle",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Build a 3 by 3 grid of zeros using a loop. Set the middle cell to 5 and print the grid. Comment your answer below."
+      "narration": "Your challenge. Build a 3 by 3 grid of zeros using a loop. Set the middle cell to 5 and print the grid. Hint: in a loop of three rounds, append a new list of three zeros each time. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 288,
+      "startSec": 345,
       "lengthSec": 15,
       "onScreen": "Next: EP 32 · Mini project: Marks tracker",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

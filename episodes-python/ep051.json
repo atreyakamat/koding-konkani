@@ -2,7 +2,7 @@
   "ep": 51,
   "title": "Reading files",
   "module": 6,
-  "lengthSec": 313,
+  "lengthSec": 366,
   "colours": {
     "bg": "#FFD8BE",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Reading Files: open, read, readlines | Python Programming EP 51",
-    "description": "In this episode you will open a text file and read it, loop over the lines of a file and close the file when done, with Xecxec the crab. 0:00 Intro · 0:15 Programs and files · 1:01 Open, read, close · 1:41 The file text is a string · 2:16 Second program · 3:16 Recap · 3:50 Bug of the Day · 4:38 Challenge · 4:58 Next episode",
+    "description": "In this episode you will open a text file and read it, loop over the lines of a file and close the file when done, with Xecxec the crab. 0:00 Intro · 0:15 Programs and files · 1:15 Open, read, close · 2:08 The file text is a string · 2:54 Second program · 4:04 Recap · 4:38 Bug of the Day · 5:31 Challenge · 5:51 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Programs and files"
       },
       {
-        "t": "1:01",
+        "t": "1:15",
         "label": "Open, read, close"
       },
       {
-        "t": "1:41",
+        "t": "2:08",
         "label": "The file text is a string"
       },
       {
-        "t": "2:16",
+        "t": "2:54",
         "label": "Second program"
       },
       {
-        "t": "3:16",
+        "t": "4:04",
         "label": "Recap"
       },
       {
-        "t": "3:50",
+        "t": "4:38",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:38",
+        "t": "5:31",
         "label": "Challenge"
       },
       {
-        "t": "4:58",
+        "t": "5:51",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 46,
+      "lengthSec": 60,
       "onScreen": "\"Programs and files\": three numbered lines (1. open(name) opens a file for reading; 2. read() gives all the text as one string; 3. close() returns the file to the system) and an analogy card: a library book: you open it, read it, and return it to the shelf when you are done",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "A file is a named piece of data on your disk. Open takes the file name, and gives you a file object. Read gives you all the text as one string. Think of a library book. You open it, read it, and return it when you are done. Calling close tells the system you have finished. You can also loop over a file, line by line. The file must be in the folder where the program runs, or you must give its path.",
+      "narration": "A file is a named piece of data on your disk. Open takes the file name, and gives you a file object. Read gives you all the text as one string. Think of a library book. You open it, read it, and return it when you are done. Calling close tells the system you have finished. You can also loop over a file, line by line. The file must be in the folder where the program runs, or you must give its path. Files hold text that outlives your program. Notes, settings, scores and logs all live in files. Reading a file is the first step to working with real data.",
       "props": {
         "lines": [
           "open(name) opens a file for reading",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 61,
-      "lengthSec": 40,
+      "startSec": 75,
+      "lengthSec": 53,
       "onScreen": "readfile.py: read all of notes.txt into one string",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] Open the file by name. We get a file object, tied to f. [HL 2] Read gives all the text as one string. Three lines, with new line characters between them. [HL 3] Close the file. We have our text now. [HL 4] Print it. Baga, Colva, Anjuna. An extra blank line follows, because the last line ends with a new line, and print adds another. [HL 5] Eighteen characters in all, new lines included.",
+      "narration": "[HL 1] Open the file by name. We get a file object, tied to f. [HL 2] Read gives all the text as one string. Three lines, with new line characters between them. [HL 3] Close the file. We have our text now. [HL 4] Print it. Baga, Colva, Anjuna. An extra blank line follows, because the last line ends with a new line, and print adds another. [HL 5] Eighteen characters in all, new lines included. Notice that read gives one long string, new lines included. That is fine for a short file. For a large file, read it line by line, as the next program does.",
       "code": {
         "file": "readfile.py",
         "source": "f = open(\"notes.txt\")\ntext = f.read()\nf.close()\nprint(text)\nprint(len(text))",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 101,
-      "lengthSec": 35,
+      "startSec": 128,
+      "lengthSec": 46,
       "onScreen": "The name text tied to one string containing the whole file",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the picture. Once the file is closed, only the string remains. The name text is tied to one string, holding all three lines and their new line characters. The file object f is finished. It was only a doorway to the disk. After read, all the data lives in the string, and we can use it like any other text.",
+      "narration": "Here is the picture. Once the file is closed, only the string remains. The name text is tied to one string, holding all three lines and their new line characters. The file object f is finished. It was only a doorway to the disk. After read, all the data lives in the string, and we can use it like any other text. Close the file as soon as you have the data. An open file holds a resource that the system needs back.",
       "memory": {
         "frames": [
           {
@@ -167,14 +167,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 136,
-      "lengthSec": 40,
+      "startSec": 174,
+      "lengthSec": 47,
       "onScreen": "lines.py: loop over a file; readlines gives a list",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] Open the file. [HL 2] A for loop over a file gives one line at a time. [HL 3] Each line still ends with a new line. Strip removes it, so the print is tidy. [HL 4] Close. [HL 5] Readlines gives a list with one string per line. [HL 6] Three lines. [HL 7] The first line, stripped. Baga.",
+      "narration": "[HL 1] Open the file. [HL 2] A for loop over a file gives one line at a time. [HL 3] Each line still ends with a new line. Strip removes it, so the print is tidy. [HL 4] Close. [HL 5] Readlines gives a list with one string per line. [HL 6] Three lines. [HL 7] The first line, stripped. Baga. A loop over a file reads only one line at a time. So it works even for a file that is bigger than your memory. Readlines loads every line at once, which is fine for small files.",
       "code": {
         "file": "lines.py",
         "source": "f = open(\"notes.txt\")\nfor line in f:\n    print(line.strip())\nf.close()\nlines = open(\"notes.txt\").readlines()\nprint(len(lines))\nprint(lines[0].strip())",
@@ -189,15 +189,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 176,
-      "lengthSec": 20,
+      "startSec": 221,
+      "lengthSec": 23,
       "onScreen": "Terminal: python lines.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as lines dot py. In the terminal, type python, space, lines dot py. Baga, Colva, Anjuna. Then three. Then Baga again.",
+      "narration": "Save the file as lines dot py. In the terminal, type python, space, lines dot py. Baga, Colva, Anjuna. Then three. Then Baga again. Add a fourth beach to notes dot txt, and the count becomes four.",
       "props": {
         "lines": [
           {
@@ -230,7 +230,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 196,
+      "startSec": 244,
       "lengthSec": 34,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -251,15 +251,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 230,
-      "lengthSec": 40,
+      "startSec": 278,
+      "lengthSec": 45,
       "onScreen": "BUG OF THE DAY: the file name is wrong",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We open note dot txt, but the file is called notes dot txt. Python says, file not found error, the system cannot find the file specified, and shows the exact name it tried. Check the spelling, and check that you are running the program from the folder that holds the file.",
+      "narration": "Bug of the Day. We open note dot txt, but the file is called notes dot txt. Python says, file not found error, the system cannot find the file specified, and shows the exact name it tried. Check the spelling, and check that you are running the program from the folder that holds the file. Run the program from the folder that holds the file. If you run it from another folder, Python looks for the file there, and cannot find it.",
       "props": {
         "wrongCode": "f = open(\"note.txt\")\nprint(f.read())",
         "fixedCode": "f = open(\"notes.txt\")\nprint(f.read())\nf.close()",
@@ -285,7 +285,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 270,
+      "startSec": 323,
       "lengthSec": 8,
       "onScreen": "Why did the file get promoted? It always knew how to open up.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -297,19 +297,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 278,
+      "startSec": 331,
       "lengthSec": 20,
       "onScreen": "Task card: read a file and count its lines",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Read notes dot txt and print how many lines it has. Comment your answer below."
+      "narration": "Your challenge. Read notes dot txt and print how many lines it has. Hint: use readlines, then print the len of the list. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 298,
+      "startSec": 351,
       "lengthSec": 15,
       "onScreen": "Next: EP 52 · Writing files",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

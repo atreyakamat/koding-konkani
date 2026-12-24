@@ -2,7 +2,7 @@
   "ep": 68,
   "title": "Overriding and super()",
   "module": 7,
-  "lengthSec": 304,
+  "lengthSec": 352,
   "colours": {
     "bg": "#BFD7FF",
     "accent": "#FFB88A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Method Overriding and super() Explained | Python Programming EP 68",
-    "description": "In this episode you will override a parent method in a child, extend a method with super() and call the parent's method correctly, with Xecxec the crab. 0:00 Intro · 0:15 Change or extend · 0:59 Overriding · 1:39 Child first, then parent · 2:10 Second program · 3:10 Recap · 3:41 Bug of the Day · 4:29 Challenge · 4:49 Next episode",
+    "description": "In this episode you will override a parent method in a child, extend a method with super() and call the parent's method correctly, with Xecxec the crab. 0:00 Intro · 0:15 Change or extend · 1:15 Overriding · 1:57 Child first, then parent · 2:39 Second program · 3:46 Recap · 4:17 Bug of the Day · 5:13 Challenge · 5:37 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Change or extend"
       },
       {
-        "t": "0:59",
+        "t": "1:15",
         "label": "Overriding"
       },
       {
-        "t": "1:39",
+        "t": "1:57",
         "label": "Child first, then parent"
       },
       {
-        "t": "2:10",
+        "t": "2:39",
         "label": "Second program"
       },
       {
-        "t": "3:10",
+        "t": "3:46",
         "label": "Recap"
       },
       {
-        "t": "3:41",
+        "t": "4:17",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:29",
+        "t": "5:13",
         "label": "Challenge"
       },
       {
-        "t": "4:49",
+        "t": "5:37",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 44,
+      "lengthSec": 60,
       "onScreen": "\"Change or extend\": three numbered lines (1. Same method name in the child replaces the parent's; 2. super().method() runs the parent's version; 3. Python looks in the child first) and an analogy card: a family song: the child sings the same tune but changes a verse, or sings the old verse and adds a new one",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "If a child class defines a method with the same name as its parent, the child's version wins. This is called overriding. Python looks in the child first, then in the parent. Sometimes you want both. Call super dot method inside the child's version, to run the parent's code first, and then add more. Think of a family song. The child sings the same tune, but changes a verse, or sings the old verse and adds a new one.",
+      "narration": "If a child class defines a method with the same name as its parent, the child's version wins. This is called overriding. Python looks in the child first, then in the parent. Sometimes you want both. Call super dot method inside the child's version, to run the parent's code first, and then add more. Think of a family song. The child sings the same tune, but changes a verse, or sings the old verse and adds a new one. Override a method when the child does the same job in its own way. Keep the same name and the same parameters, so code that uses the parent also works with the child.",
       "props": {
         "lines": [
           "Same method name in the child replaces the parent's",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 59,
-      "lengthSec": 40,
+      "startSec": 75,
+      "lengthSec": 42,
       "onScreen": "override.py: each animal speaks in its own way",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] The parent. [HL 2] Its speak method returns three dots. [HL 5] Dog inherits from Animal. [HL 6] And defines its own speak. [HL 7] It returns Woof. [HL 9] Fish inherits, but adds nothing. [HL 12] An animal says three dots. [HL 13] A dog says Woof, because the child's version wins. [HL 14] A fish has no speak of its own, so Python finds the parent's. Three dots.",
+      "narration": "[HL 1] The parent. [HL 2] Its speak method returns three dots. [HL 5] Dog inherits from Animal. [HL 6] And defines its own speak. [HL 7] It returns Woof. [HL 9] Fish inherits, but adds nothing. [HL 12] An animal says three dots. [HL 13] A dog says Woof, because the child's version wins. [HL 14] A fish has no speak of its own, so Python finds the parent's. Three dots. Notice the fish. It has no speak method, and still answers. A child only overrides what it needs, and inherits the rest.",
       "code": {
         "file": "override.py",
         "source": "class Animal:\n    def speak(self):\n        return \"...\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof\"\n\nclass Fish(Animal):\n    pass\n\nprint(Animal().speak())\nprint(Dog().speak())\nprint(Fish().speak())",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 99,
-      "lengthSec": 31,
+      "startSec": 117,
+      "lengthSec": 42,
       "onScreen": "A method call that checks the child class box first, then the parent class box",
       "animation": "A search arrow starts at the Dog box, finds no match for eat, then moves up to the Animal box and lights it",
       "sfx": [],
-      "narration": "Here is how Python finds a method. It looks in the object's own class first. If the method is there, it runs. If not, Python walks up to the parent, and checks there. The first match wins. So the child can override the parent, and objects with no override use the parent's version.",
+      "narration": "Here is how Python finds a method. It looks in the object's own class first. If the method is there, it runs. If not, Python walks up to the parent, and checks there. The first match wins. So the child can override the parent, and objects with no override use the parent's version. Because of this search order, a loop over many animals can call speak on each one. Each animal answers in its own way.",
       "props": {
         "lines": [
           "Here is how Python finds a method.",
@@ -241,14 +241,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 130,
-      "lengthSec": 40,
+      "startSec": 159,
+      "lengthSec": 44,
       "onScreen": "extend.py: call the parent's method and then add more",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A parent that greets. [HL 2] Its greet method. [HL 3] Returns Hello. [HL 5] The child. [HL 6] Overrides greet. [HL 7] Super dot greet runs the parent's version, and keeps the result. [HL 8] Then we shout it, and add an exclamation mark. [HL 10] The parent says Hello. [HL 11] The child says HELLO with an exclamation mark. It built on the parent's answer.",
+      "narration": "[HL 1] A parent that greets. [HL 2] Its greet method. [HL 3] Returns Hello. [HL 5] The child. [HL 6] Overrides greet. [HL 7] Super dot greet runs the parent's version, and keeps the result. [HL 8] Then we shout it, and add an exclamation mark. [HL 10] The parent says Hello. [HL 11] The child says HELLO with an exclamation mark. It built on the parent's answer. Super returns a helper that looks in the parent class. Super dot greet runs the parent's greet with the same self. Then the child adds its own part.",
       "code": {
         "file": "extend.py",
         "source": "class Greeter:\n    def greet(self):\n        return \"Hello\"\n\nclass LoudGreeter(Greeter):\n    def greet(self):\n        base = super().greet()\n        return base.upper() + \"!\"\n\nprint(Greeter().greet())\nprint(LoudGreeter().greet())",
@@ -263,15 +263,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 170,
-      "lengthSec": 20,
+      "startSec": 203,
+      "lengthSec": 23,
       "onScreen": "Terminal: python extend.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as extend dot py. In the terminal, type python, space, extend dot py. Three dots, Woof, three dots. Then Hello, then HELLO!",
+      "narration": "Save the file as extend dot py. In the terminal, type python, space, extend dot py. Three dots, Woof, three dots. Then Hello, then HELLO! Make a third class that inherits from LoudGreeter, and it shouts too.",
       "props": {
         "lines": [
           {
@@ -292,7 +292,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 190,
+      "startSec": 226,
       "lengthSec": 31,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -313,15 +313,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 221,
-      "lengthSec": 40,
+      "startSec": 257,
+      "lengthSec": 48,
       "onScreen": "BUG OF THE DAY: calling the parent wrongly",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We call the parent's init through the class name, and pass only the name. Python needs self as the first argument, and it does not add it here. Our name is taken as self, and the real name is missing. Type error, init missing one required positional argument, name. Use super dot init instead. It passes self for you.",
+      "narration": "Bug of the Day. We call the parent's init through the class name, and pass only the name. Python needs self as the first argument, and it does not add it here. Our name is taken as self, and the real name is missing. Type error, init missing one required positional argument, name. Use super dot init instead. It passes self for you. Super is shorter and safer than the class name. If you later rename the parent, super still finds it, and your code keeps working.",
       "props": {
         "wrongCode": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name):\n        Animal.__init__(name)\n\nd = Dog(\"Rex\")",
         "fixedCode": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name):\n        super().__init__(name)\n\nd = Dog(\"Rex\")\nprint(d.name)",
@@ -348,7 +348,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 261,
+      "startSec": 305,
       "lengthSec": 8,
       "onScreen": "Why did the method override its parent? It needed some independence.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -360,19 +360,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 269,
-      "lengthSec": 20,
+      "startSec": 313,
+      "lengthSec": 24,
       "onScreen": "Task card: shout the answer",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Make a Dog subclass of Animal whose speak returns the parent's answer followed by the word Woof. Comment your answer below."
+      "narration": "Your challenge. Make a Dog subclass of Animal whose speak returns the parent's answer followed by the word Woof. Hint: in the child's speak, call super dot speak, then add the word Woof to its answer. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 289,
+      "startSec": 337,
       "lengthSec": 15,
       "onScreen": "Next: EP 69 · Polymorphism and duck typing",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

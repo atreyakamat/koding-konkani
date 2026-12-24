@@ -623,7 +623,7 @@ print(result.testsRun, result.wasSuccessful())
 ''',
            ref=[("pytest version, for reference", "# test_add.py\ndef add(a, b):\n    return a + b\n\ndef test_small():\n    assert add(2, 3) == 5\n\n# in the terminal\npython -m pytest")],
            narr="[HL 1] We need io. [HL 2] And unittest. [HL 4] The function under test. [HL 7] A test case class, built on unittest dot TestCase. [HL 8] Every test method name starts with test. [HL 9] Assert equal compares the two values. Two plus three is five. [HL 11] A second test. [HL 12] Minus one plus one is zero. [HL 14] A third test. [HL 15] It even works on text. [HL 17] Load every test in the class. [HL 18] Run them, with the report sent to a string, to keep this screen tidy. [HL 19] Three tests ran, and all passed. True. The pytest version, shown on screen, is even shorter. A plain function, and a plain assert."),
-    term="all good, failed: 3 should be even?. Then 3 True.",
+    term="All good. Then failed, three should be even. Then three tests ran, and True.",
     recap=["assert claim raises AssertionError if the claim is False.", "unittest groups tests in a TestCase class; names start with test.", "pytest uses plain functions and assert.", "Run tests after every change."],
     bug=dict(title="assert on floats", file="floats.py", wrong='''
 assert 0.1 + 0.2 == 0.3

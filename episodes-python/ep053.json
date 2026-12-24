@@ -2,7 +2,7 @@
   "ep": 53,
   "title": "The with statement",
   "module": 6,
-  "lengthSec": 309,
+  "lengthSec": 338,
   "colours": {
     "bg": "#FFD8BE",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python with open(): The Safe Way to Use Files | Python Programming EP 53",
-    "description": "In this episode you will use with to close files automatically, read and write inside a with block and see why forgetting close can lose data, with Xecxec the crab. 0:00 Intro · 0:15 Files that close themselves · 0:58 with and read · 1:38 Open, use, auto-close · 2:13 Second program · 3:13 Recap · 3:46 Bug of the Day · 4:34 Challenge · 4:54 Next episode",
+    "description": "In this episode you will use with to close files automatically, read and write inside a with block and see why forgetting close can lose data, with Xecxec the crab. 0:00 Intro · 0:15 Files that close themselves · 1:11 with and read · 1:54 Open, use, auto-close · 2:38 Second program · 3:38 Recap · 4:11 Bug of the Day · 5:03 Challenge · 5:23 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Files that close themselves"
       },
       {
-        "t": "0:58",
+        "t": "1:11",
         "label": "with and read"
       },
       {
-        "t": "1:38",
+        "t": "1:54",
         "label": "Open, use, auto-close"
       },
       {
-        "t": "2:13",
+        "t": "2:38",
         "label": "Second program"
       },
       {
-        "t": "3:13",
+        "t": "3:38",
         "label": "Recap"
       },
       {
-        "t": "3:46",
+        "t": "4:11",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:34",
+        "t": "5:03",
         "label": "Challenge"
       },
       {
-        "t": "4:54",
+        "t": "5:23",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 43,
+      "lengthSec": 56,
       "onScreen": "\"Files that close themselves\": three numbered lines (1. with open(...) as f: opens the file for the block; 2. The file closes when the block ends; 3. It closes even if an error happens inside) and an analogy card: an automatic door: it closes behind you, even if you forget",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "The with statement opens a file, and closes it for you when the block ends. Think of an automatic door. It closes behind you, even if you forget. Write with open, the name, as f, and a colon. The indented block can use f. When the block ends, even through an error, Python closes the file. Closing matters. Text that you write can stay in a buffer. It reaches the disk only when the file is closed.",
+      "narration": "The with statement opens a file, and closes it for you when the block ends. Think of an automatic door. It closes behind you, even if you forget. Write with open, the name, as f, and a colon. The indented block can use f. When the block ends, even through an error, Python closes the file. Closing matters. Text that you write can stay in a buffer. It reaches the disk only when the file is closed. The with statement works with many tools, not only files. Network connections and locks use it too. Any tool that needs a clean finish can use with.",
       "props": {
         "lines": [
           "with open(...) as f: opens the file for the block",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 58,
-      "lengthSec": 40,
+      "startSec": 71,
+      "lengthSec": 43,
       "onScreen": "withread.py: read inside a with block, then check closed",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] The with line. Open the file, and tie it to f, for the block. [HL 2] Inside the block, read the text. [HL 3] The block has ended, so Python has already closed the file. We use the text we saved. Capital letters. [HL 4] The closed attribute confirms it. True. We never wrote close ourselves.",
+      "narration": "[HL 1] The with line. Open the file, and tie it to f, for the block. [HL 2] Inside the block, read the text. [HL 3] The block has ended, so Python has already closed the file. We use the text we saved. Capital letters. [HL 4] The closed attribute confirms it. True. We never wrote close ourselves. Notice that the print lines are outside the block. The file is already closed there. Keep the block short. Read the data inside, and use it outside.",
       "code": {
         "file": "withread.py",
         "source": "with open(\"notes.txt\") as f:\n    text = f.read()\nprint(text.upper())\nprint(f.closed)",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 98,
-      "lengthSec": 35,
+      "startSec": 114,
+      "lengthSec": 44,
       "onScreen": "A timeline: with opens the file, the block runs, the file closes, even if an error arrow appears in the middle",
       "animation": "Arrows run from the program box to a file box and back; a lock icon appears while the file is open and clears when it is closed",
       "sfx": [],
-      "narration": "Here is the timeline. The with line opens the file. The block runs. When the block ends, the file is closed. Now imagine an error in the middle of the block. Without with, the close line does not run. With with, Python still closes the file on the way out. That is why with is the standard way to work with files.",
+      "narration": "Here is the timeline. The with line opens the file. The block runs. When the block ends, the file is closed. Now imagine an error in the middle of the block. Without with, the close line does not run. With with, Python still closes the file on the way out. That is why with is the standard way to work with files. From now on, every program in this course opens files with with. It is the safe default.",
       "props": {
         "lines": [
           "Here is the timeline.",
@@ -249,14 +249,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 133,
+      "startSec": 158,
       "lengthSec": 40,
       "onScreen": "withwrite.py: write, then read back, both in with blocks",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] Open for writing, inside with. [HL 2] Write one line. When this block ends, the file is closed and saved. [HL 3] Open the same file for reading, in a new with. [HL 4] Read it, strip the new line, and print. Hello. Two with blocks, and no close in sight.",
+      "narration": "[HL 1] Open for writing, inside with. [HL 2] Write one line. When this block ends, the file is closed and saved. [HL 3] Open the same file for reading, in a new with. [HL 4] Read it, strip the new line, and print. Hello. Two with blocks, and no close in sight. Each with block opens and closes its own file. The second block reads exactly what the first block saved, because the first block closed the file first.",
       "code": {
         "file": "withwrite.py",
         "source": "with open(\"out.txt\", \"w\") as f:\n    f.write(\"Hello\\n\")\nwith open(\"out.txt\") as f:\n    print(f.read().strip())",
@@ -271,7 +271,7 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 173,
+      "startSec": 198,
       "lengthSec": 20,
       "onScreen": "Terminal: python withwrite.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
@@ -279,7 +279,7 @@
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as withwrite dot py. In the terminal, type python, space, withwrite dot py. Hello.",
+      "narration": "Save the file as withwrite dot py. In the terminal, type python, space, withwrite dot py. Hello. Change Hello to your own name in the first block, and run it again.",
       "props": {
         "lines": [
           {
@@ -296,7 +296,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 193,
+      "startSec": 218,
       "lengthSec": 33,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -317,15 +317,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 226,
-      "lengthSec": 40,
+      "startSec": 251,
+      "lengthSec": 44,
       "onScreen": "BUG OF THE DAY: forgetting to close",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We write Hello, and read the file straight back. It shows empty quotes. The text was still waiting in a buffer, because we never closed the file. Use with, and the file is closed when the block ends, so the text reaches the disk. Then reading it back works.",
+      "narration": "Bug of the Day. We write Hello, and read the file straight back. It shows empty quotes. The text was still waiting in a buffer, because we never closed the file. Use with, and the file is closed when the block ends, so the text reaches the disk. Then reading it back works. Buffers make writing fast. Python collects small writes and sends them to the disk together. Closing the file sends the last part, so never skip the close.",
       "props": {
         "wrongCode": "f = open(\"out.txt\", \"w\")\nf.write(\"Hello\")\nprint(repr(open(\"out.txt\").read()))",
         "fixedCode": "with open(\"out.txt\", \"w\") as f:\n    f.write(\"Hello\")\nprint(repr(open(\"out.txt\").read()))",
@@ -350,7 +350,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 266,
+      "startSec": 295,
       "lengthSec": 8,
       "onScreen": "Why did the file love with? It never had to say goodbye.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -362,19 +362,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 274,
+      "startSec": 303,
       "lengthSec": 20,
       "onScreen": "Task card: read a file safely",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Use with to read notes dot txt and print its first line. Comment your answer below."
+      "narration": "Your challenge. Use with to read notes dot txt and print its first line. Hint: inside the with block, read one line with readline, then strip it. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 294,
+      "startSec": 323,
       "lengthSec": 15,
       "onScreen": "Next: EP 54 · try and except",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

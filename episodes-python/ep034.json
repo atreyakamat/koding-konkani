@@ -2,7 +2,7 @@
   "ep": 34,
   "title": "Dictionary methods and looping",
   "module": 4,
-  "lengthSec": 303,
+  "lengthSec": 354,
   "colours": {
     "bg": "#FFE58A",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Dictionary Methods: get, items, keys, values | Python Programming EP 34",
-    "description": "In this episode you will read safely with get, loop over keys, values and items and avoid changing a dictionary while looping, with Xecxec the crab. 0:00 Intro · 0:15 Safe reads and loops · 0:52 get, items, keys, values · 1:32 Views, not copies · 2:05 Second program · 3:05 Recap · 3:40 Bug of the Day · 4:28 Challenge · 4:48 Next episode",
+    "description": "In this episode you will read safely with get, loop over keys, values and items and avoid changing a dictionary while looping, with Xecxec the crab. 0:00 Intro · 0:15 Safe reads and loops · 1:08 get, items, keys, values · 1:56 Views, not copies · 2:40 Second program · 3:48 Recap · 4:23 Bug of the Day · 5:14 Challenge · 5:39 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Safe reads and loops"
       },
       {
-        "t": "0:52",
+        "t": "1:08",
         "label": "get, items, keys, values"
       },
       {
-        "t": "1:32",
+        "t": "1:56",
         "label": "Views, not copies"
       },
       {
-        "t": "2:05",
+        "t": "2:40",
         "label": "Second program"
       },
       {
-        "t": "3:05",
+        "t": "3:48",
         "label": "Recap"
       },
       {
-        "t": "3:40",
+        "t": "4:23",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:28",
+        "t": "5:14",
         "label": "Challenge"
       },
       {
-        "t": "4:48",
+        "t": "5:39",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 37,
+      "lengthSec": 53,
       "onScreen": "\"Safe reads and loops\": three numbered lines (1. get(key, default) never raises an error; 2. items() gives key and value together; 3. keys() and values() give one side each) and an analogy card: walking along the price board: you can read the names, the prices, or both together",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Four methods cover most dictionary work. Get reads a key, and gives a default if the key is missing, so no error. Items gives key and value pairs together. Keys gives the keys. Values gives the values. Think of walking along the price board. You can read the names, the prices, or both together. A for loop over a dictionary walks over its keys by default.",
+      "narration": "Four methods cover most dictionary work. Get reads a key, and gives a default if the key is missing, so no error. Items gives key and value pairs together. Keys gives the keys. Values gives the values. Think of walking along the price board. You can read the names, the prices, or both together. A for loop over a dictionary walks over its keys by default. Use get when a missing key is normal, like an optional setting. Use square brackets when the key must exist, so a missing key shows up as an error at once.",
       "props": {
         "lines": [
           "get(key, default) never raises an error",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 52,
-      "lengthSec": 40,
+      "startSec": 68,
+      "lengthSec": 48,
       "onScreen": "loopdict.py: a safe read and a walk through the pairs",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A dictionary with two fish. [HL 2] Get with a key that exists gives its value, five hundred. [HL 3] Get with a missing key gives the default we choose. Zero. No error. [HL 4] Items gives each pair. We unpack them into fish and price. [HL 5] Print each pair. [HL 6] Keys gives the keys, and list turns them into a list. [HL 7] Values does the same for the values.",
+      "narration": "[HL 1] A dictionary with two fish. [HL 2] Get with a key that exists gives its value, five hundred. [HL 3] Get with a missing key gives the default we choose. Zero. No error. [HL 4] Items gives each pair. We unpack them into fish and price. [HL 5] Print each pair. [HL 6] Keys gives the keys, and list turns them into a list. [HL 7] Values does the same for the values. Notice the default value in line three. You choose it. Zero makes sense for a price or a count. An empty string makes sense for a name.",
       "code": {
         "file": "loopdict.py",
         "source": "prices = {\"pomfret\": 350, \"prawns\": 500}\nprint(prices.get(\"prawns\"))\nprint(prices.get(\"crab\", 0))\nfor fish, price in prices.items():\n    print(fish, price)\nprint(list(prices.keys()))\nprint(list(prices.values()))",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 92,
-      "lengthSec": 33,
+      "startSec": 116,
+      "lengthSec": 44,
       "onScreen": "The name prices tied to a dict; keys() and values() read from it",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is a useful detail. Prices is one dictionary object. The methods keys, values and items do not copy it. They give a live view of the same dictionary. We wrapped them in list to get a plain list to print. If you change the dictionary, the view changes too. That also explains the bug of the day.",
+      "narration": "Here is a useful detail. Prices is one dictionary object. The methods keys, values and items do not copy it. They give a live view of the same dictionary. We wrapped them in list to get a plain list to print. If you change the dictionary, the view changes too. That also explains the bug of the day. A view is a window, not a copy. Look through it, and you always see the dictionary as it is now.",
       "memory": {
         "frames": [
           {
@@ -172,14 +172,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 125,
-      "lengthSec": 40,
+      "startSec": 160,
+      "lengthSec": 43,
       "onScreen": "total_price.py: add all the prices; then loop over the keys",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A dictionary with three fish. [HL 2] A running total. [HL 3] Loop over the values only. [HL 4] Add each price to the total. [HL 5] Three hundred fifty, plus five hundred, plus one hundred twenty, makes nine hundred seventy. [HL 6] A plain for loop over a dictionary gives its keys. [HL 7] So this prints each fish name.",
+      "narration": "[HL 1] A dictionary with three fish. [HL 2] A running total. [HL 3] Loop over the values only. [HL 4] Add each price to the total. [HL 5] Three hundred fifty, plus five hundred, plus one hundred twenty, makes nine hundred seventy. [HL 6] A plain for loop over a dictionary gives its keys. [HL 7] So this prints each fish name. A loop over values is the fastest way to total a dictionary. There is also a shortcut. Sum of prices dot values gives the same total in one line.",
       "code": {
         "file": "total_price.py",
         "source": "prices = {\"pomfret\": 350, \"prawns\": 500, \"mackerel\": 120}\ntotal = 0\nfor price in prices.values():\n    total = total + price\nprint(\"Total:\", total)\nfor fish in prices:\n    print(fish)",
@@ -194,15 +194,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 165,
-      "lengthSec": 20,
+      "startSec": 203,
+      "lengthSec": 25,
       "onScreen": "Terminal: python total_price.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as total_price dot py. In the terminal, type python, space, total_price dot py. Total, nine hundred seventy. Then pomfret, prawns and mackerel.",
+      "narration": "Save the file as total_price dot py. In the terminal, type python, space, total_price dot py. Total, nine hundred seventy. Then pomfret, prawns and mackerel. Add a fourth fish with a price, and check the new total by hand.",
       "props": {
         "lines": [
           {
@@ -231,7 +231,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 185,
+      "startSec": 228,
       "lengthSec": 35,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -252,15 +252,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 220,
-      "lengthSec": 40,
+      "startSec": 263,
+      "lengthSec": 43,
       "onScreen": "BUG OF THE DAY: changing a dictionary while looping",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We add a new key while looping over the dictionary. Python says, runtime error, dictionary changed size during iteration. Python cannot walk a dictionary that keeps growing. Loop over a list of the keys instead. That list is a snapshot, so you are free to change the dictionary itself.",
+      "narration": "Bug of the Day. We add a new key while looping over the dictionary. Python says, runtime error, dictionary changed size during iteration. Python cannot walk a dictionary that keeps growing. Loop over a list of the keys instead. That list is a snapshot, so you are free to change the dictionary itself. The safe pattern is short. Loop over list of the dictionary. List makes a fixed copy of the keys, and the loop walks that copy.",
       "props": {
         "wrongCode": "prices = {\"pomfret\": 350, \"prawns\": 500}\nfor fish in prices:\n    prices[\"crab\"] = 450",
         "fixedCode": "prices = {\"pomfret\": 350, \"prawns\": 500}\nfor fish in list(prices):\n    prices[\"crab\"] = 450\nprint(prices)",
@@ -287,7 +287,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 260,
+      "startSec": 306,
       "lengthSec": 8,
       "onScreen": "Why did the dictionary love loops? It could finally read every entry.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -299,19 +299,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 268,
-      "lengthSec": 20,
+      "startSec": 314,
+      "lengthSec": 25,
       "onScreen": "Task card: sum the values of a dictionary",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Make marks equals a dictionary with maths 80, science 90, english 70 and print their total with a loop. Comment your answer below."
+      "narration": "Your challenge. Make marks equals a dictionary with maths 80, science 90, english 70 and print their total with a loop. Hint: start a total at zero, then add each value in a loop over marks dot values. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 288,
+      "startSec": 339,
       "lengthSec": 15,
       "onScreen": "Next: EP 35 · Sets",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

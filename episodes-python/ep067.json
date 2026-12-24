@@ -2,7 +2,7 @@
   "ep": 67,
   "title": "Inheritance",
   "module": 7,
-  "lengthSec": 308,
+  "lengthSec": 365,
   "colours": {
     "bg": "#BFD7FF",
     "accent": "#FFB88A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Inheritance Explained Simply | Python Programming EP 67",
-    "description": "In this episode you will write a child class from a parent class, reuse parent attributes and methods and call super().__init__, with Xecxec the crab. 0:00 Intro · 0:15 Parent and child · 0:58 A child class · 1:40 The family tree · 2:13 Second program · 3:13 Recap · 3:45 Bug of the Day · 4:33 Challenge · 4:53 Next episode",
+    "description": "In this episode you will write a child class from a parent class, reuse parent attributes and methods and call super().__init__, with Xecxec the crab. 0:00 Intro · 0:15 Parent and child · 1:13 A child class · 2:09 The family tree · 2:52 Second program · 4:02 Recap · 4:34 Bug of the Day · 5:25 Challenge · 5:50 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Parent and child"
       },
       {
-        "t": "0:58",
+        "t": "1:13",
         "label": "A child class"
       },
       {
-        "t": "1:40",
+        "t": "2:09",
         "label": "The family tree"
       },
       {
-        "t": "2:13",
+        "t": "2:52",
         "label": "Second program"
       },
       {
-        "t": "3:13",
+        "t": "4:02",
         "label": "Recap"
       },
       {
-        "t": "3:45",
+        "t": "4:34",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:33",
+        "t": "5:25",
         "label": "Challenge"
       },
       {
-        "t": "4:53",
+        "t": "5:50",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 43,
+      "lengthSec": 58,
       "onScreen": "\"Parent and child\": three numbered lines (1. class Child(Parent): inherits everything; 2. The child can add new methods; 3. super().__init__() runs the parent's setup) and an analogy card: a family recipe book: children get all the recipes, and can add their own",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Inheritance lets one class build on another. The parent class holds what is common. The child class gets all of it for free, and can add more. Write the parent's name in brackets after the child's name. If the child has its own init, it must call super dot init, to run the parent's setup too. Otherwise the parent's attributes are never created. Think of a family recipe book. The child gets every recipe, and adds new ones.",
+      "narration": "Inheritance lets one class build on another. The parent class holds what is common. The child class gets all of it for free, and can add more. Write the parent's name in brackets after the child's name. If the child has its own init, it must call super dot init, to run the parent's setup too. Otherwise the parent's attributes are never created. Think of a family recipe book. The child gets every recipe, and adds new ones. Inheritance reads as an is a relationship. A dog is an animal, so Dog can inherit from Animal. If the sentence sounds wrong, inheritance is probably the wrong tool.",
       "props": {
         "lines": [
           "class Child(Parent): inherits everything",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 58,
-      "lengthSec": 42,
+      "startSec": 73,
+      "lengthSec": 56,
       "onScreen": "animals.py: Dog inherits from Animal",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] The parent class, Animal. [HL 2] Its init stores a name. [HL 5] And a method named eat. [HL 8] Dog, with Animal in brackets. Dog inherits from Animal. [HL 9] Dog has its own init, with a breed too. [HL 10] Super dot init runs the parent's init, so the name is stored. [HL 11] Then the breed is stored. [HL 13] A method only dogs have. [HL 16] Build a dog. [HL 17] Eat comes from the parent. Rex is eating. [HL 18] Bark comes from the child. [HL 19] And the breed is Labrador.",
+      "narration": "[HL 1] The parent class, Animal. [HL 2] Its init stores a name. [HL 5] And a method named eat. [HL 8] Dog, with Animal in brackets. Dog inherits from Animal. [HL 9] Dog has its own init, with a breed too. [HL 10] Super dot init runs the parent's init, so the name is stored. [HL 11] Then the breed is stored. [HL 13] A method only dogs have. [HL 16] Build a dog. [HL 17] Eat comes from the parent. Rex is eating. [HL 18] Bark comes from the child. [HL 19] And the breed is Labrador. Notice that Dog never defines eat. Python looks for eat in Dog, does not find it, and looks in Animal. That search is the whole trick of inheritance.",
       "code": {
         "file": "animals.py",
         "source": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(self.name, \"is eating\")\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(name)\n        self.breed = breed\n\n    def bark(self):\n        print(self.name, \"says Woof\")\n\nd = Dog(\"Rex\", \"Labrador\")\nd.eat()\nd.bark()\nprint(d.breed)",
@@ -138,12 +138,12 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 100,
-      "lengthSec": 33,
+      "startSec": 129,
+      "lengthSec": 43,
       "onScreen": "Animal at the top with Dog and Cat below it; methods flow down the arrows",
       "animation": "A tree with Animal on top, Dog and Cat below, and glowing arrows carrying the eat method downward",
       "sfx": [],
-      "narration": "Here is the family tree. Animal sits at the top, and holds the shared parts, name and eat. Dog and Cat hang below it. Everything flows down the arrows. A dog can eat, because Animal can eat. A dog can also bark, which Animal cannot. A child gets everything from its parent, and adds more of its own.",
+      "narration": "Here is the family tree. Animal sits at the top, and holds the shared parts, name and eat. Dog and Cat hang below it. Everything flows down the arrows. A dog can eat, because Animal can eat. A dog can also bark, which Animal cannot. A child gets everything from its parent, and adds more of its own. Keep the tree shallow. One or two levels are easy to follow. Deep family trees become hard to read.",
       "props": {
         "lines": [
           "Here is the family tree.",
@@ -248,14 +248,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 133,
-      "lengthSec": 40,
+      "startSec": 172,
+      "lengthSec": 45,
       "onScreen": "checks.py: isinstance and issubclass",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] An empty Animal class. [HL 4] Dog inherits from Animal. [HL 7] And so does Cat. [HL 10] One dog. [HL 11] Is it a Dog? True. [HL 12] Is it an Animal? Also True. A dog is a type of animal. [HL 13] Is it a Cat? False. [HL 14] Is Cat a subclass of Animal? True. [HL 15] And the parent of Dog is named Animal.",
+      "narration": "[HL 1] An empty Animal class. [HL 4] Dog inherits from Animal. [HL 7] And so does Cat. [HL 10] One dog. [HL 11] Is it a Dog? True. [HL 12] Is it an Animal? Also True. A dog is a type of animal. [HL 13] Is it a Cat? False. [HL 14] Is Cat a subclass of Animal? True. [HL 15] And the parent of Dog is named Animal. Isinstance is the safe way to check a type. It also says True for parent classes. Comparing type of d with Animal says False, because the exact type is Dog.",
       "code": {
         "file": "checks.py",
         "source": "class Animal:\n    pass\n\nclass Dog(Animal):\n    pass\n\nclass Cat(Animal):\n    pass\n\nd = Dog()\nprint(isinstance(d, Dog))\nprint(isinstance(d, Animal))\nprint(isinstance(d, Cat))\nprint(issubclass(Cat, Animal))\nprint(Dog.__bases__[0].__name__)",
@@ -270,15 +270,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 173,
-      "lengthSec": 20,
+      "startSec": 217,
+      "lengthSec": 25,
       "onScreen": "Terminal: python checks.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as checks dot py. In the terminal, type python, space, checks dot py. Rex is eating, Rex says Woof, Labrador. Then True, True, False, True, Animal.",
+      "narration": "Save the file as checks dot py. In the terminal, type python, space, checks dot py. Rex is eating, Rex says Woof, Labrador. Then True, True, False, True, Animal. Build a cat and ask isinstance with Animal. The answer is True.",
       "props": {
         "lines": [
           {
@@ -311,7 +311,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 193,
+      "startSec": 242,
       "lengthSec": 32,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -332,15 +332,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 225,
-      "lengthSec": 40,
+      "startSec": 274,
+      "lengthSec": 43,
       "onScreen": "BUG OF THE DAY: forgot super().__init__()",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. Dog has its own init, which replaces the parent's init. So the name is never stored. Printing d dot name raises an attribute error, Dog object has no attribute name. The fix is one line. Call super dot init, with the name, at the start of the child's init.",
+      "narration": "Bug of the Day. Dog has its own init, which replaces the parent's init. So the name is never stored. Printing d dot name raises an attribute error, Dog object has no attribute name. The fix is one line. Call super dot init, with the name, at the start of the child's init. The child's init replaces the parent's init completely. So any child with its own init must call super dot init, usually on the first line.",
       "props": {
         "wrongCode": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        self.breed = breed\n\nd = Dog(\"Rex\", \"Labrador\")\nprint(d.name)",
         "fixedCode": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(name)\n        self.breed = breed\n\nd = Dog(\"Rex\", \"Labrador\")\nprint(d.name)",
@@ -367,7 +367,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 265,
+      "startSec": 317,
       "lengthSec": 8,
       "onScreen": "Why did the child class get all the money? It inherited everything.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -379,19 +379,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 273,
-      "lengthSec": 20,
+      "startSec": 325,
+      "lengthSec": 25,
       "onScreen": "Task card: add a Cat",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Add a Cat class that inherits from Animal, and has a method meow. Make a cat, and call eat and meow on it. Comment your answer below."
+      "narration": "Your challenge. Add a Cat class that inherits from Animal, and has a method meow. Make a cat, and call eat and meow on it. Hint: write class Cat with Animal in brackets, and add a meow method. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 293,
+      "startSec": 350,
       "lengthSec": 15,
       "onScreen": "Next: EP 68 · Overriding and super()",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

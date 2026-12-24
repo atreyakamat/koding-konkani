@@ -2,7 +2,7 @@
   "ep": 18,
   "title": "break, continue and loop else",
   "module": 2,
-  "lengthSec": 301,
+  "lengthSec": 356,
   "colours": {
     "bg": "#FFF4EC",
     "accent": "#FFB88A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python break, continue and Loop else | Python Programming EP 18",
-    "description": "In this episode you will leave a loop early with break, skip one round with continue and use else on a loop for the no-break case, with Xecxec the crab. 0:00 Intro · 0:15 Control inside a loop · 0:52 Leaving early with break · 1:32 Where the loop name stops · 2:07 Second program · 3:07 Recap · 3:38 Bug of the Day · 4:26 Challenge · 4:46 Next episode",
+    "description": "In this episode you will leave a loop early with break, skip one round with continue and use else on a loop for the no-break case, with Xecxec the crab. 0:00 Intro · 0:15 Control inside a loop · 1:07 Leaving early with break · 1:53 Where the loop name stops · 2:38 Second program · 3:53 Recap · 4:24 Bug of the Day · 5:19 Challenge · 5:41 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Control inside a loop"
       },
       {
-        "t": "0:52",
+        "t": "1:07",
         "label": "Leaving early with break"
       },
       {
-        "t": "1:32",
+        "t": "1:53",
         "label": "Where the loop name stops"
       },
       {
-        "t": "2:07",
+        "t": "2:38",
         "label": "Second program"
       },
       {
-        "t": "3:07",
+        "t": "3:53",
         "label": "Recap"
       },
       {
-        "t": "3:38",
+        "t": "4:24",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:26",
+        "t": "5:19",
         "label": "Challenge"
       },
       {
-        "t": "4:46",
+        "t": "5:41",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 37,
+      "lengthSec": 52,
       "onScreen": "\"Control inside a loop\": three numbered lines (1. break leaves the loop now; 2. continue skips to the next round; 3. else runs only if the loop was never broken) and an analogy card: a bus journey: break gets off the bus now, continue skips this stop, and else means you reached the end",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Inside a loop, three tools give you more control. Break leaves the loop at once. Continue skips the rest of this round, and goes to the next. And else, after the loop, runs only when the loop finished without a break. Think of a bus journey. Break means get off the bus right now. Continue means skip this stop. Else means you reached the last stop.",
+      "narration": "Inside a loop, three tools give you more control. Break leaves the loop at once. Continue skips the rest of this round, and goes to the next. And else, after the loop, runs only when the loop finished without a break. Think of a bus journey. Break means get off the bus right now. Continue means skip this stop. Else means you reached the last stop. Use these tools with care. A loop with many breaks is hard to read. One break with a clear reason is fine, and it often makes the code shorter.",
       "props": {
         "lines": [
           "break leaves the loop now",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 52,
-      "lengthSec": 40,
+      "startSec": 67,
+      "lengthSec": 46,
       "onScreen": "stop_at.py: a loop that stops when n is 4",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] A loop over one to nine. [HL 2] An if inside the loop. When n is four, [HL 3] we print a message, [HL 4] and break. Break ends the whole loop at once. [HL 5] For other values, this line prints. It is at the same level as the if, so it runs when the if does not.",
+      "narration": "[HL 1] A loop over one to nine. [HL 2] An if inside the loop. When n is four, [HL 3] we print a message, [HL 4] and break. Break ends the whole loop at once. [HL 5] For other values, this line prints. It is at the same level as the if, so it runs when the if does not. Notice the order inside the loop. The if comes first, so the break happens before the print. That is why the output shows one, two and three, and then the stop message.",
       "code": {
         "file": "stop_at.py",
         "source": "for n in range(1, 10):\n    if n == 4:\n        print(\"Stop at 4\")\n        break\n    print(\"n is\", n)",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 92,
-      "lengthSec": 35,
+      "startSec": 113,
+      "lengthSec": 45,
       "onScreen": "After the break, the name n stays tied to 4",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is what is left after the break. The name n is tied to the int four, the value it had when the loop was left. The loop never reached five. Compare that with a loop that finishes normally, where the name ends on the last value in the series. This is a handy way to see where a loop stopped.",
+      "narration": "Here is what is left after the break. The name n is tied to the int four, the value it had when the loop was left. The loop never reached five. Compare that with a loop that finishes normally, where the name ends on the last value in the series. This is a handy way to see where a loop stopped. This is another reason to keep the loop name after the loop. It tells you exactly where the loop ended.",
       "memory": {
         "frames": [
           {
@@ -167,14 +167,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 127,
-      "lengthSec": 40,
+      "startSec": 158,
+      "lengthSec": 50,
       "onScreen": "odds.py: skip even numbers; else runs because there was no break",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] A loop over one to five. [HL 2] If n is even, remainder zero when divided by two, [HL 3] we continue. That skips the rest of this round. [HL 4] Odd numbers reach this line and print. [HL 5] Now the loop else. [HL 6] It runs only when the loop was not broken. Here there was no break, so it prints.",
+      "narration": "[HL 1] A loop over one to five. [HL 2] If n is even, remainder zero when divided by two, [HL 3] we continue. That skips the rest of this round. [HL 4] Odd numbers reach this line and print. [HL 5] Now the loop else. [HL 6] It runs only when the loop was not broken. Here there was no break, so it prints. The loop else is rare in other languages. Think of it as, no break happened. It is useful in a search. If the loop finds the item, it breaks. If it never finds it, the else says so.",
       "code": {
         "file": "odds.py",
         "source": "for n in range(1, 6):\n    if n % 2 == 0:\n        continue\n    print(\"Odd:\", n)\nelse:\n    print(\"Loop finished without break\")",
@@ -189,15 +189,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 167,
-      "lengthSec": 20,
+      "startSec": 208,
+      "lengthSec": 25,
       "onScreen": "Terminal: python odds.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as odds dot py. In the terminal, type python, space, odds dot py. Odd, one. Odd, three. Odd, five. Then, Loop finished without break.",
+      "narration": "Save the file as odds dot py. In the terminal, type python, space, odds dot py. Odd, one. Odd, three. Odd, five. Then, Loop finished without break. Add a break when n is three, and the else line no longer prints.",
       "props": {
         "lines": [
           {
@@ -226,7 +226,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 187,
+      "startSec": 233,
       "lengthSec": 31,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -247,15 +247,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 218,
-      "lengthSec": 40,
+      "startSec": 264,
+      "lengthSec": 47,
       "onScreen": "BUG OF THE DAY: continue skips the update",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We want to skip the number two. But when n is two, continue jumps back to the top, and skips the line that adds one. So n stays two forever, and the program hangs after printing zero and one. With a while loop, add one before you continue. Then the loop moves on.",
+      "narration": "Bug of the Day. We want to skip the number two. But when n is two, continue jumps back to the top, and skips the line that adds one. So n stays two forever, and the program hangs after printing zero and one. With a while loop, add one before you continue. Then the loop moves on. A for loop moves to the next value by itself, so continue is safe there. A while loop needs your update line, so keep that line above any continue.",
       "props": {
         "wrongCode": "n = 0\nwhile n < 5:\n    if n == 2:\n        continue\n    print(n)\n    n = n + 1",
         "fixedCode": "n = 0\nwhile n < 5:\n    if n == 2:\n        n = n + 1\n        continue\n    print(n)\n    n = n + 1",
@@ -279,7 +279,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 258,
+      "startSec": 311,
       "lengthSec": 8,
       "onScreen": "Why did the loop get off the bus early? It heard someone say break.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -291,19 +291,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 266,
-      "lengthSec": 20,
+      "startSec": 319,
+      "lengthSec": 22,
       "onScreen": "Task card: print 1 to 10 but stop at 7",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Loop from 1 to 10 and print each number, but stop the loop when you reach 7. Comment your answer below."
+      "narration": "Your challenge. Loop from 1 to 10 and print each number, but stop the loop when you reach 7. Hint: put an if with break at the top of the loop body. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 286,
+      "startSec": 341,
       "lengthSec": 15,
       "onScreen": "Next: EP 19 · Nested loops and patterns",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

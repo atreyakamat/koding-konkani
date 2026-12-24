@@ -2,7 +2,7 @@
   "ep": 32,
   "title": "Mini project: Marks tracker",
   "module": 3,
-  "lengthSec": 301,
+  "lengthSec": 341,
   "colours": {
     "bg": "#B8F2D0",
     "accent": "#1E2A4A"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "Python Mini Project: Marks Tracker With Lists | Python Programming EP 32",
-    "description": "In this episode you will collect marks from the user into a list, find the highest mark and the average and guard against dividing by zero, with Xecxec the crab. 0:00 Intro · 0:15 Planning the tracker · 0:54 The tracker · 1:34 A list that grew · 2:04 Second program · 3:04 Recap · 3:38 Bug of the Day · 4:26 Challenge · 4:46 Next episode",
+    "description": "In this episode you will collect marks from the user into a list, find the highest mark and the average and guard against dividing by zero, with Xecxec the crab. 0:00 Intro · 0:15 Planning the tracker · 1:09 The tracker · 1:55 A list that grew · 2:35 Second program · 3:38 Recap · 4:12 Bug of the Day · 5:05 Challenge · 5:26 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,31 +25,31 @@
         "label": "Planning the tracker"
       },
       {
-        "t": "0:54",
+        "t": "1:09",
         "label": "The tracker"
       },
       {
-        "t": "1:34",
+        "t": "1:55",
         "label": "A list that grew"
       },
       {
-        "t": "2:04",
+        "t": "2:35",
         "label": "Second program"
       },
       {
-        "t": "3:04",
+        "t": "3:38",
         "label": "Recap"
       },
       {
-        "t": "3:38",
+        "t": "4:12",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:26",
+        "t": "5:05",
         "label": "Challenge"
       },
       {
-        "t": "4:46",
+        "t": "5:26",
         "label": "Next episode"
       }
     ],
@@ -93,13 +93,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 15,
-      "lengthSec": 39,
+      "lengthSec": 54,
       "onScreen": "\"Planning the tracker\": three numbered lines (1. Ask for each mark and append it to a list; 2. Use max, sum and len for the results; 3. Guard the average against an empty list) and an analogy card: a teacher's register: collect the marks, find the topper, then work out the class average",
       "animation": "Lines spring in one by one with a pop; the analogy card slides in from the right",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the plan. Ask the user for three marks, and append each one to a list. Then report the marks, the highest one, and the average. We use the tools from this module. A loop, a list, append, and the built in functions max, sum and len. And one important guard. An average of an empty list divides by zero. We see that in the bug of the day.",
+      "narration": "Here is the plan. Ask the user for three marks, and append each one to a list. Then report the marks, the highest one, and the average. We use the tools from this module. A loop, a list, append, and the built in functions max, sum and len. And one important guard. An average of an empty list divides by zero. We see that in the bug of the day. Plan the data before the code. Here the data is one list of whole numbers. Each step of the program either adds to that list or reads from it.",
       "props": {
         "lines": [
           "Ask for each mark and append it to a list",
@@ -115,15 +115,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 54,
-      "lengthSec": 40,
+      "startSec": 69,
+      "lengthSec": 46,
       "onScreen": "tracker.py: collect three marks, then report",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right; faint indent guide lines",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] An empty list to collect the marks. [HL 2] A loop that runs three times. [HL 3] Ask for a mark, convert it with int, and append it to the list. [HL 4] Print the whole list. [HL 5] Max finds the highest mark. [HL 6] Sum divided by len is the average. Round makes it neat, to one decimal.",
+      "narration": "[HL 1] An empty list to collect the marks. [HL 2] A loop that runs three times. [HL 3] Ask for a mark, convert it with int, and append it to the list. [HL 4] Print the whole list. [HL 5] Max finds the highest mark. [HL 6] Sum divided by len is the average. Round makes it neat, to one decimal. Notice line three. It does three jobs in one line. Input reads the text. Int turns it into a number. Append stores it. Read it from the inside out, as we practised with conversion.",
       "code": {
         "file": "tracker.py",
         "source": "marks = []\nfor n in range(3):\n    marks.append(int(input(\"Mark: \")))\nprint(\"Marks:\", marks)\nprint(\"Highest:\", max(marks))\nprint(\"Average:\", round(sum(marks) / len(marks), 1))",
@@ -138,14 +138,14 @@
     {
       "id": 4,
       "template": "memory-boxes",
-      "startSec": 94,
-      "lengthSec": 30,
+      "startSec": 115,
+      "lengthSec": 40,
       "onScreen": "The name marks tied to a list of three ints",
       "animation": "Name tags pop in with their arrows to the objects (value and type shown, no addresses); when Python reads a name the arrow glows and the object lights up",
       "sfx": [
         "pop"
       ],
-      "narration": "Here is the end state. The name marks is tied to one list, holding the three ints that the user typed. We started with an empty list, and appended once in each round. The list grew each time, but the name never moved. Max, sum and len all read this same list.",
+      "narration": "Here is the end state. The name marks is tied to one list, holding the three ints that the user typed. We started with an empty list, and appended once in each round. The list grew each time, but the name never moved. Max, sum and len all read this same list. Starting with an empty list is a common pattern. It is the accumulator pattern, but for lists instead of totals.",
       "memory": {
         "frames": [
           {
@@ -176,14 +176,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 124,
+      "startSec": 155,
       "lengthSec": 40,
       "onScreen": "pass_count.py: count how many marks are 40 or above",
       "animation": "Second program or a twist on the first; [HL n] and [TRACK name=value] cues drive the variable tracker; output panel fills line by line with a ding per line",
       "sfx": [
         "ding"
       ],
-      "narration": "[HL 1] Five marks. [HL 2] A counter, starting at zero. [HL 3] Loop over the marks. [HL 4] If a mark is forty or more, [HL 5] count one more pass. [TRACK passed=3] Three marks passed. [HL 6] Print the passes out of the total. [HL 7] And the top and lowest marks, with max and min.",
+      "narration": "[HL 1] Five marks. [HL 2] A counter, starting at zero. [HL 3] Loop over the marks. [HL 4] If a mark is forty or more, [HL 5] count one more pass. [TRACK passed=3] Three marks passed. [HL 6] Print the passes out of the total. [HL 7] And the top and lowest marks, with max and min. Max and min save you from writing a loop. They read the whole list and return one item. They work on text too, and then they use alphabetical order.",
       "code": {
         "file": "pass_count.py",
         "source": "marks = [72, 35, 90, 28, 64]\npassed = 0\nfor m in marks:\n    if m >= 40:\n        passed = passed + 1\nprint(\"Passed:\", passed, \"of\", len(marks))\nprint(\"Top:\", max(marks), \"Lowest:\", min(marks))",
@@ -198,15 +198,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 164,
-      "lengthSec": 20,
+      "startSec": 195,
+      "lengthSec": 23,
       "onScreen": "Terminal: python pass_count.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Save the file as pass_count dot py. In the terminal, type python, space, pass_count dot py. Passed three of five. Top ninety, lowest twenty eight.",
+      "narration": "Save the file as pass_count dot py. In the terminal, type python, space, pass_count dot py. Passed three of five. Top ninety, lowest twenty eight. Change the marks, and predict the count before you run it.",
       "props": {
         "lines": [
           {
@@ -227,7 +227,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 184,
+      "startSec": 218,
       "lengthSec": 34,
       "onScreen": "Recap: 4 ideas on one card",
       "animation": "Recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -248,15 +248,15 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 218,
-      "lengthSec": 40,
+      "startSec": 252,
+      "lengthSec": 45,
       "onScreen": "BUG OF THE DAY: average of an empty list",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
       "sfx": [
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. The list is empty, so len is zero. The sum is zero, and dividing by zero is a zero division error. Python says, division by zero. Check the list first. An empty list counts as False, so a plain if marks does the job. Then print a friendly message instead of crashing.",
+      "narration": "Bug of the Day. The list is empty, so len is zero. The sum is zero, and dividing by zero is a zero division error. Python says, division by zero. Check the list first. An empty list counts as False, so a plain if marks does the job. Then print a friendly message instead of crashing. Always ask, what if the list is empty? Empty input is common. A user can press Enter without typing, or a file can have no lines.",
       "props": {
         "wrongCode": "marks = []\nprint(sum(marks) / len(marks))",
         "fixedCode": "marks = []\nif marks:\n    print(sum(marks) / len(marks))\nelse:\n    print(\"No marks yet\")",
@@ -283,7 +283,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 258,
+      "startSec": 297,
       "lengthSec": 8,
       "onScreen": "Why did the marks tracker get top marks? It always added up.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -295,19 +295,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 266,
-      "lengthSec": 20,
+      "startSec": 305,
+      "lengthSec": 21,
       "onScreen": "Task card: add a Failed count to the tracker",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge. Extend the pass counter: also print how many marks are below 40. Comment your answer below."
+      "narration": "Your challenge. Extend the pass counter: also print how many marks are below 40. Hint: add a second counter for marks below forty, and print it at the end. Comment your answer below."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 286,
+      "startSec": 326,
       "lengthSec": 15,
       "onScreen": "Next: EP 33 · Dictionaries",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",

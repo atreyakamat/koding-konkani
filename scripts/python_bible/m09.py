@@ -45,7 +45,7 @@ print(end - t)
 print(t < end)
 ''',
            narr="[HL 1] Import datetime. [HL 3] A date and time, written as text. [HL 4] Strptime reads the text, using a format that matches it exactly. Year, month, day, hour, minute. [HL 5] Now the parts are numbers. Eighteen thirty. [HL 6] Strftime writes it back, in twelve hour style. Six thirty PM. [HL 7] A second datetime, built from numbers. [HL 8] Subtract, and we get a timedelta. One hour, thirty minutes. [HL 9] And datetimes compare with less than. True."),
-    term="2025-01-15, then 2025 1 15, 15 January 2025, Wednesday, 2025-02-14, 30. Then 18 30, 06:30 PM, 1:30:00, True.",
+    term="The date, then its three parts, the long form, Wednesday, the date thirty days later, and thirty. Then eighteen thirty, six thirty PM, one hour thirty minutes, and True.",
     recap=["date holds a day; datetime holds a day and a time.", "timedelta is a length of time; add it, or get it by subtracting.", "strftime turns a date into text.", "strptime turns text into a date; the format must match."],
     bug=dict(title="the wrong format string", trim=1, file="parse.py", wrong='''
 from datetime import datetime
@@ -335,7 +335,7 @@ print(out.exists())
 print(sorted(p.name for p in folder.iterdir()))
 ''',
            narr="[HL 1] Import Path. [HL 3] A folder called data. [HL 4] Glob finds every file that ends in dot txt. Sorted gives a steady order. [HL 5] The name, and the size in bytes. A dot txt has three, b dot txt has five. [HL 6] A new path inside the folder. [HL 7] Write text creates the file. [HL 8] It exists now. True. [HL 9] Iterdir lists everything in the folder. Now there are three files."),
-    term="True, notes .txt, the two lines, data slash log dot txt, data log.txt. Then a.txt 3, b.txt 5, True, and the three file names.",
+    term="True, then notes and dot txt, the two lines, data slash log dot txt, and data, log dot txt. Then a dot txt three, b dot txt five, True, and the three file names.",
     recap=["Path objects know their name, stem, suffix and parent.", "The slash operator joins pieces with the right separator.", "read_text, write_text, exists and glob save many lines.", "Never hard-code a full path."],
     bug=dict(title="a hard-coded Windows path", file="read.py", files={"notes.txt": "Baga\n"}, wrong='''
 with open("C:\\\\Users\\\\Asha\\\\notes.txt") as f:

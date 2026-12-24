@@ -2,7 +2,7 @@
   "ep": 3,
   "title": "How Python reads your code",
   "module": 0,
-  "lengthSec": 303,
+  "lengthSec": 352,
   "colours": {
     "bg": "#FFD8BE",
     "accent": "#FF6F59"
@@ -14,7 +14,7 @@
   ],
   "youtube": {
     "title": "How Python Reads Your Code: Lines and Indentation | Python Programming EP 03",
-    "description": "Learn why Python cares about spaces at the start of a line, with Xecxec. 0:00 Intro · 0:20 Top to bottom · 0:55 Indentation · 1:35 The two rooms · 2:05 Follow the path · 2:45 Run it · 3:05 Recap · 3:40 Bug of the Day · 4:28 Challenge · 4:48 Next episode",
+    "description": "Learn why Python cares about spaces at the start of a line, with Xecxec. 0:00 Intro · 0:20 Top to bottom · 1:08 Indentation · 1:51 The two rooms · 2:37 Follow the path · 3:23 Run it · 3:48 Recap · 4:23 Bug of the Day · 5:11 Challenge · 5:37 Next episode",
     "chapters": [
       {
         "t": "0:00",
@@ -25,35 +25,35 @@
         "label": "Top to bottom"
       },
       {
-        "t": "0:55",
+        "t": "1:08",
         "label": "Indentation"
       },
       {
-        "t": "1:35",
+        "t": "1:51",
         "label": "The two rooms"
       },
       {
-        "t": "2:05",
+        "t": "2:37",
         "label": "Follow the path"
       },
       {
-        "t": "2:45",
+        "t": "3:23",
         "label": "Run it"
       },
       {
-        "t": "3:05",
+        "t": "3:48",
         "label": "Recap"
       },
       {
-        "t": "3:40",
+        "t": "4:23",
         "label": "Bug of the Day"
       },
       {
-        "t": "4:28",
+        "t": "5:11",
         "label": "Challenge"
       },
       {
-        "t": "4:48",
+        "t": "5:37",
         "label": "Next episode"
       }
     ],
@@ -96,13 +96,13 @@
       "id": 2,
       "template": "concept-slide",
       "startSec": 20,
-      "lengthSec": 35,
+      "lengthSec": 48,
       "onScreen": "\"Top to bottom\": three numbered lines and a family-tree analogy card",
       "animation": "Lines spring in with a pop; the family-tree card slides in with parents and indented children",
       "sfx": [
         "pop"
       ],
-      "narration": "Python reads from top to bottom. When a line ends with a colon, the lines below it, moved four spaces to the right, belong to it. Like a family tree: the children are drawn indented under their parent. Four spaces is the standard. Your editor adds them when you press the tab key.",
+      "narration": "Python reads from top to bottom. When a line ends with a colon, the lines below it, moved four spaces to the right, belong to it. Like a family tree: the children are drawn indented under their parent. Four spaces is the standard. Your editor adds them when you press the tab key. Most editors show the indent level with faint lines. Use them to see which lines belong together. Never mix tabs and spaces in one file. Let your editor turn the tab key into four spaces.",
       "props": {
         "lines": [
           "Python reads from top to bottom.",
@@ -118,15 +118,15 @@
     {
       "id": 3,
       "template": "code-explain",
-      "startSec": 55,
-      "lengthSec": 40,
+      "startSec": 68,
+      "lengthSec": 43,
       "onScreen": "age.py: a decision with an indented line; faint guide lines show the indent",
       "animation": "Code types in with key-tick; butter [HL n] highlight sweeps line by line with marker-swipe; explanation card on the right",
       "sfx": [
         "key-tick",
         "marker-swipe"
       ],
-      "narration": "[HL 1] First a name, age, holding seventeen. [HL 2] This line asks a question: is age greater than or equal to eighteen? It ends with a colon. [HL 3] This line is moved four spaces to the right. That says, I belong to the if. It only runs if the answer is yes.",
+      "narration": "[HL 1] First a name, age, holding seventeen. [HL 2] This line asks a question: is age greater than or equal to eighteen? It ends with a colon. [HL 3] This line is moved four spaces to the right. That says, I belong to the if. It only runs if the answer is yes. Notice the colon at the end of line two. It always comes before an indented block. Forget it, and Python stops with a syntax error before the program starts.",
       "code": {
         "file": "age.py",
         "source": "age = 17\nif age >= 18:\n    print(\"You can vote.\")\nelse:\n    print(\"Not yet.\")\nprint(\"Done.\")",
@@ -141,14 +141,14 @@
     {
       "id": 4,
       "template": "concept-slide",
-      "startSec": 95,
-      "lengthSec": 30,
+      "startSec": 111,
+      "lengthSec": 46,
       "onScreen": "Two coloured rooms: the if room and the else room; a door arrow between them",
       "animation": "Two rooms pop in side by side; a yes-arrow lights the if room and a no-arrow lights the else room; only one room glows at a time",
       "sfx": [
         "pop"
       ],
-      "narration": "Think of two rooms. The if room runs when the answer is yes. The else room runs when it is no. Only one room is entered. After that, we step back out to the left, and the program carries on. Just remember: the colon opens a room, and the indent shows who lives inside.",
+      "narration": "Think of two rooms. The if room runs when the answer is yes. The else room runs when it is no. Only one room is entered. After that, we step back out to the left, and the program carries on. Just remember: the colon opens a room, and the indent shows who lives inside. Rooms can hold more than one line. Every line with the same indent belongs to the same room. The first line back at the left edge closes the room.",
       "props": {
         "lines": [
           "Think of two rooms.",
@@ -161,14 +161,14 @@
     {
       "id": 5,
       "template": "code-explain",
-      "startSec": 125,
-      "lengthSec": 40,
+      "startSec": 157,
+      "lengthSec": 46,
       "onScreen": "age.py again with the path highlighted and the output panel on the right",
       "animation": "Same code; the output panel fills line by line with a ding per output line; [TRACK] cards update",
       "sfx": [
         "ding"
       ],
-      "narration": "[TRACK age=17] [HL 2] Seventeen is not greater than or equal to eighteen. So the answer is no. [HL 4] Python skips the if room and goes to else. [HL 5] Not yet appears. [HL 6] This last line is not indented, so it is outside both rooms, and it always runs. Done. Before we run it, predict the output with age twenty. The first line says, you can vote.",
+      "narration": "[TRACK age=17] [HL 2] Seventeen is not greater than or equal to eighteen. So the answer is no. [HL 4] Python skips the if room and goes to else. [HL 5] Not yet appears. [HL 6] This last line is not indented, so it is outside both rooms, and it always runs. Done. Before we run it, predict the output with age twenty. The first line says, you can vote. Run the program twice in your head, once with seventeen and once with twenty. If both predictions match the screen, you understand the rooms.",
       "code": {
         "file": "age.py",
         "source": "age = 17\nif age >= 18:\n    print(\"You can vote.\")\nelse:\n    print(\"Not yet.\")\nprint(\"Done.\")",
@@ -183,15 +183,15 @@
     {
       "id": 6,
       "template": "terminal",
-      "startSec": 165,
-      "lengthSec": 20,
+      "startSec": 203,
+      "lengthSec": 25,
       "onScreen": "Terminal: python age.py",
       "animation": "Dark-blue terminal: the command types with key-tick, output prints in mint with a ding",
       "sfx": [
         "ding",
         "key-tick"
       ],
-      "narration": "Run it. Not yet. Done. Change age to twenty and run again. Now you see, you can vote, and then, done.",
+      "narration": "Run it. Not yet. Done. Change age to twenty and run again. Now you see, you can vote, and then, done. Try eighteen as well. Eighteen is the edge value, and greater than or equal includes it. So eighteen can vote too.",
       "props": {
         "lines": [
           {
@@ -212,7 +212,7 @@
     {
       "id": 7,
       "template": "concept-slide",
-      "startSec": 185,
+      "startSec": 228,
       "lengthSec": 35,
       "onScreen": "Recap: four ideas on one card",
       "animation": "Four recap lines tick in one by one with a pop; Xecxec nods after each tick",
@@ -233,7 +233,7 @@
     {
       "id": 8,
       "template": "bug-of-the-day",
-      "startSec": 220,
+      "startSec": 263,
       "lengthSec": 40,
       "onScreen": "BUG OF THE DAY: else indented two spaces",
       "animation": "Butter banner drops in with a buzzer; wrong code shakes; the Python error lines appear in tomato; the fix slides in and the terminal turns mint with a ding",
@@ -241,7 +241,7 @@
         "buzzer",
         "ding"
       ],
-      "narration": "Bug of the Day. We put else two spaces in, instead of lining it up with if. Python says, indentation error, unindent does not match any outer indentation level. The fix: line else up exactly under if.",
+      "narration": "Bug of the Day. We put else two spaces in, instead of lining it up with if. Python says, indentation error, unindent does not match any outer indentation level. The fix: line else up exactly under if. Indentation errors are common in the first week. The editor helps. Select the lines and look at where they start. Lines in the same room must start in exactly the same column.",
       "props": {
         "wrongCode": "age = 17\nif age >= 18:\n    print(\"You can vote.\")\n  else:\n    print(\"Not yet.\")",
         "fixedCode": "age = 17\nif age >= 18:\n    print(\"You can vote.\")\nelse:\n    print(\"Not yet.\")",
@@ -268,7 +268,7 @@
     {
       "id": 9,
       "template": "pun-card",
-      "startSec": 260,
+      "startSec": 303,
       "lengthSec": 8,
       "onScreen": "Python programmers are never lost. They just have a bad indent of direction.",
       "animation": "Full tomato screen, card flips in with a rimshot, Xecxec snaps his claw",
@@ -280,19 +280,19 @@
     {
       "id": 10,
       "template": "challenge",
-      "startSec": 268,
-      "lengthSec": 20,
+      "startSec": 311,
+      "lengthSec": 26,
       "onScreen": "Task card: Eligible or Too young; test with 16, 18 and 20",
       "animation": "Task card pops in; checklist ticks with a pop; Xecxec holds a tiny pen",
       "sfx": [
         "pop"
       ],
-      "narration": "Your challenge: change the program so it prints Eligible for age eighteen or more, and Too young otherwise. Test it with sixteen, eighteen and twenty."
+      "narration": "Your challenge: change the program so it prints Eligible for age eighteen or more, and Too young otherwise. Test it with sixteen, eighteen and twenty. Hint: keep the if and the else in the same column, and indent each print by four spaces."
     },
     {
       "id": 11,
       "template": "outro",
-      "startSec": 288,
+      "startSec": 337,
       "lengthSec": 15,
       "onScreen": "Next: EP 04 · Comments and reading a traceback",
       "animation": "Next-episode card slides up with a whoosh; right side stays empty for end-screen elements; sign-off text types in",
