@@ -25,7 +25,7 @@ import argparse
 
 ROOT = Path(__file__).resolve().parent.parent
 VOICE_DIR = ROOT / "audio" / "voice"
-EPISODE_DIRS = {"c": ROOT / "episodes", "cpp": ROOT / "episodes-cpp", "python": ROOT / "episodes-python"}
+EPISODE_DIRS = {"c": ROOT / "episodes", "cpp": ROOT / "episodes-cpp", "python": ROOT / "episodes-python", "basics": ROOT / "episodes-basics"}
 
 SCENE_PAUSE_SEC = 0.7
 BUG_REVEAL_PAUSE_SEC = 1.0

@@ -1,0 +1,552 @@
+{
+  "lang": "basics",
+  "ep": 6,
+  "title": "Ask the customer",
+  "module": 7,
+  "lengthSec": 416,
+  "colours": {
+    "bg": "#BFD7FF",
+    "accent": "#FFB88A"
+  },
+  "learningGoals": [
+    "ask a question with input",
+    "turn the answer into a number",
+    "know why answers are always text"
+  ],
+  "youtube": {
+    "title": "Getting input",
+    "description": "Getting input",
+    "chapters": [
+      {
+        "t": "0:00",
+        "label": "Getting input"
+      }
+    ],
+    "tags": [
+      "programming basics"
+    ],
+    "thumbnail": {
+      "text": "ASK THE CUSTOMER",
+      "visual": "",
+      "pose": ""
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "template": "title-card",
+      "startSec": 0.0,
+      "lengthSec": 16.3,
+      "onScreen": "Ask the customer",
+      "animation": "title",
+      "sfx": [
+        "thud",
+        "claw-click"
+      ],
+      "narration": "Chapter six. The first customer walks in. It is Maria aunty. She looks at Compu. Compu looks at her. Nobody says anything. We forgot to teach him to ask.",
+      "props": {
+        "title": "Ask the customer",
+        "sticker": "CHAPTER 6",
+        "moduleLabel": null
+      }
+    },
+    {
+      "id": 2,
+      "template": "concept-slide",
+      "startSec": 15.9,
+      "lengthSec": 29.9,
+      "onScreen": "input() asks | \"Your name?\" -> Customer types | Maria -> The box | name = \"Maria\"",
+      "animation": "picture",
+      "sfx": [],
+      "narration": "The command is called input. It does three things. First, it shows a question on the screen. Then it waits. It really waits. If the customer goes home and comes back on Tuesday, Compu is still standing there. And when the customer types an answer and presses enter, input gives you that answer. You catch it in a variable. Question, wait, answer in a box.",
+      "props": {
+        "lines": [],
+        "illustration": {
+          "objects": [
+            {
+              "id": "s0",
+              "shape": "card",
+              "text": "input() asks",
+              "colour": "cream",
+              "col": 0,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t0",
+              "shape": "box",
+              "text": "\"Your name?\"",
+              "colour": "butter",
+              "col": 0,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "id": "s1",
+              "shape": "card",
+              "text": "Customer types",
+              "colour": "cream",
+              "col": 4,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t1",
+              "shape": "box",
+              "text": "Maria",
+              "colour": "butter",
+              "col": 4,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "id": "s2",
+              "shape": "card",
+              "text": "The box",
+              "colour": "cream",
+              "col": 8,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t2",
+              "shape": "box",
+              "text": "name = \"Maria\"",
+              "colour": "mint",
+              "col": 8,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.01,
+              "do": "show",
+              "target": "s0"
+            },
+            {
+              "t": 0.03,
+              "do": "show",
+              "target": "s1"
+            },
+            {
+              "t": 0.05,
+              "do": "show",
+              "target": "s2"
+            },
+            {
+              "t": 0.12,
+              "do": "show",
+              "target": "t0"
+            },
+            {
+              "t": 0.12,
+              "do": "stamp",
+              "target": "t0",
+              "sfx": "pop"
+            },
+            {
+              "t": 0.12,
+              "do": "glow",
+              "target": "s0"
+            },
+            {
+              "t": 0.348,
+              "do": "move",
+              "target": "t0",
+              "to": [
+                4,
+                1
+              ],
+              "sfx": "whoosh"
+            },
+            {
+              "t": 0.373,
+              "do": "show",
+              "target": "t1"
+            },
+            {
+              "t": 0.373,
+              "do": "stamp",
+              "target": "t1",
+              "sfx": "pop"
+            },
+            {
+              "t": 0.373,
+              "do": "glow",
+              "target": "s1"
+            },
+            {
+              "t": 0.373,
+              "do": "hide",
+              "target": "t0"
+            },
+            {
+              "t": 0.602,
+              "do": "move",
+              "target": "t1",
+              "to": [
+                8,
+                1
+              ],
+              "sfx": "whoosh"
+            },
+            {
+              "t": 0.627,
+              "do": "show",
+              "target": "t2"
+            },
+            {
+              "t": 0.627,
+              "do": "stamp",
+              "target": "t2",
+              "sfx": "ding"
+            },
+            {
+              "t": 0.627,
+              "do": "glow",
+              "target": "s2"
+            },
+            {
+              "t": 0.627,
+              "do": "hide",
+              "target": "t1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "template": "code-explain",
+      "startSec": 45.4,
+      "lengthSec": 31.4,
+      "onScreen": "Code: hello_you.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Only two lines. [HL 1] Input, and in the brackets, the question. Notice the space after the question mark. It keeps the answer from sticking to the question. Maria aunty types her name. [TRACK name=Maria] And it lands in the box called name. [HL 2] Then we use it in an f string. Welcome, Maria! Compu has said the customer's name. In business school, they charge you a lot of money to learn that.",
+      "code": {
+        "file": "hello_you.py",
+        "source": "name = input(\"Your name? \")\nprint(f\"Welcome, {name}!\")",
+        "output": "Your name? Maria\nWelcome, Maria!"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python hello_you.py",
+        "labels": {
+          "1": "Input, and in the brackets, the question.",
+          "2": "Then we use it in an f string."
+        },
+        "output": "Your name? Maria\nWelcome, Maria!"
+      }
+    },
+    {
+      "id": 4,
+      "template": "concept-slide",
+      "startSec": 76.4,
+      "lengthSec": 28.7,
+      "onScreen": "The program now changes with the person / Same code, different customer, different result / That is what makes it useful",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Something big just happened. Until now, our programs did the same thing every time. Now the same two lines work for Maria, for Rohan, and for a tourist whose name is seventeen letters long. We did not write the names. The customer brings the name, and the program uses it. This is why software is powerful. You write it once, and it works for people you will never meet.",
+      "props": {
+        "lines": [
+          "The program now changes with the person",
+          "Same code, different customer, different result",
+          "That is what makes it useful"
+        ],
+        "analogy": {
+          "title": "Think of it like this",
+          "body": "A form with blanks, not a printed letter."
+        }
+      }
+    },
+    {
+      "id": 5,
+      "template": "code-explain",
+      "startSec": 104.7,
+      "lengthSec": 37.7,
+      "onScreen": "Code: double.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Now Maria aunty orders tea. [HL 1] How many teas? She types three. [HL 2] She changes her mind, and wants double. So we multiply by two. And Compu says, thirty three. Thirty three teas! Aunty came alone! What went wrong? You saw this trick in the last chapter. Input always gives you text. Always. Even when the customer types a number. And text times two means, write it two times. Three three.",
+      "code": {
+        "file": "double.py",
+        "source": "cups = input(\"How many teas? \")\nprint(cups * 2)",
+        "output": "How many teas? 3\n33"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python double.py",
+        "labels": {
+          "1": "How many teas?",
+          "2": "She changes her mind, and wants double."
+        },
+        "output": "How many teas? 3\n33"
+      }
+    },
+    {
+      "id": 6,
+      "template": "code-explain",
+      "startSec": 142.0,
+      "lengthSec": 31.2,
+      "onScreen": "Code: double_ok.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Here is the cure. [HL 1] We catch the answer. It is the text, three. [HL 2] [TRACK cups=3] Then int turns the text into a real number. [HL 3] And now, times two is six. Correct. Six teas for one aunty is still a lot, but that is her decision. We only do the maths. Remember this rule, because it is the most common beginner bug in Python. Input gives text. If you want a number, use int.",
+      "code": {
+        "file": "double_ok.py",
+        "source": "answer = input(\"How many teas? \")\ncups = int(answer)\nprint(cups * 2)",
+        "output": "How many teas? 3\n6"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python double_ok.py",
+        "labels": {
+          "1": "We catch the answer.",
+          "2": "Then int turns the text into a real number.",
+          "3": "And now, times two is six."
+        },
+        "output": "How many teas? 3\n6"
+      }
+    },
+    {
+      "id": 7,
+      "template": "code-explain",
+      "startSec": 172.8,
+      "lengthSec": 35.9,
+      "onScreen": "Code: order.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Now a full order. [HL 1] [TRACK tea=15] The price. [HL 2] [TRACK name=Rohan] We ask for the name. This time it is Rohan. [HL 3] [TRACK cups=4] Look here. We put input inside int, in one line. Compu starts with the inside brackets. First he asks, then he converts. Four cups. [HL 4] [TRACK bill=60] The bill is sixty. [HL 5] And we print it. Rohan says that he is only five minutes away, and he will pay when he arrives. Remember Rohan. We will be waiting for him for a while.",
+      "code": {
+        "file": "order.py",
+        "source": "tea = 15\nname = input(\"Your name? \")\ncups = int(input(\"Teas? \"))\nbill = cups * tea\nprint(f\"{name}, pay Rs {bill}\")",
+        "output": "Your name? Rohan\nTeas? 4\nRohan, pay Rs 60"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python order.py",
+        "labels": {
+          "1": "The price.",
+          "2": "We ask for the name.",
+          "3": "Look here.",
+          "4": "The bill is sixty.",
+          "5": "And we print it."
+        },
+        "output": "Your name? Rohan\nTeas? 4\nRohan, pay Rs 60"
+      }
+    },
+    {
+      "id": 8,
+      "template": "concept-slide",
+      "startSec": 208.3,
+      "lengthSec": 35.9,
+      "onScreen": "Input | name and cups -> Process | cups x price -> Output | the bill",
+      "animation": "flow",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Look at the shape of that program. First the input. We ask for a name, and a number of cups. Then the process. We multiply the cups by the price. Then the output. We print the bill. Input, process, output. The same tea stall from chapter two. When you do not know how to start a program, start with these three questions. What do I need to ask? What do I need to work out? What do I need to show?",
+      "diagram": {
+        "kind": "flow",
+        "steps": [
+          {
+            "id": "f0",
+            "label": "Input",
+            "detail": "name and cups"
+          },
+          {
+            "id": "f1",
+            "label": "Process",
+            "detail": "cups x price"
+          },
+          {
+            "id": "f2",
+            "label": "Output",
+            "detail": "the bill"
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "template": "bug-of-the-day",
+      "startSec": 243.8,
+      "lengthSec": 45.3,
+      "onScreen": "Bug: cups.py",
+      "animation": "bug",
+      "sfx": [
+        "buzzer",
+        "ding"
+      ],
+      "narration": "Next customer. How many teas? He types the word, two. T, w, o. And Compu falls down. Value error. Invalid literal for int. It means, you gave me something that I cannot turn into a number. Compu can read the digit two. He cannot read the word. For now, we ask a better question, and tell people to use digits. A real program also checks the answer before it uses it. We get there soon. Lesson one of software. If there is a way to type the wrong thing, somebody will find it. Usually on opening day.",
+      "bug": {
+        "wrong": "cups = int(input(\"Teas? \"))\nprint(cups * 15)",
+        "error": "  File \"cups.py\", line 1, in <module>\nValueError: invalid literal for int() with base 10: 'two'",
+        "fixed": "cups = int(input(\"Teas, in digits? \"))\nprint(cups * 15)",
+        "why": "int() understands digits such as 2. It cannot read the word two. Ask clearly now, and check the answer when you know how."
+      },
+      "props": {
+        "wrongCode": "cups = int(input(\"Teas? \"))\nprint(cups * 15)",
+        "fixedCode": "cups = int(input(\"Teas, in digits? \"))\nprint(cups * 15)",
+        "error": "  File \"cups.py\", line 1, in <module>\nValueError: invalid literal for int() with base 10: 'two'",
+        "errorOverride": {
+          "lines": [
+            "  File \"cups.py\", line 1, in <module>",
+            "ValueError: invalid literal for int() with base 10: 'two'"
+          ]
+        },
+        "why": "int() understands digits such as 2. It cannot read the word two. Ask clearly now, and check the answer when you know how.",
+        "wrongIsCode": true,
+        "fixedIsCode": true,
+        "lang": "python",
+        "command": "python cups.py",
+        "culprit": {
+          "wrong": 1,
+          "fixed": 1
+        }
+      }
+    },
+    {
+      "id": 10,
+      "template": "code-explain",
+      "startSec": 288.7,
+      "lengthSec": 34.4,
+      "onScreen": "Code: quiz.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Quick quiz. The customer types four, and then five. What do we see at the end? [HL 1] [TRACK a=4] The first answer goes into a. [HL 2] [TRACK b=5] The second answer goes into b. [HL 3] And now a plus b. Did you say nine? Careful. Input gives text. So he glues the four and the five together. Forty five. To get nine, you need int around both inputs. That is the bug from this chapter, wearing a small moustache.",
+      "code": {
+        "file": "quiz.py",
+        "source": "a = input(\"One: \")\nb = input(\"Two: \")\nprint(a + b)",
+        "output": "One: 4\nTwo: 5\n45"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python quiz.py",
+        "labels": {
+          "1": "The first answer goes into a.",
+          "2": "The second answer goes into b.",
+          "3": "And now a plus b."
+        },
+        "output": "One: 4\nTwo: 5\n45"
+      }
+    },
+    {
+      "id": 11,
+      "template": "pun-card",
+      "startSec": 322.7,
+      "lengthSec": 7.5,
+      "onScreen": "My program asked how I was feeling. I typed \"fine\". ValueError.",
+      "animation": "joke",
+      "sfx": [
+        "rimshot"
+      ],
+      "narration": "My program asked me how I was feeling. I typed, fine. It said, value error.",
+      "props": {
+        "pun": "My program asked how I was feeling. I typed \"fine\". ValueError."
+      }
+    },
+    {
+      "id": 12,
+      "template": "challenge",
+      "startSec": 329.8,
+      "lengthSec": 30.1,
+      "onScreen": "Ask for a name and a birth year. Print the age the person turns in 2030.",
+      "animation": "challenge",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Your turn. Ask for the person's name. Ask for the year they were born. Then print how old they turn in the year two thousand and thirty. You need one input for text, one input for a number, and one subtraction. Do not forget int. Then test it on your family. Warning. Some aunties will refuse to answer the second question. That is not a bug.",
+      "props": {
+        "task": "Ask for a name and a birth year. Print the age the person turns in 2030."
+      }
+    },
+    {
+      "id": 13,
+      "template": "code-explain",
+      "startSec": 359.5,
+      "lengthSec": 28.0,
+      "onScreen": "Code: age.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Here is one way. [HL 1] [TRACK name=Asha] The name stays as text. No int needed. [HL 2] [TRACK born=2008] The year becomes a number, because we want to calculate with it. [HL 3] [TRACK age=22] Two thousand and thirty, minus the birth year. [HL 4] And print the sentence. Asha turns twenty two. If yours crashed with a type error, you probably forgot int. Everybody does. I still do.",
+      "code": {
+        "file": "age.py",
+        "source": "name = input(\"Name? \")\nborn = int(input(\"Birth year? \"))\nage = 2030 - born\nprint(f\"{name} turns {age}\")",
+        "output": "Name? Asha\nBirth year? 2008\nAsha turns 22"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python age.py",
+        "labels": {
+          "1": "The name stays as text.",
+          "2": "The year becomes a number, because we want to calculate with it.",
+          "3": "Two thousand and thirty, minus the birth year.",
+          "4": "And print the sentence."
+        },
+        "output": "Name? Asha\nBirth year? 2008\nAsha turns 22"
+      }
+    },
+    {
+      "id": 14,
+      "template": "concept-slide",
+      "startSec": 387.1,
+      "lengthSec": 28.4,
+      "onScreen": "input() asks, waits, and gives back text / int(input()) gives you a whole number / Plan it: input, process, output",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Recap. Input asks a question, and waits. The answer is always text. If you want a number, wrap it in int. And plan every program with input, process and output. Our Compu can talk, remember and listen. That is better than some people. But he still treats every customer the same. In the next chapter, he learns to make decisions.",
+      "props": {
+        "lines": [
+          "input() asks, waits, and gives back text",
+          "int(input()) gives you a whole number",
+          "Plan it: input, process, output"
+        ],
+        "analogy": {
+          "title": "Next chapter",
+          "body": "Compu learns to decide. Slowly."
+        }
+      }
+    }
+  ],
+  "bug": {
+    "wrong": "cups = int(input(\"Teas? \"))\nprint(cups * 15)",
+    "error": "  File \"cups.py\", line 1, in <module>\nValueError: invalid literal for int() with base 10: 'two'",
+    "fixed": "cups = int(input(\"Teas, in digits? \"))\nprint(cups * 15)",
+    "why": "int() understands digits such as 2. It cannot read the word two. Ask clearly now, and check the answer when you know how."
+  },
+  "pun": "My program asked how I was feeling. I typed \"fine\". ValueError.",
+  "challenge": "Ask for a name and a birth year. Print the age the person turns in 2030.",
+  "challengeAnswer": "See the scene after the challenge.",
+  "shorts": []
+}

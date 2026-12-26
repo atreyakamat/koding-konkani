@@ -38,12 +38,20 @@ const LONG_SCALE = hd ? 1 : 2;
 const LONG_W = 1920 * LONG_SCALE;
 const LONG_H = 1080 * LONG_SCALE;
 const LONG_TAG = hd ? "1080" : "4k";
-if (!["c", "cpp", "python"].includes(LANG)) {
-  console.error(`--lang must be c, cpp or python (got ${LANG})`);
+if (!["c", "cpp", "python", "basics"].includes(LANG)) {
+  console.error(`--lang must be c, cpp, python or basics (got ${LANG})`);
   process.exit(1);
 }
 const EPISODES_DIRNAME =
-  LANG === "cpp" ? "episodes-cpp" : LANG === "python" ? "episodes-python" : "episodes";
+  LANG === "cpp"
+    ? "episodes-cpp"
+    : LANG === "python"
+      ? "episodes-python"
+      : LANG === "basics"
+        ? "episodes-basics"
+        : "episodes";
+/** The basics video is one long video in chapters: it has no Shorts. */
+const SHORT_IDS: readonly string[] = LANG === "basics" ? [] : ["S1", "S2", "S3", "S4", "S5"];
 const langProps = LANG === "c" ? {} : { lang: LANG };
 
 const episodeNumbers = argv.map(Number);
@@ -65,6 +73,8 @@ if (LANG === "c") {
     console.error("check_short_visuals failed: duplicate or generic Short visuals. Not rendering.");
     process.exit(1);
   }
+} else if (LANG === "basics") {
+  // scripts/basics.mts checks the chapters (basics_build.py, check_basics.mts) before it starts this queue.
 } else {
   // Other courses: every scene must have the data it draws (no empty or black scenes). Static, takes seconds.
   try {
@@ -366,7 +376,7 @@ for (const ep of episodeNumbers) {
   const longQa = qaCheck(longOut, LONG_W, LONG_H);
   rows.push({ file: `${epId}-${LONG_TAG}.mp4`, status: longStatus, ...longQa });
 
-  for (const shortId of ["S1", "S2", "S3", "S4", "S5"]) {
+  for (const shortId of SHORT_IDS) {
     const shortPropsFile = join(outDir, `.props-short-${shortId}.json`);
     writeFileSync(
       shortPropsFile,

@@ -1,0 +1,586 @@
+{
+  "lang": "basics",
+  "ep": 14,
+  "title": "Think like a programmer",
+  "module": 10,
+  "lengthSec": 429,
+  "colours": {
+    "bg": "#B8F2D0",
+    "accent": "#FF6F59"
+  },
+  "learningGoals": [
+    "break a big problem into small ones",
+    "write a plan before code",
+    "follow an algorithm by hand"
+  ],
+  "youtube": {
+    "title": "Solving problems step by step",
+    "description": "Solving problems step by step",
+    "chapters": [
+      {
+        "t": "0:00",
+        "label": "Solving problems step by step"
+      }
+    ],
+    "tags": [
+      "programming basics"
+    ],
+    "thumbnail": {
+      "text": "THINK LIKE A PROGRAMMER",
+      "visual": "",
+      "pose": ""
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "template": "title-card",
+      "startSec": 0.0,
+      "lengthSec": 11.9,
+      "onScreen": "Think like a programmer",
+      "animation": "title",
+      "sfx": [
+        "thud",
+        "claw-click"
+      ],
+      "narration": "Chapter fourteen. You know the tools now. A hammer, a saw, some nails. But how do you build a chair, without building it upside down?",
+      "props": {
+        "title": "Think like a programmer",
+        "sticker": "CHAPTER 14",
+        "moduleLabel": null
+      }
+    },
+    {
+      "id": 2,
+      "template": "concept-slide",
+      "startSec": 11.5,
+      "lengthSec": 40.6,
+      "onScreen": "Question | What goes in? What comes out? -> Break it up | Make small jobs -> Plan | Write steps in plain words -> Code | One small job at a time",
+      "animation": "flow",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Beginners open the editor, and start to type. Then they stare at the screen, and the screen stares back. Programmers do something else first. They think. Step one. Understand the problem. What goes in, and what comes out? Step two. Break it into small jobs. Step three. Write a plan, in normal words. Only then, step four, write code. One small job at a time, and test each one. The typing is the last part. It is also the smallest part.",
+      "diagram": {
+        "kind": "flow",
+        "steps": [
+          {
+            "id": "f0",
+            "label": "Question",
+            "detail": "What goes in? What comes out?"
+          },
+          {
+            "id": "f1",
+            "label": "Break it up",
+            "detail": "Make small jobs"
+          },
+          {
+            "id": "f2",
+            "label": "Plan",
+            "detail": "Write steps in plain words"
+          },
+          {
+            "id": "f3",
+            "label": "Code",
+            "detail": "One small job at a time"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "template": "concept-slide",
+      "startSec": 51.7,
+      "lengthSec": 40.1,
+      "onScreen": "\"Organise a wedding\": impossible / \"Book the hall\": one phone call / Big problems are only many small ones",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "If somebody tells you, organise a wedding, you want to run away. But look closer. Book the hall. Make a guest list. Find a cook. Keep two uncles away from each other. Each one is a job that you can do. A program is the same. Build a game, is scary. Show the board, is fine. Ask for a move, is fine. Check who won, is fine. So when you are stuck, the problem is usually too big. Cut it in half. Still too big? Cut it again.",
+      "props": {
+        "lines": [
+          "\"Organise a wedding\": impossible",
+          "\"Book the hall\": one phone call",
+          "Big problems are only many small ones"
+        ],
+        "analogy": {
+          "title": "Think of it like this",
+          "body": "You do not eat a whole jackfruit in one bite."
+        }
+      }
+    },
+    {
+      "id": 4,
+      "template": "concept-slide",
+      "startSec": 91.4,
+      "lengthSec": 39.4,
+      "onScreen": "Set the biggest to the first bill / Look at each bill / If it is bigger, remember it / At the end, say the biggest",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Let us try it. Xecxec wants to know the biggest bill of the day. How would you do it with a pile of paper? You take the first bill, and say, this is the biggest so far. Then you look at the next one. Is it bigger? Then that one is the biggest so far. You go through the whole pile. At the end, the one in your hand is the winner. That is a plan. A clear list of steps that solves a problem has a famous name. An algorithm. It is a big word for a recipe that works.",
+      "props": {
+        "lines": [
+          "Set the biggest to the first bill",
+          "Look at each bill",
+          "If it is bigger, remember it",
+          "At the end, say the biggest"
+        ],
+        "analogy": null
+      }
+    },
+    {
+      "id": 5,
+      "template": "code-explain",
+      "startSec": 130.4,
+      "lengthSec": 34.7,
+      "onScreen": "Code: biggest.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Now the plan becomes code, almost word for word. [HL 1] The pile of bills. [HL 2] [TRACK biggest=60] The first one is the biggest so far. [HL 3] [TRACK b=60] Look at each bill. [HL 4] Is it bigger than the biggest? [HL 5] If yes, remember it. [TRACK b=95] [TRACK biggest=95] Ninety five is bigger, so we keep it. [TRACK b=40] Forty is not. [TRACK b=120] [TRACK biggest=120] One hundred and twenty is. [TRACK b=75] Seventy five is not. [HL 6] The answer is one hundred and twenty. See how easy the code was? The thinking was already done.",
+      "code": {
+        "file": "biggest.py",
+        "source": "bills = [60, 95, 40, 120, 75]\nbiggest = bills[0]\nfor b in bills:\n    if b > biggest:\n        biggest = b\nprint(\"Biggest: Rs\", biggest)",
+        "output": "Biggest: Rs 120"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python biggest.py",
+        "labels": {
+          "1": "The pile of bills.",
+          "2": "The first one is the biggest so far.",
+          "3": "Look at each bill.",
+          "4": "Is it bigger than the biggest?",
+          "5": "If yes, remember it.",
+          "6": "The answer is one hundred and twenty."
+        },
+        "output": "Biggest: Rs 120"
+      }
+    },
+    {
+      "id": 6,
+      "template": "algorithm-bars",
+      "startSec": 164.7,
+      "lengthSec": 39.2,
+      "onScreen": "Bars",
+      "animation": "bars",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Here is the same search in pictures. The yellow bar is the bill in our hand. First sixty, and it is the biggest so far, because it is the only one so far. Then ninety five, a new winner. Then forty. No. Then one hundred and twenty. A new winner. Then seventy five. No. And the green bar is the answer. Your eyes found it at once. But your eyes looked at five bars. Compu's way also works for five million, and he does not need glasses.",
+      "trace": [
+        {
+          "step": 1,
+          "array": [
+            60,
+            95,
+            40,
+            120,
+            75
+          ],
+          "compare": [
+            0,
+            0
+          ]
+        },
+        {
+          "step": 2,
+          "array": [
+            60,
+            95,
+            40,
+            120,
+            75
+          ],
+          "compare": [
+            1,
+            1
+          ]
+        },
+        {
+          "step": 3,
+          "array": [
+            60,
+            95,
+            40,
+            120,
+            75
+          ],
+          "compare": [
+            2,
+            2
+          ]
+        },
+        {
+          "step": 4,
+          "array": [
+            60,
+            95,
+            40,
+            120,
+            75
+          ],
+          "compare": [
+            3,
+            3
+          ]
+        },
+        {
+          "step": 5,
+          "array": [
+            60,
+            95,
+            40,
+            120,
+            75
+          ],
+          "compare": [
+            4,
+            4
+          ]
+        },
+        {
+          "step": 6,
+          "array": [
+            60,
+            95,
+            40,
+            120,
+            75
+          ],
+          "sorted": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "template": "algorithm-bars",
+      "startSec": 203.5,
+      "lengthSec": 43.7,
+      "onScreen": "Bars",
+      "animation": "bars",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Now a second algorithm. Putting things in order. Imagine children lining up by height, in a school that has only one rule. Look at your neighbour. If the taller one is on the left, swap places. Then the next pair does the same. After one round, the tallest child is at the end. Then we start again from the left. After enough rounds, nobody needs to swap. The line is sorted. This is called bubble sort, because the big values slowly rise to the end, like bubbles. It is not the fastest way. But you can explain it to a child.",
+      "trace": [
+        {
+          "step": 1,
+          "array": [
+            40,
+            15,
+            30,
+            20
+          ],
+          "compare": [
+            0,
+            1
+          ]
+        },
+        {
+          "step": 2,
+          "array": [
+            15,
+            40,
+            30,
+            20
+          ],
+          "swap": [
+            0,
+            1
+          ]
+        },
+        {
+          "step": 3,
+          "array": [
+            15,
+            40,
+            30,
+            20
+          ],
+          "compare": [
+            1,
+            2
+          ]
+        },
+        {
+          "step": 4,
+          "array": [
+            15,
+            30,
+            40,
+            20
+          ],
+          "swap": [
+            1,
+            2
+          ]
+        },
+        {
+          "step": 5,
+          "array": [
+            15,
+            30,
+            40,
+            20
+          ],
+          "compare": [
+            2,
+            3
+          ]
+        },
+        {
+          "step": 6,
+          "array": [
+            15,
+            30,
+            20,
+            40
+          ],
+          "swap": [
+            2,
+            3
+          ],
+          "sorted": [
+            3
+          ]
+        },
+        {
+          "step": 7,
+          "array": [
+            15,
+            30,
+            20,
+            40
+          ],
+          "compare": [
+            0,
+            1
+          ],
+          "sorted": [
+            3
+          ]
+        },
+        {
+          "step": 8,
+          "array": [
+            15,
+            30,
+            20,
+            40
+          ],
+          "compare": [
+            1,
+            2
+          ],
+          "sorted": [
+            3
+          ]
+        },
+        {
+          "step": 9,
+          "array": [
+            15,
+            20,
+            30,
+            40
+          ],
+          "swap": [
+            1,
+            2
+          ],
+          "sorted": [
+            2,
+            3
+          ]
+        },
+        {
+          "step": 10,
+          "array": [
+            15,
+            20,
+            30,
+            40
+          ],
+          "compare": [
+            0,
+            1
+          ],
+          "sorted": [
+            2,
+            3
+          ]
+        },
+        {
+          "step": 11,
+          "array": [
+            15,
+            20,
+            30,
+            40
+          ],
+          "sorted": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "template": "concept-slide",
+      "startSec": 246.8,
+      "lengthSec": 40.0,
+      "onScreen": "Table: Way, Guesses for 1 to 100",
+      "animation": "table",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Here is why the way matters. Remember our guessing game? Somebody thinks of a number from one to one hundred. You can guess one, two, three, and so on. If the number is one hundred, you need one hundred guesses, and a new friend. Or, you start in the middle. Fifty. Higher, or lower? Half of the numbers are gone, with one question. Then the middle again. This way you need at most seven guesses. Same problem, same computer. A better idea beats a faster machine.",
+      "diagram": {
+        "kind": "table",
+        "headers": [
+          "Way",
+          "Guesses for 1 to 100"
+        ],
+        "rows": [
+          [
+            "One by one: 1, 2, 3...",
+            "up to 100"
+          ],
+          [
+            "Always the middle: 50, 25...",
+            "up to 7"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "template": "concept-slide",
+      "startSec": 286.4,
+      "lengthSec": 40.2,
+      "onScreen": "Ask name and order: input / Look up each price: dictionary / Add them: loop and total / Show the bill: print",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Let us plan our final project in the same way. The Crab Shack needs a billing program. What goes in? A name, and an order. What comes out? A neat bill. Now cut it into small jobs. Show the menu. Take the order. Add up the bill. Print it. Look at the list. You have already done every one of these jobs, in an earlier chapter. The big project is only small things in the right order. Honestly, that is also how adults do everything.",
+      "props": {
+        "lines": [
+          "Ask name and order: input",
+          "Look up each price: dictionary",
+          "Add them: loop and total",
+          "Show the bill: print"
+        ],
+        "analogy": {
+          "title": "Our big project",
+          "body": "The Crab Shack bill"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "template": "pun-card",
+      "startSec": 326.2,
+      "lengthSec": 7.9,
+      "onScreen": "A programmer's plan for the weekend: 1. Sleep. 2. Go to step 1.",
+      "animation": "joke",
+      "sfx": [
+        "rimshot"
+      ],
+      "narration": "A programmer has a plan for the weekend. Step one, sleep. Step two, go to step one.",
+      "props": {
+        "pun": "A programmer's plan for the weekend: 1. Sleep. 2. Go to step 1."
+      }
+    },
+    {
+      "id": 11,
+      "template": "challenge",
+      "startSec": 333.7,
+      "lengthSec": 28.6,
+      "onScreen": "Plan first, then code: count how many bills in the list are 50 rupees or more.",
+      "animation": "challenge",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Your challenge. Use the same list of bills. How many of them are fifty rupees or more? But first, take a paper. Write the plan in normal words, three or four lines. Only then, open the editor. You need a counter, a loop, and an if. I know that you want to skip the paper. Everybody does. Then they come back for the paper.",
+      "props": {
+        "task": "Plan first, then code: count how many bills in the list are 50 rupees or more."
+      }
+    },
+    {
+      "id": 12,
+      "template": "code-explain",
+      "startSec": 361.9,
+      "lengthSec": 40.0,
+      "onScreen": "Code: count_big.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "My plan was this. Start a counter at zero. Look at each bill. If it is fifty or more, add one. At the end, show the counter. [HL 1] The bills. [HL 2] [TRACK count=0] The counter at zero. [HL 3] Each bill. [HL 4] Is it fifty or more? [HL 5] [TRACK count=4] Then add one. [HL 6] Four big bills. Compare this with the program for the biggest bill. They have the same shape. Start value, loop, question, change. Programmers do not know a million programs. They know about twenty shapes.",
+      "code": {
+        "file": "count_big.py",
+        "source": "bills = [60, 95, 40, 120, 75]\ncount = 0\nfor b in bills:\n    if b >= 50:\n        count = count + 1\nprint(\"Big bills:\", count)",
+        "output": "Big bills: 4"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python count_big.py",
+        "labels": {
+          "1": "The bills.",
+          "2": "The counter at zero.",
+          "3": "Each bill.",
+          "4": "Is it fifty or more?",
+          "5": "Then add one.",
+          "6": "Four big bills."
+        },
+        "output": "Big bills: 4"
+      }
+    },
+    {
+      "id": 13,
+      "template": "concept-slide",
+      "startSec": 401.5,
+      "lengthSec": 27.9,
+      "onScreen": "Understand, break up, plan, then code / An algorithm is a recipe that works / A better idea beats a faster computer",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Recap. Understand the problem, break it up, make a plan, and then code. An algorithm is a recipe that works. And a better idea beats a faster computer. Now, you followed every step, your plan is perfect, and the program still does not work. Good. This is normal. Put on your detective hat. In the next chapter, we hunt bugs.",
+      "props": {
+        "lines": [
+          "Understand, break up, plan, then code",
+          "An algorithm is a recipe that works",
+          "A better idea beats a faster computer"
+        ],
+        "analogy": {
+          "title": "Next chapter",
+          "body": "It does not work. Now what?"
+        }
+      }
+    }
+  ],
+  "bug": {
+    "wrong": "No bug in this chapter.",
+    "error": "No bug in this chapter.",
+    "fixed": "No bug in this chapter.",
+    "why": "No bug in this chapter."
+  },
+  "pun": "A programmer's plan for the weekend: 1. Sleep. 2. Go to step 1.",
+  "challenge": "Plan first, then code: count how many bills in the list are 50 rupees or more.",
+  "challengeAnswer": "See the scene after the challenge.",
+  "shorts": []
+}

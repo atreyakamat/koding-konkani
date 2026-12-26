@@ -1,0 +1,551 @@
+{
+  "lang": "basics",
+  "ep": 16,
+  "title": "Build the Crab Shack",
+  "module": 0,
+  "lengthSec": 506,
+  "colours": {
+    "bg": "#FFD8BE",
+    "accent": "#FF6F59"
+  },
+  "learningGoals": [
+    "put everything together",
+    "build a program in small parts",
+    "test it like a real customer"
+  ],
+  "youtube": {
+    "title": "Project: a real billing program",
+    "description": "Project: a real billing program",
+    "chapters": [
+      {
+        "t": "0:00",
+        "label": "Project: a real billing program"
+      }
+    ],
+    "tags": [
+      "programming basics"
+    ],
+    "thumbnail": {
+      "text": "BUILD THE CRAB SHACK",
+      "visual": "",
+      "pose": ""
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "template": "title-card",
+      "startSec": 0.0,
+      "lengthSec": 14.1,
+      "onScreen": "Build the Crab Shack",
+      "animation": "title",
+      "sfx": [
+        "thud",
+        "claw-click"
+      ],
+      "narration": "Chapter sixteen. This is it. The Crab Shack opens in one hour. There is a line outside. And Compu needs a real program. Your program.",
+      "props": {
+        "title": "Build the Crab Shack",
+        "sticker": "CHAPTER 16",
+        "moduleLabel": null
+      }
+    },
+    {
+      "id": 2,
+      "template": "concept-slide",
+      "startSec": 13.7,
+      "lengthSec": 33.8,
+      "onScreen": "Menu | show_menu() prints it -> Order | take_order() fills a list -> Total | add_bill() adds the prices -> Bill | print_bill() shows it",
+      "animation": "flow",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "This is our plan. Four jobs, and one function for each job. Show the menu. Take the order. Add up the bill. Print the bill. We build one, we test it, and then we build the next. Please type along with me. This is the best part of the whole video, and it only works with your own fingers. Open a new file, and call it crab shack dot py. Pause whenever you need to. The crab waits.",
+      "diagram": {
+        "kind": "flow",
+        "steps": [
+          {
+            "id": "f0",
+            "label": "Menu",
+            "detail": "show_menu() prints it"
+          },
+          {
+            "id": "f1",
+            "label": "Order",
+            "detail": "take_order() fills a list"
+          },
+          {
+            "id": "f2",
+            "label": "Total",
+            "detail": "add_bill() adds the prices"
+          },
+          {
+            "id": "f3",
+            "label": "Bill",
+            "detail": "print_bill() shows it"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "template": "code-explain",
+      "startSec": 47.1,
+      "lengthSec": 37.2,
+      "onScreen": "Code: crab_shack.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "We start with the data. [HL 1] The menu is a dictionary. We write one item on each line. It is easier to read, and Python does not mind. [HL 2] Tea, fifteen. [HL 3] Samosa, twenty. [HL 4] Bhaji-pao, forty. In the code I write only pao, because hungry people type short words. [HL 5] And soda, thirty. [HL 6] Then we close the curly bracket. Every price in the whole program lives here, in one place. When milk gets expensive again, we change one number, and go back to sleep.",
+      "code": {
+        "file": "crab_shack.py",
+        "source": "menu = {\n    \"tea\": 15,\n    \"samosa\": 20,\n    \"pao\": 40,\n    \"soda\": 30,\n}"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python crab_shack.py",
+        "labels": {
+          "1": "The menu is a dictionary.",
+          "2": "Tea, fifteen.",
+          "3": "Samosa, twenty.",
+          "4": "Bhaji-pao, forty.",
+          "5": "And soda, thirty.",
+          "6": "Then we close the curly bracket."
+        }
+      }
+    },
+    {
+      "id": 4,
+      "template": "code-explain",
+      "startSec": 83.9,
+      "lengthSec": 41.4,
+      "onScreen": "Code: crab_shack.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Job one. Show the menu. [HL 1] We define a function called show menu. It needs no values, so the brackets are empty. [HL 2] It prints a heading. [HL 3] Then it walks through the menu. The loop gives us each key. [HL 4] And we print the name, and the price. You wrote this in chapter twelve. Now it has a name, and lives inside a function. To test it, write show menu, with brackets, at the bottom, and run the file. Do you see four items? Good. Never build the second floor before you check the first.",
+      "code": {
+        "file": "crab_shack.py",
+        "source": "def show_menu():\n    print(\"--- CRAB SHACK ---\")\n    for item in menu:\n        print(item, menu[item])"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python crab_shack.py",
+        "labels": {
+          "1": "We define a function called show menu.",
+          "2": "It prints a heading.",
+          "3": "Then it walks through the menu.",
+          "4": "And we print the name, and the price."
+        }
+      }
+    },
+    {
+      "id": 5,
+      "template": "code-explain",
+      "startSec": 124.9,
+      "lengthSec": 39.4,
+      "onScreen": "Code: crab_shack.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Job two. The biggest one. Breathe. [HL 1] Take order. [HL 2] We start with an empty list. Two square brackets, and nothing inside. [HL 3] We ask for the first item, and make the letters small. [HL 4] While the customer does not say done, we continue. [HL 5] Is the item in the menu? [HL 6] Then we append it to the order. [HL 7] Otherwise, [HL 8] we say that it is not on the menu. [HL 9] And we ask for the next one. This line is the change that lets the loop end. [HL 10] At the end, we return the full list.",
+      "code": {
+        "file": "crab_shack.py",
+        "source": "def take_order():\n    order = []\n    item = input(\"Item? \").lower()\n    while item != \"done\":\n        if item in menu:\n            order.append(item)\n        else:\n            print(\"Not on menu.\")\n        item = input(\"> \").lower()\n    return order"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python crab_shack.py",
+        "labels": {
+          "1": "Take order.",
+          "2": "We start with an empty list.",
+          "3": "We ask for the first item, and make the letters small.",
+          "4": "While the customer does not say done, we continue.",
+          "5": "Is the item in the menu?",
+          "6": "Then we append it to the order.",
+          "7": "Otherwise,",
+          "8": "we say that it is not on the menu.",
+          "9": "And we ask for the next one.",
+          "10": "At the end, we return the full list."
+        }
+      }
+    },
+    {
+      "id": 6,
+      "template": "memory-boxes",
+      "startSec": 163.9,
+      "lengthSec": 39.8,
+      "onScreen": "Rohan types: tea / Rohan types: pizza. Not on the menu, nothing changes / Rohan types: samosa / Rohan types: pao, and pao again",
+      "animation": "boxes",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Let us watch the list while somebody orders. And look who it is. Rohan! He is really here! He was five minutes away for two hours. He types, tea. The list has one item. He types, pizza. Rohan, this is a tea stall. Compu says, not on the menu, and the list stays the same. Then samosa. Then pao. Then pao again, because he had a long journey. All of eight hundred metres. Then he types done, and the function returns four items.",
+      "memory": {
+        "frames": [
+          {
+            "label": "Rohan types: tea",
+            "groups": [
+              {
+                "cells": [
+                  {
+                    "value": "tea",
+                    "index": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Rohan types: pizza. Not on the menu, nothing changes",
+            "groups": [
+              {
+                "cells": [
+                  {
+                    "value": "tea",
+                    "index": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Rohan types: samosa",
+            "groups": [
+              {
+                "cells": [
+                  {
+                    "value": "tea",
+                    "index": 0
+                  },
+                  {
+                    "value": "samosa",
+                    "index": 1,
+                    "mark": "hl"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Rohan types: pao, and pao again",
+            "groups": [
+              {
+                "cells": [
+                  {
+                    "value": "tea",
+                    "index": 0
+                  },
+                  {
+                    "value": "samosa",
+                    "index": 1
+                  },
+                  {
+                    "value": "pao",
+                    "index": 2,
+                    "mark": "hl"
+                  },
+                  {
+                    "value": "pao",
+                    "index": 3,
+                    "mark": "hl"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "template": "code-explain",
+      "startSec": 203.3,
+      "lengthSec": 38.5,
+      "onScreen": "Code: crab_shack.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Job three. Add the bill. After the last one, this is a holiday. [HL 1] The function gets the order. [HL 2] The total starts at zero. [HL 3] For each item in the order, [HL 4] we look up the price, and add it. [HL 5] And we return the total. You have seen this shape at least four times now. Start, loop, add. For Rohan that is fifteen, plus twenty, plus forty, plus forty. One hundred and fifteen rupees. Do it in your head too. A detective always knows the expected answer.",
+      "code": {
+        "file": "crab_shack.py",
+        "source": "def add_bill(order):\n    total = 0\n    for item in order:\n        total = total + menu[item]\n    return total"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python crab_shack.py",
+        "labels": {
+          "1": "The function gets the order.",
+          "2": "The total starts at zero.",
+          "3": "For each item in the order,",
+          "4": "we look up the price, and add it.",
+          "5": "And we return the total."
+        }
+      }
+    },
+    {
+      "id": 8,
+      "template": "code-explain",
+      "startSec": 241.4,
+      "lengthSec": 37.2,
+      "onScreen": "Code: crab_shack.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Job four. Print the bill. [HL 1] This function takes three values. The name, the order, and the total. [HL 2] A heading, with the customer's name. [HL 3] Then each item, [HL 4] with its price, so that nobody can argue. And now a little business idea from Xecxec. [HL 5] If the total is one hundred or more, [HL 6] we take off ten rupees. [HL 7] And we tell the customer about it, loudly. A discount that nobody notices is just a loss. [HL 8] And at the end, please pay. In capital letters.",
+      "code": {
+        "file": "crab_shack.py",
+        "source": "def print_bill(name, order, total):\n    print(\"--- BILL:\", name, \"---\")\n    for item in order:\n        print(item, menu[item])\n    if total >= 100:\n        total = total - 10\n        print(\"Discount Rs 10\")\n    print(\"PLEASE PAY Rs\", total)"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python crab_shack.py",
+        "labels": {
+          "1": "This function takes three values.",
+          "2": "A heading, with the customer's name.",
+          "3": "Then each item,",
+          "4": "with its price, so that nobody can argue.",
+          "5": "If the total is one hundred or more,",
+          "6": "we take off ten rupees.",
+          "7": "And we tell the customer about it, loudly.",
+          "8": "And at the end, please pay."
+        }
+      }
+    },
+    {
+      "id": 9,
+      "template": "code-explain",
+      "startSec": 278.2,
+      "lengthSec": 40.3,
+      "onScreen": "Code: crab_shack.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "And now the main part. The conductor of the orchestra. [HL 1] Show the menu. [HL 2] Ask for the name. [HL 3] Take the order, and keep the list. [HL 4] Add the bill, and keep the total. [HL 5] Print the bill. [HL 6] And say thank you. Read those six lines again. They are almost English. Somebody who has never coded can understand them. That is what good functions do. All the difficult steps are in the back room, and the front desk is calm. Now, deep breath. Press run.",
+      "code": {
+        "file": "crab_shack.py",
+        "source": "show_menu()\nname = input(\"Your name? \")\norder = take_order()\ntotal = add_bill(order)\nprint_bill(name, order, total)\nprint(\"Thank you! Come again.\")"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python crab_shack.py",
+        "labels": {
+          "1": "Show the menu.",
+          "2": "Ask for the name.",
+          "3": "Take the order, and keep the list.",
+          "4": "Add the bill, and keep the total.",
+          "5": "Print the bill.",
+          "6": "And say thank you."
+        }
+      }
+    },
+    {
+      "id": 10,
+      "template": "terminal",
+      "startSec": 318.1,
+      "lengthSec": 38.2,
+      "onScreen": "Terminal",
+      "animation": "terminal",
+      "sfx": [
+        "key-tick",
+        "ding"
+      ],
+      "narration": "It is alive! The menu appears. Tea, samosa, pao, soda. It asks for a name. Rohan. It asks for an item. Tea. The next one? Pizza. Not on the menu. Compu says it calmly, without rolling his eyes. That is one advantage of a computer. And look at what is happening here. Output, input, a loop, a decision, a dictionary and a list. Everything from the last two hours, working together, in one small window.",
+      "props": {
+        "lines": [
+          {
+            "text": "python crab_shack.py",
+            "kind": "input"
+          },
+          {
+            "text": "--- CRAB SHACK ---",
+            "kind": "output"
+          },
+          {
+            "text": "tea 15",
+            "kind": "output"
+          },
+          {
+            "text": "samosa 20",
+            "kind": "output"
+          },
+          {
+            "text": "pao 40",
+            "kind": "output"
+          },
+          {
+            "text": "soda 30",
+            "kind": "output"
+          },
+          {
+            "text": "Your name? Rohan",
+            "kind": "output"
+          },
+          {
+            "text": "Item? tea",
+            "kind": "output"
+          },
+          {
+            "text": "> pizza",
+            "kind": "output"
+          },
+          {
+            "text": "Not on menu.",
+            "kind": "output"
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "template": "terminal",
+      "startSec": 355.9,
+      "lengthSec": 32.8,
+      "onScreen": "Terminal",
+      "animation": "terminal",
+      "sfx": [
+        "key-tick",
+        "ding"
+      ],
+      "narration": "Rohan types done, and here comes the bill. Four items, with their prices. One hundred and fifteen, minus ten rupees discount. Please pay, one hundred and five. We expected one hundred and five. We got one hundred and five. Xecxec is dancing sideways. It is the only way that a crab can dance. Rohan says that he forgot his wallet, but he can bring the money. He only needs five minutes.",
+      "props": {
+        "lines": [
+          {
+            "text": "> done",
+            "kind": "output"
+          },
+          {
+            "text": "--- BILL: Rohan ---",
+            "kind": "output"
+          },
+          {
+            "text": "tea 15",
+            "kind": "output"
+          },
+          {
+            "text": "samosa 20",
+            "kind": "output"
+          },
+          {
+            "text": "pao 40",
+            "kind": "output"
+          },
+          {
+            "text": "pao 40",
+            "kind": "output"
+          },
+          {
+            "text": "Discount Rs 10",
+            "kind": "output"
+          },
+          {
+            "text": "PLEASE PAY Rs 105",
+            "kind": "output"
+          },
+          {
+            "text": "Thank you! Come again.",
+            "kind": "output"
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "template": "concept-slide",
+      "startSec": 388.3,
+      "lengthSec": 41.6,
+      "onScreen": "Order nothing: type done at once / Type TEA in capitals, and \" tea\" with a space / Order exactly 100 rupees",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Now we test it. Be a villain. What happens if somebody types done at once? The list is empty, and the bill is zero. No crash. Good. What if they shout tea in capitals? Lower takes care of that. What about a space before the word? Then it is not on the menu. There is a helper called strip that cuts the spaces off. Try to add it. And test exactly one hundred rupees. Is there a discount? There should be. Remember, bugs live on the edge.",
+      "props": {
+        "lines": [
+          "Order nothing: type done at once",
+          "Type TEA in capitals, and \" tea\" with a space",
+          "Order exactly 100 rupees"
+        ],
+        "analogy": {
+          "title": "Test like a villain",
+          "body": "Try to break it before a customer does."
+        }
+      }
+    },
+    {
+      "id": 13,
+      "template": "pun-card",
+      "startSec": 429.5,
+      "lengthSec": 5.5,
+      "onScreen": "The program was perfect. Then we let a customer use it.",
+      "animation": "joke",
+      "sfx": [
+        "rimshot"
+      ],
+      "narration": "The program was perfect. Then we let a customer use it.",
+      "props": {
+        "pun": "The program was perfect. Then we let a customer use it."
+      }
+    },
+    {
+      "id": 14,
+      "template": "challenge",
+      "startSec": 434.6,
+      "lengthSec": 38.2,
+      "onScreen": "Make it yours. Add: a new item, a quantity for each item, or a tip for the crab.",
+      "animation": "challenge",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Your last big challenge. Make this program your own. Pick one idea. Add two new items to the menu. That is easy. Ask for a quantity, so nobody has to type pao four times. That is medium. Or make it serve one customer after another, and show the total of the whole day at the end. That is hard, and you can do it. It only needs one more loop around the main part. Pause here. Take a day, or a week. This is where you become a programmer.",
+      "props": {
+        "task": "Make it yours. Add: a new item, a quantity for each item, or a tip for the crab."
+      }
+    },
+    {
+      "id": 15,
+      "template": "concept-slide",
+      "startSec": 472.4,
+      "lengthSec": 33.6,
+      "onScreen": "About 40 lines, and you understand each one / Data on top, then functions, then the main part / Small parts, tested one by one",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Look at what you made. About forty lines of code, and you understand every one. Data on top, then the functions, and then the main part. Many real programs have the same shape. They just have more tea. Two hours ago, Compu poured water on the table, because you did not say glass. Now he runs a restaurant. He did not get smarter. He is exactly the same machine. You got better at telling him what to do.",
+      "props": {
+        "lines": [
+          "About 40 lines, and you understand each one",
+          "Data on top, then functions, then the main part",
+          "Small parts, tested one by one"
+        ],
+        "analogy": {
+          "title": "Keep the file",
+          "body": "It is your first real project."
+        }
+      }
+    }
+  ],
+  "bug": {
+    "wrong": "No bug in this chapter.",
+    "error": "No bug in this chapter.",
+    "fixed": "No bug in this chapter.",
+    "why": "No bug in this chapter."
+  },
+  "pun": "The program was perfect. Then we let a customer use it.",
+  "challenge": "Make it yours. Add: a new item, a quantity for each item, or a tip for the crab.",
+  "challengeAnswer": "See the scene after the challenge.",
+  "shorts": []
+}

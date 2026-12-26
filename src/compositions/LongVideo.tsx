@@ -201,9 +201,12 @@ export const LongVideo: React.FC<LongVideoProps> = ({ episode, sceneTimings }) =
         </Sequence>
       ) : null}
 
-      <Sequence durationInFrames={90} layout="none">
-        <SpeedTip />
-      </Sequence>
+      {/* The chapters of the basics video are joined into one: the tip belongs to its first chapter only. */}
+      {episode.lang === "basics" && episode.ep > 1 ? null : (
+        <Sequence durationInFrames={90} layout="none">
+          <SpeedTip />
+        </Sequence>
+      )}
 
       <LongVideoCaptions epId={epId} sceneTimings={sceneTimings} />
     </AbsoluteFill>

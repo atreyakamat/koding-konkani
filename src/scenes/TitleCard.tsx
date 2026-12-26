@@ -12,10 +12,12 @@ export type TitleCardProps = BaseSceneProps & {
   ep: number;
   title: string;
   moduleLabel?: string;
+  /** Text on the sticker instead of "EP nn" (the basics video shows "CHAPTER n"). */
+  sticker?: string;
 };
 
 /** Title card: EP sticker, huge outlined title that slams in, underline wipe, Xecxec scuttles in. */
-export const TitleCard: React.FC<TitleCardProps> = ({ ep, title, moduleLabel, colours }) => {
+export const TitleCard: React.FC<TitleCardProps> = ({ ep, title, moduleLabel, sticker, colours }) => {
   const frame = useCurrentFrame();
   const { size: titleSize } = fitTitle(title);
   const titleScale = interpolate(enterProgress(frame, 0, 12), [0, 1], [1.2, 1]);
@@ -43,7 +45,7 @@ export const TitleCard: React.FC<TitleCardProps> = ({ ep, title, moduleLabel, co
         }}
       >
         <div style={{ position: "absolute", top: 96, left: 96, display: "flex", gap: 20 }}>
-          <Sticker text={`EP ${String(ep).padStart(2, "0")}`} background={palette.butter} />
+          <Sticker text={sticker ?? `EP ${String(ep).padStart(2, "0")}`} background={palette.butter} />
           {moduleLabel ? <Chip text={moduleLabel} background={palette.white} /> : null}
         </div>
 

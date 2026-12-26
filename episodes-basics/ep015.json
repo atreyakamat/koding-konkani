@@ -1,0 +1,394 @@
+{
+  "lang": "basics",
+  "ep": 15,
+  "title": "The bug detective",
+  "module": 4,
+  "lengthSec": 434,
+  "colours": {
+    "bg": "#FFE58A",
+    "accent": "#1E2A4A"
+  },
+  "learningGoals": [
+    "know the three kinds of bugs",
+    "read an error message",
+    "use print to find a wrong value",
+    "ask for help well"
+  ],
+  "youtube": {
+    "title": "Finding and fixing mistakes",
+    "description": "Finding and fixing mistakes",
+    "chapters": [
+      {
+        "t": "0:00",
+        "label": "Finding and fixing mistakes"
+      }
+    ],
+    "tags": [
+      "programming basics"
+    ],
+    "thumbnail": {
+      "text": "THE BUG DETECTIVE",
+      "visual": "",
+      "pose": ""
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "template": "title-card",
+      "startSec": 0.0,
+      "lengthSec": 12.5,
+      "onScreen": "The bug detective",
+      "animation": "title",
+      "sfx": [
+        "thud",
+        "claw-click"
+      ],
+      "narration": "Chapter fifteen. It is late at night. Rain is falling. Somewhere in this code, there is a bug. And it was you who put it there.",
+      "props": {
+        "title": "The bug detective",
+        "sticker": "CHAPTER 15",
+        "moduleLabel": null
+      }
+    },
+    {
+      "id": 2,
+      "template": "concept-slide",
+      "startSec": 12.1,
+      "lengthSec": 39.4,
+      "onScreen": "Table: Kind, What you see, Example",
+      "animation": "table",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "There are three kinds of bugs. The first kind is grammar. A quote or a bracket is missing, and the program does not even start. Easy to find. The second kind is a crash. The program runs, and then falls on its face. It leaves a message, so we know where it fell. The third kind is logic. The program runs, it smiles, and it gives you the wrong answer. No message, and no shame. This is the dangerous one. It is like the friend who confidently sends you down the wrong road.",
+      "diagram": {
+        "kind": "table",
+        "headers": [
+          "Kind",
+          "What you see",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Grammar",
+            "Nothing runs",
+            "A missing quote"
+          ],
+          [
+            "Crash",
+            "It stops halfway",
+            "int(\"two\")"
+          ],
+          [
+            "Logic",
+            "A wrong answer",
+            "Pass, not Distinction"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "template": "terminal",
+      "startSec": 51.1,
+      "lengthSec": 38.7,
+      "onScreen": "Terminal",
+      "animation": "terminal",
+      "sfx": [
+        "key-tick",
+        "ding"
+      ],
+      "narration": "Here is a real error message. It looks scary, but we read it like detectives, from the bottom. The last line says what happened. Key error, cofee, with one f. So somebody looked for a key that is not in the menu. The lines above say where. Line four, inside the function add. And that function was called from line seven. So the message tells you the crime, the place, and how we got there. That is more than most films give you in two hours. And the thief is a spelling mistake.",
+      "props": {
+        "lines": [
+          {
+            "text": "python shop.py",
+            "kind": "input"
+          },
+          {
+            "text": "Traceback (most recent call last):",
+            "kind": "error"
+          },
+          {
+            "text": "  File \"shop.py\", line 7, in <module>",
+            "kind": "error"
+          },
+          {
+            "text": "    total = add(menu, order)",
+            "kind": "error"
+          },
+          {
+            "text": "  File \"shop.py\", line 4, in add",
+            "kind": "error"
+          },
+          {
+            "text": "    total = total + menu[item]",
+            "kind": "error"
+          },
+          {
+            "text": "KeyError: 'cofee'",
+            "kind": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "template": "concept-slide",
+      "startSec": 89.4,
+      "lengthSec": 38.8,
+      "onScreen": "Read the last line: what happened? / Read the line number: where? / Look at that line, and the one above it / Change one thing, then run again",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "So here is the method. First, read the last line. What happened? Second, find the line number. Where? Third, look at that line. If it looks perfect, look at the line above it. Sometimes a mistake is reported one line too late. Fourth, change one thing. Only one. Then run it again. If you change five things at the same time, and it works, you do not know why. If it does not work, you now have six bugs. I speak from experience.",
+      "props": {
+        "lines": [
+          "Read the last line: what happened?",
+          "Read the line number: where?",
+          "Look at that line, and the one above it",
+          "Change one thing, then run again"
+        ],
+        "analogy": null
+      }
+    },
+    {
+      "id": 5,
+      "template": "code-explain",
+      "startSec": 127.8,
+      "lengthSec": 40.1,
+      "onScreen": "Code: average_wrong.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Now a logic bug. Three marks. Eighty, ninety, one hundred. [HL 1] The average must be ninety. Your head knows that. [HL 2] The total starts at zero. [HL 3] We loop over the marks. [HL 4] We do something with the total. [HL 5] We divide by three. [HL 6] And we get, thirty three point three. No error. Just wrong. And look at how sure it is of itself, with all those digits. Do you already see the problem? Do not shout. Let us find it like detectives.",
+      "code": {
+        "file": "average_wrong.py",
+        "source": "marks = [80, 90, 100]\ntotal = 0\nfor m in marks:\n    total = m\naverage = total / len(marks)\nprint(\"Average:\", average)",
+        "output": "Average: 33.333333333333336"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python average_wrong.py",
+        "labels": {
+          "1": "The average must be ninety.",
+          "2": "The total starts at zero.",
+          "3": "We loop over the marks.",
+          "4": "We do something with the total.",
+          "5": "We divide by three.",
+          "6": "And we get, thirty three point three."
+        },
+        "output": "Average: 33.333333333333336"
+      }
+    },
+    {
+      "id": 6,
+      "template": "code-explain",
+      "startSec": 167.5,
+      "lengthSec": 40.4,
+      "onScreen": "Code: average_look.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "The best tool of a detective is a lamp. Our lamp is print. [HL 5] We put a print inside the loop, and look at the values in each round. [HL 4] [TRACK total=80] First round. The total is eighty. Good. [TRACK total=90] Second round. The total is ninety. Wait. Eighty plus ninety is not ninety. [TRACK total=100] The total does not grow. It gets replaced each time. We wrote, total equals m. We wanted, total equals total plus m. Found it. We did not guess. We looked.",
+      "code": {
+        "file": "average_look.py",
+        "source": "marks = [80, 90, 100]\ntotal = 0\nfor m in marks:\n    total = m\n    print(\"m:\", m, \"total:\", total)",
+        "output": "m: 80 total: 80\nm: 90 total: 90\nm: 100 total: 100"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python average_look.py",
+        "labels": {
+          "5": "We put a print inside the loop, and look at the values in each round.",
+          "4": "First round."
+        },
+        "output": "m: 80 total: 80\nm: 90 total: 90\nm: 100 total: 100"
+      }
+    },
+    {
+      "id": 7,
+      "template": "bug-of-the-day",
+      "startSec": 207.5,
+      "lengthSec": 34.8,
+      "onScreen": "Bug: average.py",
+      "animation": "bug",
+      "sfx": [
+        "buzzer",
+        "ding"
+      ],
+      "narration": "And here is the fix. Total equals total plus m. Now the average is ninety, as it should be. Take away the extra prints when you finish. Otherwise your customers see your private notes. And learn this habit. Before you run a program, say what you expect. Ninety. Then compare. If you don't know what the right answer looks like, you cannot see a wrong one. That works for code, and also for shopping.",
+      "bug": {
+        "wrong": "total = 0\nfor m in [80, 90, 100]:\n    total = m\nprint(\"Average:\", total / 3)",
+        "error": "No red message. Average: 33.33 but it should be 90",
+        "fixed": "total = 0\nfor m in [80, 90, 100]:\n    total = total + m\nprint(\"Average:\", total / 3)",
+        "why": "The old line replaced the total in each round. Add to the old total instead, and take the test prints out."
+      },
+      "props": {
+        "wrongCode": "total = 0\nfor m in [80, 90, 100]:\n    total = m\nprint(\"Average:\", total / 3)",
+        "fixedCode": "total = 0\nfor m in [80, 90, 100]:\n    total = total + m\nprint(\"Average:\", total / 3)",
+        "error": "No red message. Average: 33.33 but it should be 90",
+        "errorOverride": {
+          "lines": [
+            "No red message. Average: 33.33 but it should be 90"
+          ]
+        },
+        "why": "The old line replaced the total in each round. Add to the old total instead, and take the test prints out.",
+        "wrongIsCode": true,
+        "fixedIsCode": true,
+        "lang": "python",
+        "command": "python average.py",
+        "culprit": {
+          "wrong": 3,
+          "fixed": 3
+        }
+      }
+    },
+    {
+      "id": 8,
+      "template": "concept-slide",
+      "startSec": 241.9,
+      "lengthSec": 39.5,
+      "onScreen": "Explain your code aloud, line by line / To a friend, a duck or a coconut / You often hear the mistake yourself",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Still stuck? Here is a real trick from professional programmers. Take a rubber duck, and put it on your desk. Explain your code to the duck, line by line. This line makes a list. This line adds the. Oh. Oh no. And there it is. You find the bug, in the middle of your own sentence. The duck did nothing. It just listened. No duck? Use a coconut, or a patient crab. Xecxec has heard a lot of code, and never once complained.",
+      "props": {
+        "lines": [
+          "Explain your code aloud, line by line",
+          "To a friend, a duck or a coconut",
+          "You often hear the mistake yourself"
+        ],
+        "analogy": {
+          "title": "A real method",
+          "body": "Programmers call it \"rubber duck debugging\"."
+        }
+      }
+    },
+    {
+      "id": 9,
+      "template": "concept-slide",
+      "startSec": 281.0,
+      "lengthSec": 37.7,
+      "onScreen": "Copy the last line of the error, and search it / Say what you tried, and what you expected / AI helpers: ask why, then test it yourself",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "And you may ask for help. Copy the last line of the error, and search for it. Thousands of people had the same problem on a Tuesday night. When you ask a person, say three things. What you wanted, what happened, and what you already tried. You can also ask an AI helper. They are useful, and sometimes they are wrong with great confidence. So do not only ask for the answer. Ask why. Then test it yourself. If you cannot explain a line, it is not your code yet.",
+      "props": {
+        "lines": [
+          "Copy the last line of the error, and search it",
+          "Say what you tried, and what you expected",
+          "AI helpers: ask why, then test it yourself"
+        ],
+        "analogy": {
+          "title": "Golden rule",
+          "body": "Never paste code that you cannot explain."
+        }
+      }
+    },
+    {
+      "id": 10,
+      "template": "pun-card",
+      "startSec": 318.3,
+      "lengthSec": 9.2,
+      "onScreen": "There were 99 bugs in the code. I fixed one. Now there are 104.",
+      "animation": "joke",
+      "sfx": [
+        "rimshot"
+      ],
+      "narration": "There were ninety nine little bugs in my code. I fixed one of them. Now there are one hundred and four.",
+      "props": {
+        "pun": "There were 99 bugs in the code. I fixed one. Now there are 104."
+      }
+    },
+    {
+      "id": 11,
+      "template": "challenge",
+      "startSec": 327.1,
+      "lengthSec": 32.5,
+      "onScreen": "The next screen has 3 lines of code and 3 bugs. Find all three before you run it.",
+      "animation": "challenge",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Your challenge. Here is a tiny program with three bugs in three lines. It asks for the number of cups. If the number is more than two, it prints, big order. Line one says, cups equals input. Line two says, if cups is greater than two. Line three prints, big order. The code is on the next screen. Play detective first, and run it later. Pause as soon as you see the code, and find all three.",
+      "props": {
+        "task": "The next screen has 3 lines of code and 3 bugs. Find all three before you run it."
+      }
+    },
+    {
+      "id": 12,
+      "template": "code-explain",
+      "startSec": 359.2,
+      "lengthSec": 39.0,
+      "onScreen": "Code: broken.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Here it is. Pause now. Done? Let us go. [HL 1] Bug one. Input gives text, and we want to compare a number. So we need int around it. [HL 2] Bug two. There is no colon at the end. After every if, a colon. [HL 3] Bug three. The quote is never closed. Compu reports only one problem at a time. So you fix one, run it, and meet the next one. That is normal. It is not getting worse. You are getting closer.",
+      "code": {
+        "file": "broken.py",
+        "source": "cups = input(\"Cups? \")\nif cups > 2\n    print(\"Big order!)"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python broken.py",
+        "labels": {
+          "1": "Bug one.",
+          "2": "Bug two.",
+          "3": "Bug three."
+        }
+      }
+    },
+    {
+      "id": 13,
+      "template": "code-explain",
+      "startSec": 397.8,
+      "lengthSec": 36.1,
+      "onScreen": "Code: repaired.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "And the repaired version. [HL 1] [TRACK cups=4] Int around the input. [HL 2] A colon after the question. [HL 3] And a closed quote. Four cups. Big order! Three bugs, solved by one detective. Here is the truth about programming. Good programmers do not make fewer mistakes. They find them faster, and they panic less. You are ready now. Wash your hands, tie your apron, and open a new file. It is time to build the Crab Shack.",
+      "code": {
+        "file": "repaired.py",
+        "source": "cups = int(input(\"Cups? \"))\nif cups > 2:\n    print(\"Big order!\")",
+        "output": "Cups? 4\nBig order!"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python repaired.py",
+        "labels": {
+          "1": "Int around the input.",
+          "2": "A colon after the question.",
+          "3": "And a closed quote."
+        },
+        "output": "Cups? 4\nBig order!"
+      }
+    }
+  ],
+  "bug": {
+    "wrong": "total = 0\nfor m in [80, 90, 100]:\n    total = m\nprint(\"Average:\", total / 3)",
+    "error": "No red message. Average: 33.33 but it should be 90",
+    "fixed": "total = 0\nfor m in [80, 90, 100]:\n    total = total + m\nprint(\"Average:\", total / 3)",
+    "why": "The old line replaced the total in each round. Add to the old total instead, and take the test prints out."
+  },
+  "pun": "There were 99 bugs in the code. I fixed one. Now there are 104.",
+  "challenge": "The next screen has 3 lines of code and 3 bugs. Find all three before you run it.",
+  "challengeAnswer": "See the scene after the challenge.",
+  "shorts": []
+}

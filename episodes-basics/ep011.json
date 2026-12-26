@@ -1,0 +1,481 @@
+{
+  "lang": "basics",
+  "ep": 11,
+  "title": "The order list",
+  "module": 10,
+  "lengthSec": 436,
+  "colours": {
+    "bg": "#B8F2D0",
+    "accent": "#FF6F59"
+  },
+  "learningGoals": [
+    "keep many values in one list",
+    "use index numbers from zero",
+    "add, change and loop over items"
+  ],
+  "youtube": {
+    "title": "Lists",
+    "description": "Lists",
+    "chapters": [
+      {
+        "t": "0:00",
+        "label": "Lists"
+      }
+    ],
+    "tags": [
+      "programming basics"
+    ],
+    "thumbnail": {
+      "text": "THE ORDER LIST",
+      "visual": "",
+      "pose": ""
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "template": "title-card",
+      "startSec": 0.0,
+      "lengthSec": 14.0,
+      "onScreen": "The order list",
+      "animation": "title",
+      "sfx": [
+        "thud",
+        "claw-click"
+      ],
+      "narration": "Chapter eleven. Twelve customers, twelve orders, and Compu has one box called order. He keeps the last one, and forgets the other eleven. People are getting hungry.",
+      "props": {
+        "title": "The order list",
+        "sticker": "CHAPTER 11",
+        "moduleLabel": null
+      }
+    },
+    {
+      "id": 2,
+      "template": "concept-slide",
+      "startSec": 13.6,
+      "lengthSec": 37.3,
+      "onScreen": "One box, one value: not enough / A list holds many values, in order / One name for all of them",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "You could make a box for each order. Order one, order two, order three. That works, until table nine orders fourteen things. What we need is one box with many places inside. In Python, this is called a list. Think of a train. The train has one name, but it has many coaches. Each coach has a number, and each coach carries something. You can add a coach at the end. You can look inside coach three. And, as in real life, you should not stand between them.",
+      "props": {
+        "lines": [
+          "One box, one value: not enough",
+          "A list holds many values, in order",
+          "One name for all of them"
+        ],
+        "analogy": {
+          "title": "Think of it like this",
+          "body": "A train: one name, many coaches."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "template": "code-explain",
+      "startSec": 50.5,
+      "lengthSec": 40.9,
+      "onScreen": "Code: orders.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "[HL 1] A list begins and ends with square brackets. Inside, the items, with commas between them. [HL 2] You can print the whole list. [HL 3] Or you can take one item, with its number in square brackets. And look. Number zero gives tea, the first item. Counting starts at zero. The first is zero, the second is one, [HL 4] and the third is two. I know. It feels wrong. In many buildings the floor at the street is the ground floor, and the first floor is one level up. Same idea. Welcome to the ground floor.",
+      "code": {
+        "file": "orders.py",
+        "source": "orders = [\"tea\", \"pao\", \"samosa\"]\nprint(orders)\nprint(orders[0])\nprint(orders[2])",
+        "output": "['tea', 'pao', 'samosa']\ntea\nsamosa"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python orders.py",
+        "labels": {
+          "1": "A list begins and ends with square brackets.",
+          "2": "You can print the whole list.",
+          "3": "Or you can take one item, with its number in square brackets.",
+          "4": "and the third is two."
+        },
+        "output": "['tea', 'pao', 'samosa']\ntea\nsamosa"
+      }
+    },
+    {
+      "id": 4,
+      "template": "memory-boxes",
+      "startSec": 91.0,
+      "lengthSec": 34.1,
+      "onScreen": "orders: three items, numbered from 0 / orders[1] is the second item / After append: a new coach at the end",
+      "animation": "boxes",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Here is the train. Coach zero has tea. Coach one has bhaji-pao. Coach two has a samosa. When we ask for orders, one, we get the second coach. The number is called the index. Then somebody wants a lime soda. We add it with a command called append. Append means, put this at the end. So now there are four coaches. The old ones keep their numbers. Nobody has to stand up and move.",
+      "memory": {
+        "frames": [
+          {
+            "label": "orders: three items, numbered from 0",
+            "groups": [
+              {
+                "cells": [
+                  {
+                    "value": "tea",
+                    "index": 0
+                  },
+                  {
+                    "value": "pao",
+                    "index": 1
+                  },
+                  {
+                    "value": "samosa",
+                    "index": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "orders[1] is the second item",
+            "groups": [
+              {
+                "cells": [
+                  {
+                    "value": "tea",
+                    "index": 0
+                  },
+                  {
+                    "value": "pao",
+                    "index": 1,
+                    "mark": "hl"
+                  },
+                  {
+                    "value": "samosa",
+                    "index": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "After append: a new coach at the end",
+            "groups": [
+              {
+                "cells": [
+                  {
+                    "value": "tea",
+                    "index": 0
+                  },
+                  {
+                    "value": "pao",
+                    "index": 1
+                  },
+                  {
+                    "value": "samosa",
+                    "index": 2
+                  },
+                  {
+                    "value": "soda",
+                    "index": 3,
+                    "mark": "hl"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "template": "code-explain",
+      "startSec": 124.7,
+      "lengthSec": 42.4,
+      "onScreen": "Code: change_order.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Now the customer does what customers do. [HL 1] The order was tea and pao. [HL 2] Wait, also a soda. We append it. See the dot? It means, hey orders, do this to yourself. [HL 3] Wait, not tea. Coffee. So we go to index zero, and put a new value there. [HL 4] We print the list. Coffee, pao, soda. [HL 5] And len gives the length. That is the number of items. Three. Notice that the length is three, but the last index is two. This small difference has kept programmers awake for sixty years.",
+      "code": {
+        "file": "change_order.py",
+        "source": "orders = [\"tea\", \"pao\"]\norders.append(\"soda\")\norders[0] = \"coffee\"\nprint(orders)\nprint(\"Items:\", len(orders))",
+        "output": "['coffee', 'pao', 'soda']\nItems: 3"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python change_order.py",
+        "labels": {
+          "1": "The order was tea and pao.",
+          "2": "Wait, also a soda.",
+          "3": "Wait, not tea.",
+          "4": "We print the list.",
+          "5": "And len gives the length."
+        },
+        "output": "['coffee', 'pao', 'soda']\nItems: 3"
+      }
+    },
+    {
+      "id": 6,
+      "template": "code-explain",
+      "startSec": 166.7,
+      "lengthSec": 36.1,
+      "onScreen": "Code: serve.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Lists and for loops are best friends. [HL 1] Our list. [HL 2] For each item, in orders. You don't need range here. You don't need numbers. Compu walks along the train, and opens each coach. [TRACK item=tea] First tea. [HL 3] He serves it. [TRACK item=pao] Then the pao. [TRACK item=samosa] Then the samosa. [HL 4] And when the train ends, the loop ends. If tomorrow the list has fifty items, this code does not change. Not one letter. That is the beauty of it.",
+      "code": {
+        "file": "serve.py",
+        "source": "orders = [\"tea\", \"pao\", \"samosa\"]\nfor item in orders:\n    print(\"Serving\", item)\nprint(\"Enjoy!\")",
+        "output": "Serving tea\nServing pao\nServing samosa\nEnjoy!"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python serve.py",
+        "labels": {
+          "1": "Our list.",
+          "2": "For each item, in orders.",
+          "3": "He serves it.",
+          "4": "And when the train ends, the loop ends."
+        },
+        "output": "Serving tea\nServing pao\nServing samosa\nEnjoy!"
+      }
+    },
+    {
+      "id": 7,
+      "template": "bug-of-the-day",
+      "startSec": 202.4,
+      "lengthSec": 37.0,
+      "onScreen": "Bug: third.py",
+      "animation": "bug",
+      "sfx": [
+        "buzzer",
+        "ding"
+      ],
+      "narration": "The most famous list bug. We have three items, and we want the third one. So we write three. And Python says, index error, list index out of range. We counted from one, and Compu counts from zero. Coach three does not exist. We are standing on the track, waiting for a coach that never comes. The third item has the index two. And here is a nice trick. The index minus one always gives the last item. It does not matter how long the train is.",
+      "bug": {
+        "wrong": "orders = [\"tea\", \"pao\", \"soda\"]\nprint(orders[3])",
+        "error": "  File \"third.py\", line 2, in <module>\nIndexError: list index out of range",
+        "fixed": "orders = [\"tea\", \"pao\", \"soda\"]\nprint(orders[2])",
+        "why": "Three items have the numbers 0, 1 and 2. For the last item you can also write orders[-1]."
+      },
+      "props": {
+        "wrongCode": "orders = [\"tea\", \"pao\", \"soda\"]\nprint(orders[3])",
+        "fixedCode": "orders = [\"tea\", \"pao\", \"soda\"]\nprint(orders[2])",
+        "error": "  File \"third.py\", line 2, in <module>\nIndexError: list index out of range",
+        "errorOverride": {
+          "lines": [
+            "  File \"third.py\", line 2, in <module>",
+            "IndexError: list index out of range"
+          ]
+        },
+        "why": "Three items have the numbers 0, 1 and 2. For the last item you can also write orders[-1].",
+        "wrongIsCode": true,
+        "fixedIsCode": true,
+        "lang": "python",
+        "command": "python third.py",
+        "culprit": {
+          "wrong": 2,
+          "fixed": 2
+        }
+      }
+    },
+    {
+      "id": 8,
+      "template": "code-explain",
+      "startSec": 239.0,
+      "lengthSec": 37.7,
+      "onScreen": "Code: bill_list.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "A list of numbers is a bill. [HL 1] Four prices. [HL 2] [TRACK total=0] Start with a total of zero. [HL 3] [TRACK p=15] For each price in the list, [HL 4] [TRACK total=15] add it to the total. You know this pattern from the last chapter. [TRACK p=40] [TRACK total=55] Then forty, [TRACK p=20] [TRACK total=75] then twenty, [TRACK total=95] and twenty again. [HL 5] Ninety five rupees. [HL 6] And now the short way. Python has a function called sum. It does the whole thing in one word. Why did I not tell you first? Because now you know what it does inside. You are welcome, and I am sorry.",
+      "code": {
+        "file": "bill_list.py",
+        "source": "prices = [15, 40, 20, 20]\ntotal = 0\nfor p in prices:\n    total = total + p\nprint(\"Total Rs\", total)\nprint(\"Short way:\", sum(prices))",
+        "output": "Total Rs 95\nShort way: 95"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python bill_list.py",
+        "labels": {
+          "1": "Four prices.",
+          "2": "Start with a total of zero.",
+          "3": "For each price in the list,",
+          "4": "add it to the total.",
+          "5": "Ninety five rupees.",
+          "6": "And now the short way."
+        },
+        "output": "Total Rs 95\nShort way: 95"
+      }
+    },
+    {
+      "id": 9,
+      "template": "concept-slide",
+      "startSec": 276.3,
+      "lengthSec": 36.7,
+      "onScreen": "Table: Command, What it does",
+      "animation": "table",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Lists come with many small tools. Len counts the items. Append adds one at the end. Remove takes out the first match, for people who change their mind. Sort puts everything in order. Words go from a to z, and numbers go from small to big. And the word in asks a question. Is tea in the orders? True, or false. You do not have to learn these by heart. Even experts search for them. The skill is to know that the tool exists.",
+      "diagram": {
+        "kind": "table",
+        "headers": [
+          "Command",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "len(orders)",
+            "how many items"
+          ],
+          [
+            "orders.append(\"tea\")",
+            "add at the end"
+          ],
+          [
+            "orders.remove(\"tea\")",
+            "remove the first tea"
+          ],
+          [
+            "orders.sort()",
+            "put in order"
+          ],
+          [
+            "\"tea\" in orders",
+            "is it there? True or False"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "template": "code-explain",
+      "startSec": 312.6,
+      "lengthSec": 34.1,
+      "onScreen": "Code: quiz.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Quick quiz. Two answers in one line this time. [HL 1] A list with x and y. [HL 2] We append z. So now it is x, y, z. [HL 3] The length is three. That is the first answer. And what is at index one? Not x. X is at zero. Index one is the second coach, so it is y. The answer is three, and y. Say it with me. Count from one for people. Count from zero for coaches.",
+      "code": {
+        "file": "quiz.py",
+        "source": "a = [\"x\", \"y\"]\na.append(\"z\")\nprint(len(a), a[1])",
+        "output": "3 y"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python quiz.py",
+        "labels": {
+          "1": "A list with x and y.",
+          "2": "We append z.",
+          "3": "The length is three."
+        },
+        "output": "3 y"
+      }
+    },
+    {
+      "id": 11,
+      "template": "pun-card",
+      "startSec": 346.3,
+      "lengthSec": 7.9,
+      "onScreen": "A list walks into a bar. The barman says, \"Sorry, we start at zero.\"",
+      "animation": "joke",
+      "sfx": [
+        "rimshot"
+      ],
+      "narration": "A list walks into a bar, and asks for the first table. The barman says, sorry, that one is table zero.",
+      "props": {
+        "pun": "A list walks into a bar. The barman says, \"Sorry, we start at zero.\""
+      }
+    },
+    {
+      "id": 12,
+      "template": "challenge",
+      "startSec": 353.8,
+      "lengthSec": 27.2,
+      "onScreen": "Make a list of 4 friends. Greet each one. Then add one more, and print how many there are.",
+      "animation": "challenge",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Your challenge. Make a list with four friends. If you have only three, add your cat. Use a for loop to greet each one. Then append one more friend, and print the length of the list. Extra points if you sort the names first. And be careful with the order. If your best friend finds out about index zero, somebody has to explain.",
+      "props": {
+        "task": "Make a list of 4 friends. Greet each one. Then add one more, and print how many there are."
+      }
+    },
+    {
+      "id": 13,
+      "template": "code-explain",
+      "startSec": 380.6,
+      "lengthSec": 26.0,
+      "onScreen": "Code: friends.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Here is my version. [HL 1] Three friends. [HL 2] I append my cat. [HL 3] Sort puts the names from a to z. [HL 4] [TRACK name=Asha] Then we walk along the list, [HL 5] and greet everybody. [TRACK name=Rohan] Rohan is last, as usual. He says that he is parking. [HL 6] And the length is four. Four friends, and one of them has whiskers. That is a good life.",
+      "code": {
+        "file": "friends.py",
+        "source": "friends = [\"Rohan\", \"Asha\", \"Joe\"]\nfriends.append(\"Mitthu the cat\")\nfriends.sort()\nfor name in friends:\n    print(\"Hello,\", name)\nprint(\"Friends:\", len(friends))",
+        "output": "Hello, Asha\nHello, Joe\nHello, Mitthu the cat\nHello, Rohan\nFriends: 4"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python friends.py",
+        "labels": {
+          "1": "Three friends.",
+          "2": "I append my cat.",
+          "3": "Sort puts the names from a to z.",
+          "4": "Then we walk along the list,",
+          "5": "and greet everybody.",
+          "6": "And the length is four."
+        },
+        "output": "Hello, Asha\nHello, Joe\nHello, Mitthu the cat\nHello, Rohan\nFriends: 4"
+      }
+    },
+    {
+      "id": 14,
+      "template": "concept-slide",
+      "startSec": 406.2,
+      "lengthSec": 30.2,
+      "onScreen": "A list keeps many values in order / The first index is 0 / for item in list visits each one / append adds, len counts, in asks",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Recap. A list keeps many values, in order, under one name. The first index is zero. A for loop visits each item. Append adds, len counts, and in asks. But look at our bill. We have one list of names, and one list of prices, and nothing connects them. If somebody sorts one of them, a samosa costs as much as a coffee. We need a real menu. That is next.",
+      "props": {
+        "lines": [
+          "A list keeps many values in order",
+          "The first index is 0",
+          "for item in list visits each one",
+          "append adds, len counts, in asks"
+        ],
+        "analogy": null
+      }
+    }
+  ],
+  "bug": {
+    "wrong": "orders = [\"tea\", \"pao\", \"soda\"]\nprint(orders[3])",
+    "error": "  File \"third.py\", line 2, in <module>\nIndexError: list index out of range",
+    "fixed": "orders = [\"tea\", \"pao\", \"soda\"]\nprint(orders[2])",
+    "why": "Three items have the numbers 0, 1 and 2. For the last item you can also write orders[-1]."
+  },
+  "pun": "A list walks into a bar. The barman says, \"Sorry, we start at zero.\"",
+  "challenge": "Make a list of 4 friends. Greet each one. Then add one more, and print how many there are.",
+  "challengeAnswer": "See the scene after the challenge.",
+  "shorts": []
+}
