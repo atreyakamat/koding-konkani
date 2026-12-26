@@ -16,6 +16,8 @@ Planning lives in two Claude Docs the owner reviews (exported to `docs/` as Mark
 - `docs/course-plan.md` — channel decisions, episode template, design system, full 86-episode outline.
 - `docs/bible/` — the Episode Bible: one Markdown file per module with every episode's scenes, narration, code, bug, pun, challenge and 5 Shorts.
 
+**One long video:** "Programming basics" (2 hours, Python, 17 chapters) is separate from the courses. Script: `docs/basics-course/`. Chapters are rendered one by one and joined with `npm run basics:*`.
+
 ## Stack
 
 - **Video:** Remotion (React + TypeScript). Node LTS.

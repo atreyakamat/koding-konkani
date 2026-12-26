@@ -1,0 +1,565 @@
+{
+  "lang": "basics",
+  "ep": 12,
+  "title": "The menu book",
+  "module": 5,
+  "lengthSec": 442,
+  "colours": {
+    "bg": "#D9C9FF",
+    "accent": "#FF6F59"
+  },
+  "learningGoals": [
+    "look up a value by its name",
+    "add and change entries",
+    "check before you look",
+    "loop over a dictionary"
+  ],
+  "youtube": {
+    "title": "Dictionaries",
+    "description": "Dictionaries",
+    "chapters": [
+      {
+        "t": "0:00",
+        "label": "Dictionaries"
+      }
+    ],
+    "tags": [
+      "programming basics"
+    ],
+    "thumbnail": {
+      "text": "THE MENU BOOK",
+      "visual": "",
+      "pose": ""
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "template": "title-card",
+      "startSec": 0.0,
+      "lengthSec": 12.4,
+      "onScreen": "The menu book",
+      "animation": "title",
+      "sfx": [
+        "thud",
+        "claw-click"
+      ],
+      "narration": "Chapter twelve. A customer asks, how much is the samosa? Compu starts to read the whole price list aloud, from the top. We need a better way.",
+      "props": {
+        "title": "The menu book",
+        "sticker": "CHAPTER 12",
+        "moduleLabel": null
+      }
+    },
+    {
+      "id": 2,
+      "template": "concept-slide",
+      "startSec": 12.0,
+      "lengthSec": 37.5,
+      "onScreen": "A dictionary connects a key to a value / You ask with the key: \"tea\" / You get the value: 15",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Open the contacts in your phone. You do not remember that your mother is contact number eighty three. You look for, mummy, and you get the number. The name is the key, and the phone number is the value. Python has exactly this. It is called a dictionary. In a real dictionary, you look up a word, and you get the meaning. Here, we look up tea, and get fifteen. A list answers the question, what is at place three? A dictionary answers the question, what belongs to this name?",
+      "props": {
+        "lines": [
+          "A dictionary connects a key to a value",
+          "You ask with the key: \"tea\"",
+          "You get the value: 15"
+        ],
+        "analogy": {
+          "title": "Think of it like this",
+          "body": "The contacts in your phone: name in, number out."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "template": "code-explain",
+      "startSec": 49.1,
+      "lengthSec": 39.3,
+      "onScreen": "Code: menu.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "[HL 1] A dictionary uses curly brackets. First the key, then a colon, then the value. Tea, fifteen. Pao, forty. [HL 2] To look up a price, we put the key in square brackets. Tea gives fifteen. [HL 3] A new item is easy. Menu, soda, equals thirty. The key is new, so Compu adds it. [HL 4] And here tea already exists. So the value changes to eighteen. Milk again. [HL 5] When we print the menu, we see all three. One menu, one place, and every price sits next to its own name.",
+      "code": {
+        "file": "menu.py",
+        "source": "menu = {\"tea\": 15, \"pao\": 40}\nprint(menu[\"tea\"])\nmenu[\"soda\"] = 30\nmenu[\"tea\"] = 18\nprint(menu)",
+        "output": "15\n{'tea': 18, 'pao': 40, 'soda': 30}"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python menu.py",
+        "labels": {
+          "1": "A dictionary uses curly brackets.",
+          "2": "To look up a price, we put the key in square brackets.",
+          "3": "A new item is easy.",
+          "4": "And here tea already exists.",
+          "5": "When we print the menu, we see all three."
+        },
+        "output": "15\n{'tea': 18, 'pao': 40, 'soda': 30}"
+      }
+    },
+    {
+      "id": 4,
+      "template": "concept-slide",
+      "startSec": 88.0,
+      "lengthSec": 32.8,
+      "onScreen": "You ask | menu[\"pao\"] -> Compu finds the key | \"pao\" -> You get the value | 40",
+      "animation": "picture",
+      "sfx": [],
+      "narration": "What happens when you ask? You give Compu the key, pao. He does not read the menu from the top. He goes straight to the right place, and comes back with the value, forty. It is just as fast with ten items as with ten thousand. That is why dictionaries are everywhere. Your login name leads to your account. A number plate leads to an owner. A roll number leads to a student who is hoping that nobody looks.",
+      "props": {
+        "lines": [],
+        "illustration": {
+          "objects": [
+            {
+              "id": "s0",
+              "shape": "card",
+              "text": "You ask",
+              "colour": "cream",
+              "col": 0,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t0",
+              "shape": "box",
+              "text": "menu[\"pao\"]",
+              "colour": "butter",
+              "col": 0,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "id": "s1",
+              "shape": "card",
+              "text": "Compu finds the key",
+              "colour": "cream",
+              "col": 4,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t1",
+              "shape": "box",
+              "text": "\"pao\"",
+              "colour": "butter",
+              "col": 4,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "id": "s2",
+              "shape": "card",
+              "text": "You get the value",
+              "colour": "cream",
+              "col": 8,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t2",
+              "shape": "box",
+              "text": "40",
+              "colour": "mint",
+              "col": 8,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.01,
+              "do": "show",
+              "target": "s0"
+            },
+            {
+              "t": 0.03,
+              "do": "show",
+              "target": "s1"
+            },
+            {
+              "t": 0.05,
+              "do": "show",
+              "target": "s2"
+            },
+            {
+              "t": 0.12,
+              "do": "show",
+              "target": "t0"
+            },
+            {
+              "t": 0.12,
+              "do": "stamp",
+              "target": "t0",
+              "sfx": "pop"
+            },
+            {
+              "t": 0.12,
+              "do": "glow",
+              "target": "s0"
+            },
+            {
+              "t": 0.348,
+              "do": "move",
+              "target": "t0",
+              "to": [
+                4,
+                1
+              ],
+              "sfx": "whoosh"
+            },
+            {
+              "t": 0.373,
+              "do": "show",
+              "target": "t1"
+            },
+            {
+              "t": 0.373,
+              "do": "stamp",
+              "target": "t1",
+              "sfx": "pop"
+            },
+            {
+              "t": 0.373,
+              "do": "glow",
+              "target": "s1"
+            },
+            {
+              "t": 0.373,
+              "do": "hide",
+              "target": "t0"
+            },
+            {
+              "t": 0.602,
+              "do": "move",
+              "target": "t1",
+              "to": [
+                8,
+                1
+              ],
+              "sfx": "whoosh"
+            },
+            {
+              "t": 0.627,
+              "do": "show",
+              "target": "t2"
+            },
+            {
+              "t": 0.627,
+              "do": "stamp",
+              "target": "t2",
+              "sfx": "ding"
+            },
+            {
+              "t": 0.627,
+              "do": "glow",
+              "target": "s2"
+            },
+            {
+              "t": 0.627,
+              "do": "hide",
+              "target": "t1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "template": "code-explain",
+      "startSec": 120.4,
+      "lengthSec": 36.1,
+      "onScreen": "Code: price_check.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Now a customer can ask. [HL 1] The menu. [HL 2] [TRACK item=pizza] What do you want? Pizza. At a tea stall. On a beach. Fine. [HL 3] Before we look, we ask, is this item in the menu? The word in checks the keys. [HL 4] If it is there, we show the price. Notice that menu uses the box item here, with no quotes. [HL 5] If it is not there, [HL 6] we say so, politely. First check, then look. That is a good habit with dictionaries, and also with milk.",
+      "code": {
+        "file": "price_check.py",
+        "source": "menu = {\"tea\": 15, \"samosa\": 20}\nitem = input(\"What do you want? \")\nif item in menu:\n    print(\"Rs\", menu[item])\nelse:\n    print(\"We don't have that.\")",
+        "output": "What do you want? pizza\nWe don't have that."
+      },
+      "props": {
+        "lang": "python",
+        "command": "python price_check.py",
+        "labels": {
+          "1": "The menu.",
+          "2": "What do you want?",
+          "3": "Before we look, we ask, is this item in the menu?",
+          "4": "If it is there, we show the price.",
+          "5": "If it is not there,",
+          "6": "we say so, politely."
+        },
+        "output": "What do you want? pizza\nWe don't have that."
+      }
+    },
+    {
+      "id": 6,
+      "template": "bug-of-the-day",
+      "startSec": 156.1,
+      "lengthSec": 37.2,
+      "onScreen": "Bug: pizza.py",
+      "animation": "bug",
+      "sfx": [
+        "buzzer",
+        "ding"
+      ],
+      "narration": "What if we skip the check? Here we ask for tea with a capital T. The menu has tea with a small t. For Compu, that is a different drink. So he says, key error, and shows you the key that he could not find. This happens all the time when people type. One person writes tea in capitals, another writes it in small letters. So there is a helper called lower. It turns every letter into a small one. Then all kinds of tea are the same tea. As it should be.",
+      "bug": {
+        "wrong": "menu = {\"tea\": 15, \"samosa\": 20}\nprint(menu[\"Tea\"])",
+        "error": "  File \"pizza.py\", line 2, in <module>\nKeyError: 'Tea'",
+        "fixed": "menu = {\"tea\": 15, \"samosa\": 20}\nprint(menu[\"tea\"])",
+        "why": "The key must match exactly. \"Tea\" and \"tea\" are different. Use .lower() on typed text to make it small."
+      },
+      "props": {
+        "wrongCode": "menu = {\"tea\": 15, \"samosa\": 20}\nprint(menu[\"Tea\"])",
+        "fixedCode": "menu = {\"tea\": 15, \"samosa\": 20}\nprint(menu[\"tea\"])",
+        "error": "  File \"pizza.py\", line 2, in <module>\nKeyError: 'Tea'",
+        "errorOverride": {
+          "lines": [
+            "  File \"pizza.py\", line 2, in <module>",
+            "KeyError: 'Tea'"
+          ]
+        },
+        "why": "The key must match exactly. \"Tea\" and \"tea\" are different. Use .lower() on typed text to make it small.",
+        "wrongIsCode": true,
+        "fixedIsCode": true,
+        "lang": "python",
+        "command": "python pizza.py",
+        "culprit": {
+          "wrong": 2,
+          "fixed": 2
+        }
+      }
+    },
+    {
+      "id": 7,
+      "template": "code-explain",
+      "startSec": 192.9,
+      "lengthSec": 35.9,
+      "onScreen": "Code: show_menu.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "You can walk through a dictionary with a for loop. [HL 1] Our menu. [HL 2] A nice heading. [HL 3] [TRACK item=tea] For each item in the menu. The loop gives you the keys, one after the other. [HL 4] And with the key we look up the price. [TRACK item=pao] Then the next one. Do you remember chapter three? We typed the menu board by hand, four prints, with spaces and prices. Now the board builds itself. Add an item to the menu, and it appears on the board. No chalk needed.",
+      "code": {
+        "file": "show_menu.py",
+        "source": "menu = {\"tea\": 15, \"pao\": 40}\nprint(\"--- MENU ---\")\nfor item in menu:\n    print(item, \"Rs\", menu[item])",
+        "output": "--- MENU ---\ntea Rs 15\npao Rs 40"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python show_menu.py",
+        "labels": {
+          "1": "Our menu.",
+          "2": "A nice heading.",
+          "3": "For each item in the menu.",
+          "4": "And with the key we look up the price."
+        },
+        "output": "--- MENU ---\ntea Rs 15\npao Rs 40"
+      }
+    },
+    {
+      "id": 8,
+      "template": "code-explain",
+      "startSec": 228.4,
+      "lengthSec": 40.5,
+      "onScreen": "Code: order_total.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "And now, list and dictionary together. This is a beautiful moment. [HL 1] The menu knows the prices. [HL 2] The order is a list. Two teas and a pao. [HL 3] [TRACK total=0] The total starts at zero. [HL 4] [TRACK item=tea] For each item in the order, [HL 5] [TRACK total=15] we look up its price, and add it. [TRACK total=30] Second tea, thirty. [TRACK item=pao] [TRACK total=70] Then the pao, seventy. [HL 6] Seventy rupees. The list says what they want. The dictionary says what it costs. The loop does the walking. Keep this program safe. It is the heart of our final project.",
+      "code": {
+        "file": "order_total.py",
+        "source": "menu = {\"tea\": 15, \"pao\": 40}\norder = [\"tea\", \"tea\", \"pao\"]\ntotal = 0\nfor item in order:\n    total = total + menu[item]\nprint(\"Total Rs\", total)",
+        "output": "Total Rs 70"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python order_total.py",
+        "labels": {
+          "1": "The menu knows the prices.",
+          "2": "The order is a list.",
+          "3": "The total starts at zero.",
+          "4": "For each item in the order,",
+          "5": "we look up its price, and add it.",
+          "6": "Seventy rupees."
+        },
+        "output": "Total Rs 70"
+      }
+    },
+    {
+      "id": 9,
+      "template": "concept-slide",
+      "startSec": 268.5,
+      "lengthSec": 35.6,
+      "onScreen": "Table: Use a list when, Use a dictionary when",
+      "animation": "table",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Which one should you use? Ask yourself how you want to find things. By position, or by name? Use a list for things in a row. The orders of a table, the scores of a match, the steps of a recipe. Use a dictionary when each thing has a name. A menu, your contacts, the settings of a game. And you can combine them. A list of dictionaries, a dictionary of lists. Programmers love to put boxes inside boxes. We are basically cats.",
+      "diagram": {
+        "kind": "table",
+        "headers": [
+          "Use a list when",
+          "Use a dictionary when"
+        ],
+        "rows": [
+          [
+            "The order matters",
+            "The name matters"
+          ],
+          [
+            "Same thing many times",
+            "One value for each name"
+          ],
+          [
+            "Orders, scores, steps",
+            "Menu, contacts, settings"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "template": "code-explain",
+      "startSec": 303.7,
+      "lengthSec": 40.8,
+      "onScreen": "Code: quiz.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Quick quiz. How many things are in the dictionary at the end? [HL 1] We start with tea. One entry. [HL 2] Then we set tea to twenty. Is that a new entry? No. The key tea is already there, so only the value changes. Still one. [HL 3] Then pao. That key is new. So now there are two. [HL 4] Len counts the keys. The answer is two. A dictionary never has the same key two times. Just like you have only one mummy in your contacts. I hope.",
+      "code": {
+        "file": "quiz.py",
+        "source": "m = {\"tea\": 15}\nm[\"tea\"] = 20\nm[\"pao\"] = 40\nprint(len(m))",
+        "output": "2"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python quiz.py",
+        "labels": {
+          "1": "We start with tea.",
+          "2": "Then we set tea to twenty.",
+          "3": "Then pao.",
+          "4": "Len counts the keys."
+        },
+        "output": "2"
+      }
+    },
+    {
+      "id": 11,
+      "template": "pun-card",
+      "startSec": 344.1,
+      "lengthSec": 5.7,
+      "onScreen": "I looked up \"patience\" in my dictionary. KeyError.",
+      "animation": "joke",
+      "sfx": [
+        "rimshot"
+      ],
+      "narration": "I looked up the word patience in my dictionary. Key error.",
+      "props": {
+        "pun": "I looked up \"patience\" in my dictionary. KeyError."
+      }
+    },
+    {
+      "id": 12,
+      "template": "challenge",
+      "startSec": 349.4,
+      "lengthSec": 27.3,
+      "onScreen": "Make a dictionary with 3 friends and their favourite food. Ask for a name, print the food.",
+      "animation": "challenge",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Your challenge. Make a dictionary with three friends, and the favourite food of each one. Ask for a name. If the name is in the dictionary, print the food. If it is not, say, I don't know this person. For extra points, use lower, so that capital letters do not matter. Pause, and write it. Then use it before the next birthday party.",
+      "props": {
+        "task": "Make a dictionary with 3 friends and their favourite food. Ask for a name, print the food."
+      }
+    },
+    {
+      "id": 13,
+      "template": "code-explain",
+      "startSec": 376.3,
+      "lengthSec": 38.1,
+      "onScreen": "Code: food.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Here is mine. [HL 1] The keys are names in small letters, and the values are food. [HL 2] You can also add friends one by one. [HL 3] [TRACK name=asha] We ask, and at the end we add dot lower. So even if somebody shouts the name in capitals, we get small letters. [HL 4] Is the name in the dictionary? Yes. [HL 5] So we look up the food. Asha loves dosa. [HL 6] If not, [HL 7] we say that we don't know them. Now you always know what to order. You are officially a thoughtful person, with the help of seven lines of code.",
+      "code": {
+        "file": "food.py",
+        "source": "food = {\"asha\": \"dosa\"}\nfood[\"joe\"] = \"pao\"\nname = input(\"Who? \").lower()\nif name in food:\n    print(\"Loves\", food[name])\nelse:\n    print(\"I don't know them.\")",
+        "output": "Who? ASHA\nLoves dosa"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python food.py",
+        "labels": {
+          "1": "The keys are names in small letters, and the values are food.",
+          "2": "You can also add friends one by one.",
+          "3": "We ask, and at the end we add dot lower.",
+          "4": "Is the name in the dictionary?",
+          "5": "So we look up the food.",
+          "6": "If not,",
+          "7": "we say that we don't know them."
+        },
+        "output": "Who? ASHA\nLoves dosa"
+      }
+    },
+    {
+      "id": 14,
+      "template": "concept-slide",
+      "startSec": 414.0,
+      "lengthSec": 28.4,
+      "onScreen": "A dictionary connects keys to values / menu[\"tea\"] looks up a value / \"tea\" in menu checks first / Loop over it to visit every key",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Recap. A dictionary connects keys to values. Square brackets look up a value. The word in checks if the key is there. And a loop visits every key. You now have all the big building blocks for data. But our code is getting long, and we write the same lines again and again. In the next chapter, we teach Compu new tricks, and give each trick a name.",
+      "props": {
+        "lines": [
+          "A dictionary connects keys to values",
+          "menu[\"tea\"] looks up a value",
+          "\"tea\" in menu checks first",
+          "Loop over it to visit every key"
+        ],
+        "analogy": null
+      }
+    }
+  ],
+  "bug": {
+    "wrong": "menu = {\"tea\": 15, \"samosa\": 20}\nprint(menu[\"Tea\"])",
+    "error": "  File \"pizza.py\", line 2, in <module>\nKeyError: 'Tea'",
+    "fixed": "menu = {\"tea\": 15, \"samosa\": 20}\nprint(menu[\"tea\"])",
+    "why": "The key must match exactly. \"Tea\" and \"tea\" are different. Use .lower() on typed text to make it small."
+  },
+  "pun": "I looked up \"patience\" in my dictionary. KeyError.",
+  "challenge": "Make a dictionary with 3 friends and their favourite food. Ask for a name, print the food.",
+  "challengeAnswer": "See the scene after the challenge.",
+  "shorts": []
+}

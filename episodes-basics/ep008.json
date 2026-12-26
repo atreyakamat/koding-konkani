@@ -1,0 +1,578 @@
+{
+  "lang": "basics",
+  "ep": 8,
+  "title": "Too many choices",
+  "module": 2,
+  "lengthSec": 449,
+  "colours": {
+    "bg": "#FFF4EC",
+    "accent": "#FFB88A"
+  },
+  "learningGoals": [
+    "choose between many options with elif",
+    "join questions with and, or, not",
+    "put checks in the right order"
+  ],
+  "youtube": {
+    "title": "elif, and, or, not",
+    "description": "elif, and, or, not",
+    "chapters": [
+      {
+        "t": "0:00",
+        "label": "elif, and, or, not"
+      }
+    ],
+    "tags": [
+      "programming basics"
+    ],
+    "thumbnail": {
+      "text": "TOO MANY CHOICES",
+      "visual": "",
+      "pose": ""
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "template": "title-card",
+      "startSec": 0.0,
+      "lengthSec": 12.4,
+      "onScreen": "Too many choices",
+      "animation": "title",
+      "sfx": [
+        "thud",
+        "claw-click"
+      ],
+      "narration": "Chapter eight. A family of nine sits down. They want to order. Each person changes their mind twice. Compu, stay strong.",
+      "props": {
+        "title": "Too many choices",
+        "sticker": "CHAPTER 8",
+        "moduleLabel": null
+      }
+    },
+    {
+      "id": 2,
+      "template": "code-explain",
+      "startSec": 12.0,
+      "lengthSec": 32.9,
+      "onScreen": "Code: menu.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "For more than two choices, we use a new word. [HL 1] [TRACK order=coffee] The customer types coffee. [HL 2] Is it tea? No. Go down. [HL 4] Then comes elif. It is short for else if. Is it coffee? Yes! [HL 5] So we print twenty five. [HL 6] And now, Compu skips everything below. He does not even look at soda. [HL 8] If nothing matches, else says sorry. Every polite shop needs an else.",
+      "code": {
+        "file": "menu.py",
+        "source": "order = input(\"Your drink? \")\nif order == \"tea\":\n    print(\"Rs 15\")\nelif order == \"coffee\":\n    print(\"Rs 25\")\nelif order == \"soda\":\n    print(\"Rs 30\")\nelse:\n    print(\"Sorry, not today.\")",
+        "output": "Your drink? coffee\nRs 25"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python menu.py",
+        "labels": {
+          "1": "The customer types coffee.",
+          "2": "Is it tea?",
+          "4": "Then comes elif.",
+          "5": "So we print twenty five.",
+          "6": "And now, Compu skips everything below.",
+          "8": "If nothing matches, else says sorry."
+        },
+        "output": "Your drink? coffee\nRs 25"
+      }
+    },
+    {
+      "id": 3,
+      "template": "concept-slide",
+      "startSec": 44.5,
+      "lengthSec": 35.6,
+      "onScreen": "Is it tea? | No, go down -> Is it coffee? | Yes! Stop here -> Is it soda? | Never asked",
+      "animation": "picture",
+      "sfx": [],
+      "narration": "Think of a row of doors. Compu knocks on the first door. Wrong one. He knocks on the second door. It opens. He goes in, does the work, and leaves the building. He never knocks on the third door. This matters more than it looks. The first question that is true wins. So the order of your questions is part of your program. And that brings us to exam marks. I am sorry. Take a deep breath.",
+      "props": {
+        "lines": [],
+        "illustration": {
+          "objects": [
+            {
+              "id": "s0",
+              "shape": "card",
+              "text": "Is it tea?",
+              "colour": "cream",
+              "col": 0,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t0",
+              "shape": "box",
+              "text": "No, go down",
+              "colour": "butter",
+              "col": 0,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "id": "s1",
+              "shape": "card",
+              "text": "Is it coffee?",
+              "colour": "cream",
+              "col": 4,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t1",
+              "shape": "box",
+              "text": "Yes! Stop here",
+              "colour": "butter",
+              "col": 4,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "id": "s2",
+              "shape": "card",
+              "text": "Is it soda?",
+              "colour": "cream",
+              "col": 8,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t2",
+              "shape": "box",
+              "text": "Never asked",
+              "colour": "mint",
+              "col": 8,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.01,
+              "do": "show",
+              "target": "s0"
+            },
+            {
+              "t": 0.03,
+              "do": "show",
+              "target": "s1"
+            },
+            {
+              "t": 0.05,
+              "do": "show",
+              "target": "s2"
+            },
+            {
+              "t": 0.12,
+              "do": "show",
+              "target": "t0"
+            },
+            {
+              "t": 0.12,
+              "do": "stamp",
+              "target": "t0",
+              "sfx": "pop"
+            },
+            {
+              "t": 0.12,
+              "do": "glow",
+              "target": "s0"
+            },
+            {
+              "t": 0.348,
+              "do": "move",
+              "target": "t0",
+              "to": [
+                4,
+                1
+              ],
+              "sfx": "whoosh"
+            },
+            {
+              "t": 0.373,
+              "do": "show",
+              "target": "t1"
+            },
+            {
+              "t": 0.373,
+              "do": "stamp",
+              "target": "t1",
+              "sfx": "pop"
+            },
+            {
+              "t": 0.373,
+              "do": "glow",
+              "target": "s1"
+            },
+            {
+              "t": 0.373,
+              "do": "hide",
+              "target": "t0"
+            },
+            {
+              "t": 0.602,
+              "do": "move",
+              "target": "t1",
+              "to": [
+                8,
+                1
+              ],
+              "sfx": "whoosh"
+            },
+            {
+              "t": 0.627,
+              "do": "show",
+              "target": "t2"
+            },
+            {
+              "t": 0.627,
+              "do": "stamp",
+              "target": "t2",
+              "sfx": "ding"
+            },
+            {
+              "t": 0.627,
+              "do": "glow",
+              "target": "s2"
+            },
+            {
+              "t": 0.627,
+              "do": "hide",
+              "target": "t1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "template": "code-explain",
+      "startSec": 79.7,
+      "lengthSec": 38.5,
+      "onScreen": "Code: marks_wrong.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "[HL 1] [TRACK marks=92] Asha has ninety two marks. Wonderful. [HL 2] The first question. Is ninety two thirty five or more? Yes. [HL 3] So Compu prints, pass. And he leaves. [HL 4] He never reaches the question about seventy five. [HL 5] Asha gets no distinction. Asha's mother wants to speak to Compu. There is no red message here. Python is happy. Only the answer is wrong. This kind of mistake is called a logic error. It is the sneaky kind.",
+      "code": {
+        "file": "marks_wrong.py",
+        "source": "marks = 92\nif marks >= 35:\n    print(\"Pass\")\nelif marks >= 75:\n    print(\"Distinction!\")",
+        "output": "Pass"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python marks_wrong.py",
+        "labels": {
+          "1": "Asha has ninety two marks.",
+          "2": "The first question.",
+          "3": "So Compu prints, pass.",
+          "4": "He never reaches the question about seventy five.",
+          "5": "Asha gets no distinction."
+        },
+        "output": "Pass"
+      }
+    },
+    {
+      "id": 5,
+      "template": "code-explain",
+      "startSec": 117.8,
+      "lengthSec": 33.8,
+      "onScreen": "Code: marks_ok.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "The cure is simple. Ask the hardest question first. [HL 1] [TRACK marks=92] Ninety two. [HL 2] Is it seventy five or more? Yes. [HL 3] Distinction! [HL 4] Only the people who fail that test reach this line. Is it thirty five or more? [HL 5] Then they pass. [HL 6] And everyone else [HL 7] gets a kind message. When you check numbers in steps, start at one end, and walk in one direction. Do not jump around like a monkey on a tin roof.",
+      "code": {
+        "file": "marks_ok.py",
+        "source": "marks = 92\nif marks >= 75:\n    print(\"Distinction!\")\nelif marks >= 35:\n    print(\"Pass\")\nelse:\n    print(\"Next time, promise.\")",
+        "output": "Distinction!"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python marks_ok.py",
+        "labels": {
+          "1": "Ninety two.",
+          "2": "Is it seventy five or more?",
+          "3": "Distinction!",
+          "4": "Only the people who fail that test reach this line.",
+          "5": "Then they pass.",
+          "6": "And everyone else",
+          "7": "gets a kind message."
+        },
+        "output": "Distinction!"
+      }
+    },
+    {
+      "id": 6,
+      "template": "concept-slide",
+      "startSec": 151.2,
+      "lengthSec": 42.4,
+      "onScreen": "Table: Word, True when, Example",
+      "animation": "table",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Sometimes one question is not enough. You can join questions with three small words. And. Both answers must be true. You are hungry, and you have money. Then you eat. If one is missing, you only smell the food. Or. At least one answer must be true. Tea, or coffee. Either one makes you a pleasant person. And not. It turns the answer around. Not raining. So not true is false, and not false is true. Read them in English, and they mean what they say.",
+      "diagram": {
+        "kind": "table",
+        "headers": [
+          "Word",
+          "True when",
+          "Example"
+        ],
+        "rows": [
+          [
+            "and",
+            "both are true",
+            "hungry and has money"
+          ],
+          [
+            "or",
+            "at least one is true",
+            "tea or coffee"
+          ],
+          [
+            "not",
+            "it turns the answer around",
+            "not raining"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "template": "code-explain",
+      "startSec": 193.2,
+      "lengthSec": 33.7,
+      "onScreen": "Code: discount.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Let us use them. [HL 1] [TRACK age=67] A customer who is sixty seven. [HL 2] [TRACK day=Sun] On a Sunday. [HL 3] Is the age sixty or more, and is it Sunday? Both are true. [HL 4] So, half price. If either one is false, there is no discount. [HL 5] Now, or. Is it Saturday, or is it Sunday? One true answer is enough. [HL 6] So there is live music. The live music is Xecxec, tapping on a coconut. It is free, and it is worth every rupee.",
+      "code": {
+        "file": "discount.py",
+        "source": "age = 67\nday = \"Sun\"\nif age >= 60 and day == \"Sun\":\n    print(\"Half price for you!\")\nif day == \"Sat\" or day == \"Sun\":\n    print(\"Live music tonight.\")",
+        "output": "Half price for you!\nLive music tonight."
+      },
+      "props": {
+        "lang": "python",
+        "command": "python discount.py",
+        "labels": {
+          "1": "A customer who is sixty seven.",
+          "2": "On a Sunday.",
+          "3": "Is the age sixty or more, and is it Sunday?",
+          "4": "So, half price.",
+          "5": "Now, or.",
+          "6": "So there is live music."
+        },
+        "output": "Half price for you!\nLive music tonight."
+      }
+    },
+    {
+      "id": 8,
+      "template": "bug-of-the-day",
+      "startSec": 226.5,
+      "lengthSec": 41.6,
+      "onScreen": "Bug: weekend.py",
+      "animation": "bug",
+      "sfx": [
+        "buzzer",
+        "ding"
+      ],
+      "narration": "This bug has no error message at all. It is Monday. We ask, is the day Saturday, or Sunday? And Compu shouts, weekend! On a Monday! That is just cruel. In English, the sentence sounds fine. But Compu sees two separate questions. Is the day Saturday? No. And then only the word Sunday, alone. A piece of text that is not empty counts as true. So the answer is always yes. Write the full question both times. Day equals Saturday, or day equals Sunday.",
+      "bug": {
+        "wrong": "day = \"Mon\"\nif day == \"Sat\" or \"Sun\":\n    print(\"Weekend!\")",
+        "error": "No red message. It says Weekend! on a Monday.",
+        "fixed": "day = \"Mon\"\nif day == \"Sat\" or day == \"Sun\":\n    print(\"Weekend!\")",
+        "why": "Write the full question on both sides of or. Python treats a lonely text such as \"Sun\" as True."
+      },
+      "props": {
+        "wrongCode": "day = \"Mon\"\nif day == \"Sat\" or \"Sun\":\n    print(\"Weekend!\")",
+        "fixedCode": "day = \"Mon\"\nif day == \"Sat\" or day == \"Sun\":\n    print(\"Weekend!\")",
+        "error": "No red message. It says Weekend! on a Monday.",
+        "errorOverride": {
+          "lines": [
+            "No red message. It says Weekend! on a Monday."
+          ]
+        },
+        "why": "Write the full question on both sides of or. Python treats a lonely text such as \"Sun\" as True.",
+        "wrongIsCode": true,
+        "fixedIsCode": true,
+        "lang": "python",
+        "command": "python weekend.py",
+        "culprit": {
+          "wrong": 2,
+          "fixed": 2
+        }
+      }
+    },
+    {
+      "id": 9,
+      "template": "code-explain",
+      "startSec": 267.7,
+      "lengthSec": 40.3,
+      "onScreen": "Code: nested.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "You can also put an if inside an if. [HL 1] [TRACK item=tea] They want tea. [HL 2] [TRACK milk=no] Without milk. [HL 3] First question. Is it tea? Yes, so we go inside. [HL 4] Second question. With milk? No. [HL 6] So we take the inside else. [HL 7] And print black tea. See how the spaces grow? Four, and then eight. Each step to the right is one question deeper. If your code reaches the right side of the screen, stop. Drink some water. There is usually a simpler way.",
+      "code": {
+        "file": "nested.py",
+        "source": "item = \"tea\"\nmilk = \"no\"\nif item == \"tea\":\n    if milk == \"yes\":\n        print(\"Milk tea\")\n    else:\n        print(\"Black tea\")",
+        "output": "Black tea"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python nested.py",
+        "labels": {
+          "1": "They want tea.",
+          "2": "Without milk.",
+          "3": "First question.",
+          "4": "Second question.",
+          "6": "So we take the inside else.",
+          "7": "And print black tea."
+        },
+        "output": "Black tea"
+      }
+    },
+    {
+      "id": 10,
+      "template": "code-explain",
+      "startSec": 307.6,
+      "lengthSec": 35.4,
+      "onScreen": "Code: quiz.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Quick quiz. The number is fifteen. Do we see A, or B, or both? [HL 1] [TRACK n=15] Fifteen. [HL 2] Is it greater than ten? Yes. [HL 3] So we see A. [HL 4] Now look closely. This line says if, not elif. It is a completely new question. Is fifteen greater than five? Yes. [HL 5] So we see B too. With elif, we get only A. An if starts a new conversation. An elif continues the old one.",
+      "code": {
+        "file": "quiz.py",
+        "source": "n = 15\nif n > 10:\n    print(\"A\")\nif n > 5:\n    print(\"B\")",
+        "output": "A\nB"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python quiz.py",
+        "labels": {
+          "1": "Fifteen.",
+          "2": "Is it greater than ten?",
+          "3": "So we see A.",
+          "4": "Now look closely.",
+          "5": "So we see B too."
+        },
+        "output": "A\nB"
+      }
+    },
+    {
+      "id": 11,
+      "template": "pun-card",
+      "startSec": 342.6,
+      "lengthSec": 6.8,
+      "onScreen": "\"Tea or coffee?\" The programmer said \"Yes.\"",
+      "animation": "joke",
+      "sfx": [
+        "rimshot"
+      ],
+      "narration": "A waiter asks a programmer, do you want tea or coffee? The programmer says, yes.",
+      "props": {
+        "pun": "\"Tea or coffee?\" The programmer said \"Yes.\""
+      }
+    },
+    {
+      "id": 12,
+      "template": "challenge",
+      "startSec": 349.0,
+      "lengthSec": 31.2,
+      "onScreen": "Ask for the temperature. Print: cold (below 20), nice (20 to 30) or too hot (above 30).",
+      "animation": "challenge",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Your challenge. Ask for the temperature. Below twenty, print, cold, wear a sweater. In Goa, people wear one at twenty four. From twenty to thirty, print, nice. Above thirty, print, too hot, stay under the fan. Use if, elif and else. And test the edges. What does your program say for exactly twenty? What about exactly thirty? Pause, and write it.",
+      "props": {
+        "task": "Ask for the temperature. Print: cold (below 20), nice (20 to 30) or too hot (above 30)."
+      }
+    },
+    {
+      "id": 13,
+      "template": "code-explain",
+      "startSec": 379.8,
+      "lengthSec": 37.0,
+      "onScreen": "Code: weather.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Here is mine. [HL 1] [TRACK t=30] We test the edge, thirty. [HL 2] Is it less than twenty? No. [HL 4] Is it thirty or less? Yes. [HL 5] So it is nice. Notice something clever. We never wrote, twenty or more, and thirty or less. We did not need to. If Compu reached the second question, the first one was already false. So the temperature must be twenty or more. [HL 6] Everything above thirty [HL 7] goes to else. Let the order do the work for you.",
+      "code": {
+        "file": "weather.py",
+        "source": "t = int(input(\"Temperature? \"))\nif t < 20:\n    print(\"Cold. Sweater time.\")\nelif t <= 30:\n    print(\"Nice.\")\nelse:\n    print(\"Too hot. Find a fan.\")",
+        "output": "Temperature? 30\nNice."
+      },
+      "props": {
+        "lang": "python",
+        "command": "python weather.py",
+        "labels": {
+          "1": "We test the edge, thirty.",
+          "2": "Is it less than twenty?",
+          "4": "Is it thirty or less?",
+          "5": "So it is nice.",
+          "6": "Everything above thirty",
+          "7": "goes to else."
+        },
+        "output": "Temperature? 30\nNice."
+      }
+    },
+    {
+      "id": 14,
+      "template": "concept-slide",
+      "startSec": 416.4,
+      "lengthSec": 33.0,
+      "onScreen": "elif adds more choices / The first true question wins / and: both. or: at least one. not: turn it around / Test the edges",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Recap. Elif gives you more choices. The first true question wins, so order matters. And needs both. Or needs one. Not turns it around. And always test the edges. Compu can now decide. But he does everything only once. Tomorrow a wedding party wants two hundred teas. We are not writing print two hundred times. In the next chapter, we learn to repeat.",
+      "props": {
+        "lines": [
+          "elif adds more choices",
+          "The first true question wins",
+          "and: both. or: at least one. not: turn it around",
+          "Test the edges"
+        ],
+        "analogy": null
+      }
+    }
+  ],
+  "bug": {
+    "wrong": "day = \"Mon\"\nif day == \"Sat\" or \"Sun\":\n    print(\"Weekend!\")",
+    "error": "No red message. It says Weekend! on a Monday.",
+    "fixed": "day = \"Mon\"\nif day == \"Sat\" or day == \"Sun\":\n    print(\"Weekend!\")",
+    "why": "Write the full question on both sides of or. Python treats a lonely text such as \"Sun\" as True."
+  },
+  "pun": "\"Tea or coffee?\" The programmer said \"Yes.\"",
+  "challenge": "Ask for the temperature. Print: cold (below 20), nice (20 to 30) or too hot (above 30).",
+  "challengeAnswer": "See the scene after the challenge.",
+  "shorts": []
+}

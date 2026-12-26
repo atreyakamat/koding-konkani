@@ -1,0 +1,572 @@
+{
+  "lang": "basics",
+  "ep": 10,
+  "title": "Again, ten times",
+  "module": 7,
+  "lengthSec": 453,
+  "colours": {
+    "bg": "#BFD7FF",
+    "accent": "#FFB88A"
+  },
+  "learningGoals": [
+    "repeat a known number of times",
+    "use range",
+    "add things up in a loop"
+  ],
+  "youtube": {
+    "title": "for loops and range",
+    "description": "for loops and range",
+    "chapters": [
+      {
+        "t": "0:00",
+        "label": "for loops and range"
+      }
+    ],
+    "tags": [
+      "programming basics"
+    ],
+    "thumbnail": {
+      "text": "AGAIN, TEN TIMES",
+      "visual": "",
+      "pose": ""
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "template": "title-card",
+      "startSec": 0.0,
+      "lengthSec": 10.5,
+      "onScreen": "Again, ten times",
+      "animation": "title",
+      "sfx": [
+        "thud",
+        "claw-click"
+      ],
+      "narration": "Chapter ten. The Crab Shack has ten tables. Compu has one cloth. Every table must be clean by six o'clock.",
+      "props": {
+        "title": "Again, ten times",
+        "sticker": "CHAPTER 10",
+        "moduleLabel": null
+      }
+    },
+    {
+      "id": 2,
+      "template": "code-explain",
+      "startSec": 10.1,
+      "lengthSec": 35.4,
+      "onScreen": "Code: tables.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "When you know how many times, use a for loop. [HL 1] [TRACK table=1] Read it like English. For each table, in the range from one to five. Compu makes a box called table, and puts one in it. [HL 2] He cleans table one. Then he goes back, [TRACK table=2] and the box is two by itself. [TRACK table=3] Then three. [TRACK table=4] Then four. We do not add one. The loop does it for us. [HL 3] And then, all clean. But wait. We said, one to five. Where is table five?",
+      "code": {
+        "file": "tables.py",
+        "source": "for table in range(1, 5):\n    print(\"Cleaning table\", table)\nprint(\"All clean!\")",
+        "output": "Cleaning table 1\nCleaning table 2\nCleaning table 3\nCleaning table 4\nAll clean!"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python tables.py",
+        "labels": {
+          "1": "Read it like English.",
+          "2": "He cleans table one.",
+          "3": "And then, all clean."
+        },
+        "output": "Cleaning table 1\nCleaning table 2\nCleaning table 3\nCleaning table 4\nAll clean!"
+      }
+    },
+    {
+      "id": 3,
+      "template": "concept-slide",
+      "startSec": 45.1,
+      "lengthSec": 43.5,
+      "onScreen": "range(1, 5) gives 1, 2, 3, 4 / The end number is not included / range(5) gives 0, 1, 2, 3, 4",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Here is the strange thing about range. It starts at the first number, and it stops before the last one. So the range from one to five gives one, two, three, four. It is like a bus that goes to Margao, but stops just before Margao. Why? The designers had good reasons. You only have to remember it. If you want ten to be included, write eleven. And if you give only one number, range starts from zero. Range of five gives zero, one, two, three, four. That is still five numbers. Count them on your fingers. Xecxec can use his legs.",
+      "props": {
+        "lines": [
+          "range(1, 5) gives 1, 2, 3, 4",
+          "The end number is not included",
+          "range(5) gives 0, 1, 2, 3, 4"
+        ],
+        "analogy": {
+          "title": "Think of it like this",
+          "body": "A bus that stops just before the last stop."
+        }
+      }
+    },
+    {
+      "id": 4,
+      "template": "concept-slide",
+      "startSec": 88.2,
+      "lengthSec": 29.3,
+      "onScreen": "Table: You write, You get",
+      "animation": "table",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Range has a few more tricks. One number means, start at zero, and stop before this. Two numbers mean, start here, and stop before there. A third number is the step. From zero to ten, in steps of two, gives the even numbers. And the step can be negative. From three down to zero, with step minus one, gives three, two, one. That is useful for rockets, and for New Year's Eve.",
+      "diagram": {
+        "kind": "table",
+        "headers": [
+          "You write",
+          "You get"
+        ],
+        "rows": [
+          [
+            "range(3)",
+            "0, 1, 2"
+          ],
+          [
+            "range(1, 4)",
+            "1, 2, 3"
+          ],
+          [
+            "range(0, 10, 2)",
+            "0, 2, 4, 6, 8"
+          ],
+          [
+            "range(3, 0, -1)",
+            "3, 2, 1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "template": "code-explain",
+      "startSec": 117.1,
+      "lengthSec": 36.0,
+      "onScreen": "Code: times.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Remember standing in class, and saying the seven times table? With your eyes on the ceiling, as if the answer was written there? [HL 1] [TRACK n=7] Now we ask for any number. Seven. [HL 2] [TRACK i=1] The loop box is called i. It is short, and it is a tradition for counters. [HL 3] And inside the curly brackets we can even do maths. Seven times one is seven. [TRACK i=2] Then fourteen, [TRACK i=3] twenty one, [TRACK i=4] twenty eight, [TRACK i=5] and thirty five. Three lines of code. Your teacher can finally relax.",
+      "code": {
+        "file": "times.py",
+        "source": "n = int(input(\"Which table? \"))\nfor i in range(1, 6):\n    print(f\"{n} x {i} = {n * i}\")",
+        "output": "Which table? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python times.py",
+        "labels": {
+          "1": "Now we ask for any number.",
+          "2": "The loop box is called i.",
+          "3": "And inside the curly brackets we can even do maths."
+        },
+        "output": "Which table? 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35"
+      }
+    },
+    {
+      "id": 6,
+      "template": "code-explain",
+      "startSec": 152.7,
+      "lengthSec": 39.1,
+      "onScreen": "Code: week.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "A loop can also collect things. [HL 1] [TRACK total=0] We start with an empty total, before the loop. [HL 2] [TRACK day=1] Seven days. Remember, eight is not included. [HL 3] [TRACK cups=10] The stall gets more popular every day. Ten cups on day one, twenty on day two, and so on. [HL 4] [TRACK total=10] We add today's cups to the total. [TRACK day=7] [TRACK total=280] After seven days, [HL 5] we print the total. Two hundred and eighty cups. This pattern is everywhere. Start at zero, go around, and add. Your phone counts your steps like this. Then it tells you to walk more.",
+      "code": {
+        "file": "week.py",
+        "source": "total = 0\nfor day in range(1, 8):\n    cups = day * 10\n    total = total + cups\nprint(\"Cups this week:\", total)",
+        "output": "Cups this week: 280"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python week.py",
+        "labels": {
+          "1": "We start with an empty total, before the loop.",
+          "2": "Seven days.",
+          "3": "The stall gets more popular every day.",
+          "4": "We add today's cups to the total.",
+          "5": "we print the total."
+        },
+        "output": "Cups this week: 280"
+      }
+    },
+    {
+      "id": 7,
+      "template": "algorithm-bars",
+      "startSec": 191.4,
+      "lengthSec": 37.6,
+      "onScreen": "Bars",
+      "animation": "bars",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Here is that week as bars. The yellow bar is the day that Compu looks at now. The green bars are already in the total. Watch the total grow in your head. Ten. Thirty. Sixty. One hundred. One hundred and fifty. Two hundred and ten. Two hundred and eighty. The loop touches each bar once, and never forgets one. Now imagine the same job by hand, with a pencil, after a long day, while somebody asks you for extra chutney.",
+      "trace": [
+        {
+          "step": 1,
+          "array": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70
+          ],
+          "compare": [
+            0,
+            0
+          ]
+        },
+        {
+          "step": 2,
+          "array": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70
+          ],
+          "compare": [
+            1,
+            1
+          ],
+          "sorted": [
+            0
+          ]
+        },
+        {
+          "step": 3,
+          "array": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70
+          ],
+          "compare": [
+            2,
+            2
+          ],
+          "sorted": [
+            0,
+            1
+          ]
+        },
+        {
+          "step": 4,
+          "array": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70
+          ],
+          "compare": [
+            3,
+            3
+          ],
+          "sorted": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "step": 5,
+          "array": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70
+          ],
+          "compare": [
+            4,
+            4
+          ],
+          "sorted": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "step": 6,
+          "array": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70
+          ],
+          "compare": [
+            5,
+            5
+          ],
+          "sorted": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "step": 7,
+          "array": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70
+          ],
+          "compare": [
+            6,
+            6
+          ],
+          "sorted": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "step": 8,
+          "array": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70
+          ],
+          "sorted": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "template": "code-explain",
+      "startSec": 228.6,
+      "lengthSec": 31.7,
+      "onScreen": "Code: stars.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Loops can draw too. [HL 1] [TRACK row=1] Five rows. [HL 2] A star, times the row number. Remember, text times a number repeats the text. That was a bug in chapter six. Today it is a feature. [TRACK row=2] Row two has two stars, [TRACK row=5] and row five has five. It looks like stairs, or a very small Christmas tree that leaned on the wall. Teachers love this exercise. Change the star to another letter, and make it your own.",
+      "code": {
+        "file": "stars.py",
+        "source": "for row in range(1, 6):\n    print(\"*\" * row)",
+        "output": "*\n**\n***\n****\n*****"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python stars.py",
+        "labels": {
+          "1": "Five rows.",
+          "2": "A star, times the row number."
+        },
+        "output": "*\n**\n***\n****\n*****"
+      }
+    },
+    {
+      "id": 9,
+      "template": "bug-of-the-day",
+      "startSec": 259.9,
+      "lengthSec": 35.9,
+      "onScreen": "Bug: shout.py",
+      "animation": "bug",
+      "sfx": [
+        "buzzer",
+        "ding"
+      ],
+      "narration": "A quick bug. We want to shout three times. But the second line has no spaces in front. So Python says, indentation error. Expected an indented block. In normal words, boss, you said, repeat this, and then you did not tell me what this is. After every colon, the next line moves to the right. If, else, while, for. They are all the same. Colon, enter, four spaces. Most editors do it for you when you press enter after the colon.",
+      "bug": {
+        "wrong": "for i in range(3):\nprint(\"Tea! Hot tea!\")",
+        "error": "  File \"shout.py\", line 2\nIndentationError: expected an indented block",
+        "fixed": "for i in range(3):\n    print(\"Tea! Hot tea!\")",
+        "why": "The line after a colon must move four spaces to the right. That is how Python knows what to repeat."
+      },
+      "props": {
+        "wrongCode": "for i in range(3):\nprint(\"Tea! Hot tea!\")",
+        "fixedCode": "for i in range(3):\n    print(\"Tea! Hot tea!\")",
+        "error": "  File \"shout.py\", line 2\nIndentationError: expected an indented block",
+        "errorOverride": {
+          "lines": [
+            "  File \"shout.py\", line 2",
+            "IndentationError: expected an indented block"
+          ]
+        },
+        "why": "The line after a colon must move four spaces to the right. That is how Python knows what to repeat.",
+        "wrongIsCode": true,
+        "fixedIsCode": true,
+        "lang": "python",
+        "command": "python shout.py",
+        "culprit": {
+          "wrong": 2,
+          "fixed": 2
+        }
+      }
+    },
+    {
+      "id": 10,
+      "template": "code-explain",
+      "startSec": 295.4,
+      "lengthSec": 37.2,
+      "onScreen": "Code: quiz.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Quick quiz. What is x at the end? Is it four, six or ten? [HL 1] [TRACK x=0] We start at zero. [HL 2] Range of four. That gives zero, one, two, three. Four numbers, but no four. [HL 3] [TRACK i=0] We add zero. Nothing happens. [TRACK i=1] [TRACK x=1] Add one. That makes one. [TRACK i=2] [TRACK x=3] Add two. Three. [TRACK i=3] [TRACK x=6] Add three. Six. [HL 4] So the answer is six. If you said ten, you added the four. The bus stops before the last stop.",
+      "code": {
+        "file": "quiz.py",
+        "source": "x = 0\nfor i in range(4):\n    x = x + i\nprint(x)",
+        "output": "6"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python quiz.py",
+        "labels": {
+          "1": "We start at zero.",
+          "2": "Range of four.",
+          "3": "We add zero.",
+          "4": "So the answer is six."
+        },
+        "output": "6"
+      }
+    },
+    {
+      "id": 11,
+      "template": "pun-card",
+      "startSec": 332.2,
+      "lengthSec": 7.1,
+      "onScreen": "Why do programmers start counting at zero? The first one is on the house.",
+      "animation": "joke",
+      "sfx": [
+        "rimshot"
+      ],
+      "narration": "Why do programmers start counting at zero? Because the first one is on the house.",
+      "props": {
+        "pun": "Why do programmers start counting at zero? The first one is on the house."
+      }
+    },
+    {
+      "id": 12,
+      "template": "challenge",
+      "startSec": 338.9,
+      "lengthSec": 35.2,
+      "onScreen": "FizzBuzz, Goa style: count 1 to 15. Say Tea for 3, 6, 9... and Pao for 5, 10, 15.",
+      "animation": "challenge",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "This is a famous challenge. Companies have asked it in real interviews. Count from one to fifteen. If the number divides by three, print tea. If it divides by five, print pao. If it divides by both, print tea pao. Otherwise, print the number. Two hints. Use the percent sign to check what is left over. And think about chapter eight. Which question must come first? Pause, and take your time.",
+      "props": {
+        "task": "FizzBuzz, Goa style: count 1 to 15. Say Tea for 3, 6, 9... and Pao for 5, 10, 15."
+      }
+    },
+    {
+      "id": 13,
+      "template": "code-explain",
+      "startSec": 373.7,
+      "lengthSec": 40.7,
+      "onScreen": "Code: teapao.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Here is the answer. [HL 1] [TRACK n=1] One to fifteen, so we write sixteen. [HL 2] The special case comes first. Does it divide by three, and by five? [HL 3] Then print both. [HL 4] Only three? [HL 5] Tea. [HL 6] Only five? [HL 7] Pao. [HL 8] And everything else [HL 9] is just the number. [TRACK n=15] If we ask about three first, then fifteen only says tea, and we never see tea pao. The first true question wins. If you solved this alone, be proud. If you did not, watch it once more. Then close this, and write it from memory.",
+      "code": {
+        "file": "teapao.py",
+        "source": "for n in range(1, 16):\n    if n % 3 == 0 and n % 5 == 0:\n        print(\"Tea Pao\")\n    elif n % 3 == 0:\n        print(\"Tea\")\n    elif n % 5 == 0:\n        print(\"Pao\")\n    else:\n        print(n)",
+        "output": "1\n2\nTea\n4\nPao\nTea\n7\n8\nTea\nPao\n11\nTea\n13\n14\nTea Pao"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python teapao.py",
+        "labels": {
+          "1": "One to fifteen, so we write sixteen.",
+          "2": "The special case comes first.",
+          "3": "Then print both.",
+          "4": "Only three?",
+          "5": "Tea.",
+          "6": "Only five?",
+          "7": "Pao.",
+          "8": "And everything else",
+          "9": "is just the number."
+        },
+        "output": "1\n2\nTea\n4\nPao\nTea\n7\n8\nTea\nPao\n11\nTea\n13\n14\nTea Pao"
+      }
+    },
+    {
+      "id": 14,
+      "template": "concept-slide",
+      "startSec": 414.0,
+      "lengthSec": 38.7,
+      "onScreen": "for repeats a known number of times / range stops before the last number / Start at 0, loop, add: that is a total",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Recap. A for loop repeats a known number of times. Range stops before the last number. And start at zero, loop, and add, gives you a total. If you know the count, use for. If you do not, use while. More than half of the video is behind you now. Stand up. Stretch. Drink some water. Tell someone that you made a game. Then come back, because next we fix a big problem. Compu can remember one order. The customers have twelve.",
+      "props": {
+        "lines": [
+          "for repeats a known number of times",
+          "range stops before the last number",
+          "Start at 0, loop, add: that is a total"
+        ],
+        "analogy": {
+          "title": "When to use which",
+          "body": "You know the count: for. You do not: while."
+        }
+      }
+    }
+  ],
+  "bug": {
+    "wrong": "for i in range(3):\nprint(\"Tea! Hot tea!\")",
+    "error": "  File \"shout.py\", line 2\nIndentationError: expected an indented block",
+    "fixed": "for i in range(3):\n    print(\"Tea! Hot tea!\")",
+    "why": "The line after a colon must move four spaces to the right. That is how Python knows what to repeat."
+  },
+  "pun": "Why do programmers start counting at zero? The first one is on the house.",
+  "challenge": "FizzBuzz, Goa style: count 1 to 15. Say Tea for 3, 6, 9... and Pao for 5, 10, 15.",
+  "challengeAnswer": "See the scene after the challenge.",
+  "shorts": []
+}

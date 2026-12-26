@@ -1,0 +1,594 @@
+{
+  "lang": "basics",
+  "ep": 4,
+  "title": "Boxes with names",
+  "module": 3,
+  "lengthSec": 402,
+  "colours": {
+    "bg": "#B8F2D0",
+    "accent": "#1E2A4A"
+  },
+  "learningGoals": [
+    "store a value under a name",
+    "change it later",
+    "choose good names"
+  ],
+  "youtube": {
+    "title": "Variables",
+    "description": "Variables",
+    "chapters": [
+      {
+        "t": "0:00",
+        "label": "Variables"
+      }
+    ],
+    "tags": [
+      "programming basics"
+    ],
+    "thumbnail": {
+      "text": "BOXES WITH NAMES",
+      "visual": "",
+      "pose": ""
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "template": "title-card",
+      "startSec": 0.0,
+      "lengthSec": 9.9,
+      "onScreen": "Boxes with names",
+      "animation": "title",
+      "sfx": [
+        "thud",
+        "claw-click"
+      ],
+      "narration": "Chapter four. Open any kitchen in India, and you find a shelf full of steel boxes. Today, Compu gets his own shelf.",
+      "props": {
+        "title": "Boxes with names",
+        "sticker": "CHAPTER 4",
+        "moduleLabel": null
+      }
+    },
+    {
+      "id": 2,
+      "template": "concept-slide",
+      "startSec": 9.5,
+      "lengthSec": 32.7,
+      "onScreen": "A variable is a name for a value / You choose the name / Compu remembers the value",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "In every kitchen there is a row of boxes. One has sugar. One has tea. One is a biscuit tin, and it has sewing thread in it. We have all been hurt by that tin. A variable is a box with a label. You put a value inside, and you write a name on the outside. Later you say the name, and Compu gives you what is inside. That is all it is. The word sounds difficult. The idea is a dabba.",
+      "props": {
+        "lines": [
+          "A variable is a name for a value",
+          "You choose the name",
+          "Compu remembers the value"
+        ],
+        "analogy": {
+          "title": "Think of it like this",
+          "body": "A steel dabba with a label on it."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "template": "code-explain",
+      "startSec": 41.8,
+      "lengthSec": 35.9,
+      "onScreen": "Code: price.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "[HL 1] [TRACK tea=15] Here we make our first variable. The name is tea. Then an equals sign. Then the value, fifteen. Read it as, put fifteen in the box called tea. [HL 2] Now we print tea, without quotes. Compu goes to the box, looks inside, and prints fifteen. [HL 3] But here tea is inside quotes. So it is only text. Compu does not open any box. He just prints the word tea. Quotes mean, copy this. No quotes mean, look this up.",
+      "code": {
+        "file": "price.py",
+        "source": "tea = 15\nprint(tea)\nprint(\"tea\")",
+        "output": "15\ntea"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python price.py",
+        "labels": {
+          "1": "Here we make our first variable.",
+          "2": "Now we print tea, without quotes.",
+          "3": "But here tea is inside quotes."
+        },
+        "output": "15\ntea"
+      }
+    },
+    {
+      "id": 4,
+      "template": "memory-boxes",
+      "startSec": 77.3,
+      "lengthSec": 33.0,
+      "onScreen": "Three boxes on Compu's shelf / tea = 18, so the old 15 is gone",
+      "animation": "boxes",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Picture the shelf. One box is called tea, one is called samosa, and one is called pao. Each box holds one value. Now the price of milk goes up, as it always does. We put eighteen in the tea box. What happens to the fifteen? It is gone. A box holds one value at a time. The new value pushes the old one out. The other two boxes do not even notice. They are busy with their own lives.",
+      "memory": {
+        "frames": [
+          {
+            "label": "Three boxes on Compu's shelf",
+            "groups": [
+              {
+                "cells": [
+                  {
+                    "name": "tea",
+                    "value": "15"
+                  },
+                  {
+                    "name": "samosa",
+                    "value": "20"
+                  },
+                  {
+                    "name": "pao",
+                    "value": "40"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "tea = 18, so the old 15 is gone",
+            "groups": [
+              {
+                "cells": [
+                  {
+                    "name": "tea",
+                    "value": "18"
+                  },
+                  {
+                    "name": "samosa",
+                    "value": "20"
+                  },
+                  {
+                    "name": "pao",
+                    "value": "40"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "template": "code-explain",
+      "startSec": 109.9,
+      "lengthSec": 38.6,
+      "onScreen": "Code: change.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "[HL 1] [TRACK cups=3] Three cups sold. [HL 2] We print three. [HL 3] Now look at this line. Cups equals cups plus one. Your maths teacher just fainted. In maths, that is impossible. In Python, the equals sign does not mean, is equal to. It means, put this in the box. So Compu does the right side first. Three plus one is four. [TRACK cups=4] Then he puts four in the box. [HL 4] And now we print four. You will write this line for the rest of your life. It is how computers count.",
+      "code": {
+        "file": "change.py",
+        "source": "cups = 3\nprint(cups)\ncups = cups + 1\nprint(cups)",
+        "output": "3\n4"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python change.py",
+        "labels": {
+          "1": "Three cups sold.",
+          "2": "We print three.",
+          "3": "Now look at this line.",
+          "4": "And now we print four."
+        },
+        "output": "3\n4"
+      }
+    },
+    {
+      "id": 6,
+      "template": "concept-slide",
+      "startSec": 148.1,
+      "lengthSec": 39.2,
+      "onScreen": "Right side | cups + 1 -> Work it out | 3 + 1 = 4 -> Left side | cups gets 4",
+      "animation": "picture",
+      "sfx": [],
+      "narration": "Let us slow that down, because this is where many people get lost. Step one. Compu looks only at the right side. He opens the box, finds three, and adds one. Step two. He has the answer, four, in his hand. Step three. Only now he looks at the left side, and puts four in that box. Right side first, then left side. Always. It is like cooking. First you make the food, and then you put it in the box. The other order is just an empty box, and disappointment.",
+      "props": {
+        "lines": [],
+        "illustration": {
+          "objects": [
+            {
+              "id": "s0",
+              "shape": "card",
+              "text": "Right side",
+              "colour": "cream",
+              "col": 0,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t0",
+              "shape": "box",
+              "text": "cups + 1",
+              "colour": "butter",
+              "col": 0,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "id": "s1",
+              "shape": "card",
+              "text": "Work it out",
+              "colour": "cream",
+              "col": 4,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t1",
+              "shape": "box",
+              "text": "3 + 1 = 4",
+              "colour": "butter",
+              "col": 4,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "id": "s2",
+              "shape": "card",
+              "text": "Left side",
+              "colour": "cream",
+              "col": 8,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t2",
+              "shape": "box",
+              "text": "cups gets 4",
+              "colour": "mint",
+              "col": 8,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.01,
+              "do": "show",
+              "target": "s0"
+            },
+            {
+              "t": 0.03,
+              "do": "show",
+              "target": "s1"
+            },
+            {
+              "t": 0.05,
+              "do": "show",
+              "target": "s2"
+            },
+            {
+              "t": 0.12,
+              "do": "show",
+              "target": "t0"
+            },
+            {
+              "t": 0.12,
+              "do": "stamp",
+              "target": "t0",
+              "sfx": "pop"
+            },
+            {
+              "t": 0.12,
+              "do": "glow",
+              "target": "s0"
+            },
+            {
+              "t": 0.348,
+              "do": "move",
+              "target": "t0",
+              "to": [
+                4,
+                1
+              ],
+              "sfx": "whoosh"
+            },
+            {
+              "t": 0.373,
+              "do": "show",
+              "target": "t1"
+            },
+            {
+              "t": 0.373,
+              "do": "stamp",
+              "target": "t1",
+              "sfx": "pop"
+            },
+            {
+              "t": 0.373,
+              "do": "glow",
+              "target": "s1"
+            },
+            {
+              "t": 0.373,
+              "do": "hide",
+              "target": "t0"
+            },
+            {
+              "t": 0.602,
+              "do": "move",
+              "target": "t1",
+              "to": [
+                8,
+                1
+              ],
+              "sfx": "whoosh"
+            },
+            {
+              "t": 0.627,
+              "do": "show",
+              "target": "t2"
+            },
+            {
+              "t": 0.627,
+              "do": "stamp",
+              "target": "t2",
+              "sfx": "ding"
+            },
+            {
+              "t": 0.627,
+              "do": "glow",
+              "target": "s2"
+            },
+            {
+              "t": 0.627,
+              "do": "hide",
+              "target": "t1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "template": "concept-slide",
+      "startSec": 186.9,
+      "lengthSec": 32.8,
+      "onScreen": "Table: Name, Good or bad, Why",
+      "animation": "table",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "You choose the names, but there are a few rules. Use letters, digits and the underscore. Do not start with a digit. Do not use spaces. If you need two words, join them with an underscore, like tea underscore price. And Compu does not care if the name is good. You could call it banana. But humans read code too. A box called x tells you nothing. It is the biscuit tin with the sewing thread.",
+      "diagram": {
+        "kind": "table",
+        "headers": [
+          "Name",
+          "Good or bad",
+          "Why"
+        ],
+        "rows": [
+          [
+            "tea_price",
+            "Good",
+            "Says what it is"
+          ],
+          [
+            "x",
+            "Weak",
+            "Says nothing"
+          ],
+          [
+            "2tea",
+            "Not allowed",
+            "Starts with a digit"
+          ],
+          [
+            "tea price",
+            "Not allowed",
+            "Has a space"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "template": "code-explain",
+      "startSec": 219.3,
+      "lengthSec": 31.2,
+      "onScreen": "Code: bill.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Now variables start to work together. [HL 1] [TRACK tea_price=15] The price of one tea. [HL 2] [TRACK cups=4] The number of cups. [HL 3] The star means multiply. Fifteen times four. [TRACK bill=60] Compu puts sixty in a new box called bill. [HL 4] Then we print some text, a comma, and the bill. The comma lets you print two things, and it adds a space between them. Tomorrow the price changes? Change one line, and the whole bill is right.",
+      "code": {
+        "file": "bill.py",
+        "source": "tea_price = 15\ncups = 4\nbill = tea_price * cups\nprint(\"Your bill is\", bill)",
+        "output": "Your bill is 60"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python bill.py",
+        "labels": {
+          "1": "The price of one tea.",
+          "2": "The number of cups.",
+          "3": "The star means multiply.",
+          "4": "Then we print some text, a comma, and the bill."
+        },
+        "output": "Your bill is 60"
+      }
+    },
+    {
+      "id": 9,
+      "template": "bug-of-the-day",
+      "startSec": 250.1,
+      "lengthSec": 33.3,
+      "onScreen": "Bug: shop.py",
+      "animation": "bug",
+      "sfx": [
+        "buzzer",
+        "ding"
+      ],
+      "narration": "Bug time. We made a box called tea price, spelled p r i c e. Then we asked for tea prise, with an s. To us, it is clearly the same thing. To Compu, it is a stranger. So he says, name error, the name is not defined. That means, boss, I have no box with that label. Nine times out of ten, a name error is a spelling mistake. Check the letters, and check the capitals. Then fix it, and pretend it never happened.",
+      "bug": {
+        "wrong": "tea_price = 15\nprint(tea_prise)",
+        "error": "  File \"shop.py\", line 2, in <module>\nNameError: name 'tea_prise' is not defined",
+        "fixed": "tea_price = 15\nprint(tea_price)",
+        "why": "Python looks for the exact name. One wrong letter makes a different name, and that box does not exist."
+      },
+      "props": {
+        "wrongCode": "tea_price = 15\nprint(tea_prise)",
+        "fixedCode": "tea_price = 15\nprint(tea_price)",
+        "error": "  File \"shop.py\", line 2, in <module>\nNameError: name 'tea_prise' is not defined",
+        "errorOverride": {
+          "lines": [
+            "  File \"shop.py\", line 2, in <module>",
+            "NameError: name 'tea_prise' is not defined"
+          ]
+        },
+        "why": "Python looks for the exact name. One wrong letter makes a different name, and that box does not exist.",
+        "wrongIsCode": true,
+        "fixedIsCode": true,
+        "lang": "python",
+        "command": "python shop.py",
+        "culprit": {
+          "wrong": 2,
+          "fixed": 2
+        }
+      }
+    },
+    {
+      "id": 10,
+      "template": "code-explain",
+      "startSec": 283.0,
+      "lengthSec": 33.4,
+      "onScreen": "Code: quiz.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Quick quiz. What does this program print? Five, or nine? Think first. [HL 1] [TRACK a=5] The box a gets five. [HL 2] [TRACK b=5] The box b gets the value that is in a now. That is five. [HL 3] [TRACK a=9] Then a changes to nine. Does b change too? [HL 4] No! It still has five. It took a copy of the value, and went home. The two boxes are not tied together. Whatever a does later is not b's problem.",
+      "code": {
+        "file": "quiz.py",
+        "source": "a = 5\nb = a\na = 9\nprint(b)",
+        "output": "5"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python quiz.py",
+        "labels": {
+          "1": "The box a gets five.",
+          "2": "The box b gets the value that is in a now.",
+          "3": "Then a changes to nine.",
+          "4": "No!"
+        },
+        "output": "5"
+      }
+    },
+    {
+      "id": 11,
+      "template": "pun-card",
+      "startSec": 316.0,
+      "lengthSec": 8.2,
+      "onScreen": "I named my variable \"later\". Now I always do things later.",
+      "animation": "joke",
+      "sfx": [
+        "rimshot"
+      ],
+      "narration": "I named my variable, later. Now, whenever my mother asks me to clean the room, I say, I have put it in later.",
+      "props": {
+        "pun": "I named my variable \"later\". Now I always do things later."
+      }
+    },
+    {
+      "id": 12,
+      "template": "challenge",
+      "startSec": 323.8,
+      "lengthSec": 27.4,
+      "onScreen": "Store the price of a samosa and how many you ate. Print the total.",
+      "animation": "challenge",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Your challenge. Make one box for the price of a samosa. Make another box for how many samosas you ate. Be honest. Compu does not judge. Multiply them, put the answer in a third box, and print it. Then change the number of samosas, and run it again. See how only one line has to change. Pause the video, and do it now.",
+      "props": {
+        "task": "Store the price of a samosa and how many you ate. Print the total."
+      }
+    },
+    {
+      "id": 13,
+      "template": "code-explain",
+      "startSec": 350.8,
+      "lengthSec": 23.9,
+      "onScreen": "Code: samosa.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Here is mine. [HL 1] [TRACK samosa_price=20] Twenty rupees for one. [HL 2] [TRACK eaten=6] I ate six. It was a long day. [HL 3] [TRACK total=120] The total is price times eaten. [HL 4] Print how many. [HL 5] And print the total, one hundred and twenty rupees. If your names are different from mine, that is completely fine. They are your boxes.",
+      "code": {
+        "file": "samosa.py",
+        "source": "samosa_price = 20\neaten = 6\ntotal = samosa_price * eaten\nprint(\"Samosas:\", eaten)\nprint(\"Total Rs\", total)",
+        "output": "Samosas: 6\nTotal Rs 120"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python samosa.py",
+        "labels": {
+          "1": "Twenty rupees for one.",
+          "2": "I ate six.",
+          "3": "The total is price times eaten.",
+          "4": "Print how many.",
+          "5": "And print the total, one hundred and twenty rupees."
+        },
+        "output": "Samosas: 6\nTotal Rs 120"
+      }
+    },
+    {
+      "id": 14,
+      "template": "concept-slide",
+      "startSec": 374.3,
+      "lengthSec": 27.2,
+      "onScreen": "A variable is a name for a value / = means \"put this in the box\" / Right side first, then left side / No quotes: look it up. Quotes: copy it.",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Recap. A variable is a name for a value. The equals sign means, put this in the box. Compu works out the right side first. And quotes make the difference between the word tea, and the price of tea. Now, what kind of things can we put in a box? Numbers, text, and something very strange that happens when you mix them. That is next.",
+      "props": {
+        "lines": [
+          "A variable is a name for a value",
+          "= means \"put this in the box\"",
+          "Right side first, then left side",
+          "No quotes: look it up. Quotes: copy it."
+        ],
+        "analogy": null
+      }
+    }
+  ],
+  "bug": {
+    "wrong": "tea_price = 15\nprint(tea_prise)",
+    "error": "  File \"shop.py\", line 2, in <module>\nNameError: name 'tea_prise' is not defined",
+    "fixed": "tea_price = 15\nprint(tea_price)",
+    "why": "Python looks for the exact name. One wrong letter makes a different name, and that box does not exist."
+  },
+  "pun": "I named my variable \"later\". Now I always do things later.",
+  "challenge": "Store the price of a samosa and how many you ate. Print the total.",
+  "challengeAnswer": "See the scene after the challenge.",
+  "shorts": []
+}

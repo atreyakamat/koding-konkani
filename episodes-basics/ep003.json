@@ -1,0 +1,540 @@
+{
+  "lang": "basics",
+  "ep": 3,
+  "title": "Make it talk",
+  "module": 2,
+  "lengthSec": 390,
+  "colours": {
+    "bg": "#FFF4EC",
+    "accent": "#FFB88A"
+  },
+  "learningGoals": [
+    "print text",
+    "understand that lines run in order",
+    "write comments",
+    "read a syntax error"
+  ],
+  "youtube": {
+    "title": "print, order and your first error",
+    "description": "print, order and your first error",
+    "chapters": [
+      {
+        "t": "0:00",
+        "label": "print, order and your first error"
+      }
+    ],
+    "tags": [
+      "programming basics"
+    ],
+    "thumbnail": {
+      "text": "MAKE IT TALK",
+      "visual": "",
+      "pose": ""
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "template": "title-card",
+      "startSec": 0.0,
+      "lengthSec": 8.9,
+      "onScreen": "Make it talk",
+      "animation": "title",
+      "sfx": [
+        "thud",
+        "claw-click"
+      ],
+      "narration": "Chapter three. The Crab Shack opens tomorrow, and there is no menu board. Compu, bring the chalk.",
+      "props": {
+        "title": "Make it talk",
+        "sticker": "CHAPTER 3",
+        "moduleLabel": null
+      }
+    },
+    {
+      "id": 2,
+      "template": "concept-slide",
+      "startSec": 8.5,
+      "lengthSec": 31.5,
+      "onScreen": "print shows something on the screen / The brackets hold what to show / The quotes hold the text",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Let us look at print again, slowly. The word print is a command. In Python, a ready-made command like this is called a function. After it come two round brackets. They are like two hands, holding what you want to show. And inside, the quotes mark where the text begins and ends. Text inside quotes has a special name. It is called a string. Like a string of flowers, but with letters.",
+      "props": {
+        "lines": [
+          "print shows something on the screen",
+          "The brackets hold what to show",
+          "The quotes hold the text"
+        ],
+        "analogy": {
+          "title": "Think of it like this",
+          "body": "print is Compu's mouth."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "template": "code-explain",
+      "startSec": 39.6,
+      "lengthSec": 33.9,
+      "onScreen": "Code: board.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "[HL 1] Here is our menu board. The first line prints the name of the stall, in capital letters, because Xecxec is excited. [HL 2] The second line prints tea, fifteen rupees. Notice the spaces inside the quotes. Compu keeps every one of them. Inside quotes, he copies you exactly. [HL 3] Then samosa, twenty rupees. [HL 4] And bhaji-pao, forty rupees. Four lines of code, four lines on the board. Each print starts a new line for you.",
+      "code": {
+        "file": "board.py",
+        "source": "print(\"CRAB SHACK\")\nprint(\"Tea       Rs 15\")\nprint(\"Samosa    Rs 20\")\nprint(\"Bhaji-pao Rs 40\")",
+        "output": "CRAB SHACK\nTea       Rs 15\nSamosa    Rs 20\nBhaji-pao Rs 40"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python board.py",
+        "labels": {
+          "1": "Here is our menu board.",
+          "2": "The second line prints tea, fifteen rupees.",
+          "3": "Then samosa, twenty rupees.",
+          "4": "And bhaji-pao, forty rupees."
+        },
+        "output": "CRAB SHACK\nTea       Rs 15\nSamosa    Rs 20\nBhaji-pao Rs 40"
+      }
+    },
+    {
+      "id": 4,
+      "template": "concept-slide",
+      "startSec": 73.1,
+      "lengthSec": 33.5,
+      "onScreen": "Line 1 | runs first -> Line 2 | then this one -> Line 3 | and this one last",
+      "animation": "picture",
+      "sfx": [],
+      "narration": "Now something very important. Compu reads your code from the top to the bottom, one line at a time. He does not look ahead. He does not skip. He finishes line one, then line two, then line three. If you write, serve the tea, before, boil the water, then your customer gets a cup of cold confusion. Order matters. In cooking, in dressing, and in code. Try putting shoes on before socks, and you will understand the problem.",
+      "props": {
+        "lines": [],
+        "illustration": {
+          "objects": [
+            {
+              "id": "s0",
+              "shape": "card",
+              "text": "Line 1",
+              "colour": "cream",
+              "col": 0,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t0",
+              "shape": "box",
+              "text": "runs first",
+              "colour": "butter",
+              "col": 0,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "id": "s1",
+              "shape": "card",
+              "text": "Line 2",
+              "colour": "cream",
+              "col": 4,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t1",
+              "shape": "box",
+              "text": "then this one",
+              "colour": "butter",
+              "col": 4,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "id": "s2",
+              "shape": "card",
+              "text": "Line 3",
+              "colour": "cream",
+              "col": 8,
+              "row": 3,
+              "w": 4,
+              "h": 2
+            },
+            {
+              "id": "t2",
+              "shape": "box",
+              "text": "and this one last",
+              "colour": "mint",
+              "col": 8,
+              "row": 1,
+              "w": 4,
+              "h": 1
+            }
+          ],
+          "steps": [
+            {
+              "t": 0.01,
+              "do": "show",
+              "target": "s0"
+            },
+            {
+              "t": 0.03,
+              "do": "show",
+              "target": "s1"
+            },
+            {
+              "t": 0.05,
+              "do": "show",
+              "target": "s2"
+            },
+            {
+              "t": 0.12,
+              "do": "show",
+              "target": "t0"
+            },
+            {
+              "t": 0.12,
+              "do": "stamp",
+              "target": "t0",
+              "sfx": "pop"
+            },
+            {
+              "t": 0.12,
+              "do": "glow",
+              "target": "s0"
+            },
+            {
+              "t": 0.348,
+              "do": "move",
+              "target": "t0",
+              "to": [
+                4,
+                1
+              ],
+              "sfx": "whoosh"
+            },
+            {
+              "t": 0.373,
+              "do": "show",
+              "target": "t1"
+            },
+            {
+              "t": 0.373,
+              "do": "stamp",
+              "target": "t1",
+              "sfx": "pop"
+            },
+            {
+              "t": 0.373,
+              "do": "glow",
+              "target": "s1"
+            },
+            {
+              "t": 0.373,
+              "do": "hide",
+              "target": "t0"
+            },
+            {
+              "t": 0.602,
+              "do": "move",
+              "target": "t1",
+              "to": [
+                8,
+                1
+              ],
+              "sfx": "whoosh"
+            },
+            {
+              "t": 0.627,
+              "do": "show",
+              "target": "t2"
+            },
+            {
+              "t": 0.627,
+              "do": "stamp",
+              "target": "t2",
+              "sfx": "ding"
+            },
+            {
+              "t": 0.627,
+              "do": "glow",
+              "target": "s2"
+            },
+            {
+              "t": 0.627,
+              "do": "hide",
+              "target": "t1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "template": "code-explain",
+      "startSec": 106.2,
+      "lengthSec": 36.1,
+      "onScreen": "Code: order.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Look at this program. [HL 1] Welcome to Crab Shack. Very nice. [HL 2] Please pay fifteen rupees. Wait, what? For what? [HL 3] What would you like? Python is perfectly happy with this code. There is no error, and no red message. But the customer has left. This is the first lesson about mistakes. The computer checks your grammar. It does not check your logic. That part is always your job.",
+      "code": {
+        "file": "order.py",
+        "source": "print(\"Welcome to Crab Shack!\")\nprint(\"Please pay Rs 15.\")\nprint(\"What would you like?\")",
+        "output": "Welcome to Crab Shack!\nPlease pay Rs 15.\nWhat would you like?"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python order.py",
+        "labels": {
+          "1": "Welcome to Crab Shack.",
+          "2": "Please pay fifteen rupees.",
+          "3": "What would you like?"
+        },
+        "output": "Welcome to Crab Shack!\nPlease pay Rs 15.\nWhat would you like?"
+      }
+    },
+    {
+      "id": 6,
+      "template": "code-explain",
+      "startSec": 141.9,
+      "lengthSec": 31.9,
+      "onScreen": "Code: notes.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "[HL 1] See the hash sign at the start? Compu ignores everything after it on that line. This is called a comment. It is a note for humans. [HL 2] This line runs as normal. [HL 3] And you can put a comment at the end of a line too. Use comments to explain why you did something. One day you will open your own code after six months, and wonder which strange person wrote it. Leave that strange person a kind note.",
+      "code": {
+        "file": "notes.py",
+        "source": "# Opening day. Be nice.\nprint(\"Good morning!\")\nprint(\"We are open.\")  # finally",
+        "output": "Good morning!\nWe are open."
+      },
+      "props": {
+        "lang": "python",
+        "command": "python notes.py",
+        "labels": {
+          "1": "See the hash sign at the start?",
+          "2": "This line runs as normal.",
+          "3": "And you can put a comment at the end of a line too."
+        },
+        "output": "Good morning!\nWe are open."
+      }
+    },
+    {
+      "id": 7,
+      "template": "bug-of-the-day",
+      "startSec": 173.4,
+      "lengthSec": 35.2,
+      "onScreen": "Bug: talk.py",
+      "animation": "bug",
+      "sfx": [
+        "buzzer",
+        "ding"
+      ],
+      "narration": "Now, our first bug. A bug is a mistake in a program. Look at this line. We opened a quote, and we never closed it. Python reads on and on, looking for the end. It is like a friend who starts a story, and never reaches the point. So Python stops, and says, syntax error, unterminated string literal. In normal English, that means you forgot to close the quote. Syntax means grammar. Put the second quote back, and the tea is served.",
+      "bug": {
+        "wrong": "print(\"Hot tea here!)",
+        "error": "  File \"talk.py\", line 1\nSyntaxError: unterminated string literal",
+        "fixed": "print(\"Hot tea here!\")",
+        "why": "Every opening quote needs a closing quote. Without it, Python thinks the text never ends."
+      },
+      "props": {
+        "wrongCode": "print(\"Hot tea here!)",
+        "fixedCode": "print(\"Hot tea here!\")",
+        "error": "  File \"talk.py\", line 1\nSyntaxError: unterminated string literal",
+        "errorOverride": {
+          "lines": [
+            "  File \"talk.py\", line 1",
+            "SyntaxError: unterminated string literal"
+          ]
+        },
+        "why": "Every opening quote needs a closing quote. Without it, Python thinks the text never ends.",
+        "wrongIsCode": true,
+        "fixedIsCode": true,
+        "lang": "python",
+        "command": "python talk.py",
+        "culprit": {
+          "wrong": 1,
+          "fixed": 1
+        }
+      }
+    },
+    {
+      "id": 8,
+      "template": "concept-slide",
+      "startSec": 208.2,
+      "lengthSec": 30.3,
+      "onScreen": "Read the last line first: it says what went wrong / Then find the line number / Fix one thing, and run it again",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Beginners see a red message, and close the laptop. Please don't. An error message is not an insult. It is Compu saying, boss, I got lost, right here. So read the last line first. It tells you what went wrong. Then look for the line number. It tells you where. Fix one thing, and run again. Do that a thousand times, and people will call you an expert.",
+      "props": {
+        "lines": [
+          "Read the last line first: it says what went wrong",
+          "Then find the line number",
+          "Fix one thing, and run it again"
+        ],
+        "analogy": {
+          "title": "Stay calm",
+          "body": "The red text is trying to help you."
+        }
+      }
+    },
+    {
+      "id": 9,
+      "template": "concept-slide",
+      "startSec": 238.1,
+      "lengthSec": 35.3,
+      "onScreen": "Print needs brackets / Text needs quotes, both of them / Capital letters matter: print works, Print does not",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Here are the three mistakes that everybody makes in the first week. One. Forgetting a bracket. Two. Forgetting a quote. Three. Writing print with a capital P. For us, a capital letter is a small thing. For Python, it is a completely different word. If you call him Print, he looks around the room, and wonders who you are talking to. Small letters, two brackets, two quotes. That is the recipe.",
+      "props": {
+        "lines": [
+          "Print needs brackets",
+          "Text needs quotes, both of them",
+          "Capital letters matter: print works, Print does not"
+        ],
+        "analogy": {
+          "title": "Python is picky",
+          "body": "Spelling counts. So does every quote."
+        }
+      }
+    },
+    {
+      "id": 10,
+      "template": "code-explain",
+      "startSec": 273.0,
+      "lengthSec": 32.5,
+      "onScreen": "Code: quiz.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Quick quiz. What does this program show? Look at each line, and say your answer aloud. I can wait. [HL 1] Line one prints one. [HL 2] Line two begins with a hash sign. So it is a comment, and Compu does not even look at it. [HL 3] Line three prints three. So the answer is one, and three. If you said one, two, three, no problem. The hash sign got you. It gets everybody once.",
+      "code": {
+        "file": "quiz.py",
+        "source": "print(\"1\")\n# print(\"2\")\nprint(\"3\")",
+        "output": "1\n3"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python quiz.py",
+        "labels": {
+          "1": "Line one prints one.",
+          "2": "Line two begins with a hash sign.",
+          "3": "Line three prints three."
+        },
+        "output": "1\n3"
+      }
+    },
+    {
+      "id": 11,
+      "template": "pun-card",
+      "startSec": 305.1,
+      "lengthSec": 5.9,
+      "onScreen": "Why did the string break up with the quote? It needed closure.",
+      "animation": "joke",
+      "sfx": [
+        "rimshot"
+      ],
+      "narration": "Why did the string break up with the quote? It needed closure.",
+      "props": {
+        "pun": "Why did the string break up with the quote? It needed closure."
+      }
+    },
+    {
+      "id": 12,
+      "template": "challenge",
+      "startSec": 310.6,
+      "lengthSec": 25.1,
+      "onScreen": "Print a menu board for your own stall: a name and three items with prices.",
+      "animation": "challenge",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Challenge time. Make a menu board for your own stall. Give it a name, and print three items with prices. You can sell anything. Tea, mobile covers, or advice from your uncle. Use a line of dashes to make it pretty. And add one comment at the top with your name. Pause here, and open your shop.",
+      "props": {
+        "task": "Print a menu board for your own stall: a name and three items with prices."
+      }
+    },
+    {
+      "id": 13,
+      "template": "code-explain",
+      "startSec": 335.3,
+      "lengthSec": 29.2,
+      "onScreen": "Code: my_board.py",
+      "animation": "code",
+      "sfx": [
+        "key-tick",
+        "marker-swipe"
+      ],
+      "narration": "Here is one answer. [HL 1] A comment with a name. [HL 2] The name of the stall. See the small quote mark in uncle's? That is fine, because the outside quotes are double. [HL 3] A line of dashes, for style. [HL 4] Career advice is free. [HL 5] More advice is also free, and it is coming anyway. [HL 6] But silence costs five hundred rupees. That is a very good business.",
+      "code": {
+        "file": "my_board.py",
+        "source": "# Made by Asha\nprint(\"UNCLE'S ADVICE\")\nprint(\"--------------\")\nprint(\"Career advice  free\")\nprint(\"More advice    also free\")\nprint(\"Silence        Rs 500\")",
+        "output": "UNCLE'S ADVICE\n--------------\nCareer advice  free\nMore advice    also free\nSilence        Rs 500"
+      },
+      "props": {
+        "lang": "python",
+        "command": "python my_board.py",
+        "labels": {
+          "1": "A comment with a name.",
+          "2": "The name of the stall.",
+          "3": "A line of dashes, for style.",
+          "4": "Career advice is free.",
+          "5": "More advice is also free, and it is coming anyway.",
+          "6": "But silence costs five hundred rupees."
+        },
+        "output": "UNCLE'S ADVICE\n--------------\nCareer advice  free\nMore advice    also free\nSilence        Rs 500"
+      }
+    },
+    {
+      "id": 14,
+      "template": "concept-slide",
+      "startSec": 364.1,
+      "lengthSec": 26.2,
+      "onScreen": "print shows text on the screen / Lines run from top to bottom / # starts a note for humans / An error message tells you where to look",
+      "animation": "points",
+      "sfx": [
+        "pop"
+      ],
+      "narration": "Recap. Print shows text. Lines run from top to bottom. The hash sign starts a comment. And an error message is a map, not a scolding. Compu can talk now. But he has the memory of a goldfish. Ask him the price of tea twice, and you have to tell him twice. In the next chapter, we give him a memory.",
+      "props": {
+        "lines": [
+          "print shows text on the screen",
+          "Lines run from top to bottom",
+          "# starts a note for humans",
+          "An error message tells you where to look"
+        ],
+        "analogy": null
+      }
+    }
+  ],
+  "bug": {
+    "wrong": "print(\"Hot tea here!)",
+    "error": "  File \"talk.py\", line 1\nSyntaxError: unterminated string literal",
+    "fixed": "print(\"Hot tea here!\")",
+    "why": "Every opening quote needs a closing quote. Without it, Python thinks the text never ends."
+  },
+  "pun": "Why did the string break up with the quote? It needed closure.",
+  "challenge": "Print a menu board for your own stall: a name and three items with prices.",
+  "challengeAnswer": "See the scene after the challenge.",
+  "shorts": []
+}

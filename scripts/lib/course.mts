@@ -15,6 +15,7 @@ export const COURSE_KEYS = [
   "kubernetes",
   "jenkins",
   "sonarqube",
+  "basics",
 ] as const;
 export type Course = (typeof COURSE_KEYS)[number];
 
@@ -53,6 +54,8 @@ export const COURSE_INFO: Record<Course, CourseInfo> = {
     codeLang: "shell",
     tools: ["docker", "java"],
   },
+  // The 2-hour "Programming basics" video: every "episode" is one chapter (docs/basics-course/).
+  basics: { folder: "episodes-basics", episodeCount: 17, codeLang: "python", tools: ["python3"] },
 };
 
 const ENV_COURSE = process.env.KK_LANG ?? process.env.KK_COURSE;

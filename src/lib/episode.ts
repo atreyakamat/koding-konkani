@@ -59,6 +59,8 @@ export const LANGS = [
   "kubernetes",
   "jenkins",
   "sonarqube",
+  // One long video in chapters (docs/basics-course/), not a course of episodes.
+  "basics",
 ] as const;
 export type Lang = (typeof LANGS)[number];
 
