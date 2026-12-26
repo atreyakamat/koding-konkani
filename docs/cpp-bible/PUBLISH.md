@@ -38,6 +38,8 @@ npm run cpp:publish -- 7 --force-thumbs # make the thumbnail again
 
 The Bible's chapter times are plans. The narration decides how long each scene really is, so the planned times can be a minute off by the end of a video. When an episode has real narration, `upload.json` puts each chapter at the second its scene starts in the render. Copy the description from `upload.json`, not from `docs/cpp-bible/metadata/`, which still has the planned times.
 
+YouTube ignores all chapters of a video when one is shorter than 10 seconds. The title card and the outro are shorter than that, so the kit joins a short chapter to its neighbour: the first topic starts at 0:00 in place of "Intro", and the last chapter runs to the end in place of "Next episode". The episode's `notes` list says which ones were joined.
+
 If you make the narration again, run the episode through the render queue and `cpp:publish` again. The kit checks that the video length matches the narration and reports a `problem` if it does not.
 
 ## Thumbnails
@@ -70,7 +72,7 @@ type Upload = {
   status: "ready" | "incomplete" | "problem";
   problems: string[];         // YouTube rules this episode would break. Do not upload while non-empty.
   missing: string[];          // files or narration not made yet
-  notes: string[];            // changes made for YouTube (angle brackets), thumbnail render errors
+  notes: string[];            // changes made for YouTube (angle brackets, joined chapters), thumbnail render errors
   chaptersFinal: boolean;     // true when chapter times come from the real narration
   defaults: {                 // suggested upload settings; change them if you want
     categoryId: "27";         // Education
