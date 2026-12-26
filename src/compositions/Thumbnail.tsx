@@ -51,7 +51,7 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({
       />
       <div style={{ position: "absolute", right: 30, bottom: 40 }}>
         {/* frame 30: the claws-up lift has finished, so the still shows the full pose. */}
-        <Xecxec pose="clawsUp" size={430} frame={30} />
+        <Xecxec pose="clawsUp" size={430} frame={30} blink={false} />
       </div>
 
       <div style={{ position: "absolute", top: 36, left: 48, display: "flex", gap: 18 }}>

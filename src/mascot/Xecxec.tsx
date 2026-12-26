@@ -10,6 +10,8 @@ export type XecxecProps = {
   flip?: boolean;
   /** Overrides useCurrentFrame(), for stills and tests. */
   frame?: number;
+  /** False keeps the eyes open. A <Still> runs at 1 fps, where every frame falls inside a blink. */
+  blink?: boolean;
 };
 
 const BLINK_EVERY_SECONDS = 3;
@@ -24,13 +26,14 @@ export const Xecxec: React.FC<XecxecProps> = ({
   size = 220,
   flip = false,
   frame: frameProp,
+  blink = true,
 }) => {
   const { fps } = useVideoConfig();
   const currentFrame = useCurrentFrame();
   const frame = frameProp ?? currentFrame;
 
   const blinkCycle = frame % (BLINK_EVERY_SECONDS * fps);
-  const eyeOpen = blinkCycle < BLINK_FRAMES ? 0.08 : 1;
+  const eyeOpen = blink && blinkCycle < BLINK_FRAMES ? 0.08 : 1;
 
   // Idle bob: every pose gets a gentle breathing motion underneath its own animation.
   const bob = Math.sin((frame / fps) * Math.PI) * 3;

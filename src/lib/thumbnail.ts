@@ -19,9 +19,14 @@ const CAPS_EM = 0.8;
 /** Code card under the text. */
 export const THUMB_CODE = { width: 700, fontSize: 28, maxLines: 4 } as const;
 
-/** Largest text size (4px steps) whose wrapped text fits the text box. */
+/**
+ * Largest text size (4px steps) whose wrapped text fits the text box with every word on one line.
+ * Without the word check the browser cuts a long word in two ("SHARED" / "_PTR").
+ */
 export const fitThumbText = (text: string): number => {
+  const longestWord = Math.max(...text.split(/\s+/).map((w) => w.length));
   for (let size = THUMB_TEXT_MAX_PX; size >= THUMB_TEXT_MIN_PX; size -= 4) {
+    if (longestWord * size * CAPS_EM > THUMB_TEXT_BOX.width) continue;
     const lines = wrapLineCount(text, size, THUMB_TEXT_BOX.width, CAPS_EM);
     if (lines * size * THUMB_TEXT_LINE_HEIGHT <= THUMB_TEXT_BOX.height) return size;
   }

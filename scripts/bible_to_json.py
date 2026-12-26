@@ -37,6 +37,7 @@ SFX_DIR = ROOT / "audio" / "sfx"
 # (docs/python-bible -> episodes-python); `--lang cpp` does the same for docs/cpp-bible -> episodes-cpp. Code fences in these languages count as program code.
 DEFAULT_LANG = "c"
 CODE_LANGS: tuple[str, ...] = ("c", "cpp", "")
+CPP_EPISODE_COUNT = 90
 
 EM_DASH = "\u2014"
 EN_DASH = "\u2013"
@@ -1267,9 +1268,15 @@ def main() -> None:
         nxt = cpp_episodes.get(num + 1)
         if nxt:
             episode["nextTitle"] = nxt["title"]
+        elif num == CPP_EPISODE_COUNT:
+            # The Outro's default finale line counts the C course's 86 episodes, so this course names its own
+            # count (scripts/py_enrich.py does the same for Python).
+            for scene in episode["scenes"]:
+                if scene["template"] == "outro":
+                    scene["props"] = {"nextEp": num + 1, "finaleLine": f"{num} episodes. You did it."}
         (EPISODES_DIR / f"ep{num:03d}.json").write_text(json.dumps(episode, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    missing = sorted(set(range(1, 91 if DEFAULT_LANG == "cpp" else 87)) - all_episode_nums)
+    missing = sorted(set(range(1, CPP_EPISODE_COUNT + 1 if DEFAULT_LANG == "cpp" else 87)) - all_episode_nums)
     if missing:
         warnings.add("--", f"missing episode numbers: {missing}")
 

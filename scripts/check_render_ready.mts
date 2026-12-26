@@ -205,6 +205,11 @@ for (const file of files) {
   // outro
   if (ep.ep < total && !ep.nextTitle) fail(n, "no nextTitle for the outro");
   if (ep.ep === total && ep.nextTitle) fail(n, "the last episode must have no nextTitle");
+  if (ep.ep === total) {
+    const finale = ep.scenes.find((s) => s.template === "outro")?.props?.finaleLine;
+    if (typeof finale !== "string" || !finale.startsWith(`${total} episodes`))
+      fail(n, `the outro must say "${total} episodes" (scene props.finaleLine is ${finale})`);
+  }
 
   // shorts
   if (ep.shorts.length !== 5) fail(n, `${ep.shorts.length} Shorts (need 5)`);

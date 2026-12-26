@@ -40,6 +40,7 @@ import {
   chapterProblems,
   finalChapters,
   formatStamp,
+  mergeShortChapters,
   parseStamp,
   sceneStartFrames,
   totalFrames,
@@ -259,6 +260,13 @@ for (let n = from; n <= to; n++) {
       return { t: formatStamp(seconds), seconds, label: c.label, sceneId: scene?.id ?? 0 };
     });
     videoSeconds = e.lengthSec;
+  }
+  const allChapters = chapters;
+  chapters = mergeShortChapters(allChapters, videoSeconds);
+  if (chapters.length < allChapters.length) {
+    const kept = new Set(chapters.map((c) => c.label));
+    const joined = allChapters.filter((c) => !kept.has(c.label)).map((c) => `"${c.label}"`);
+    notes.push(`chapters under 10 s joined to a neighbour: ${joined.join(", ")}`);
   }
   problems.push(...chapterProblems(chapters, videoSeconds));
 

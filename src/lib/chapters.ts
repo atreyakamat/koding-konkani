@@ -65,6 +65,30 @@ export const finalChapters = (
     return { t: formatStamp(seconds), seconds, label: c.label, sceneId: scene.id };
   });
 
+/** YouTube ignores a video's chapters when one of them is shorter than this. */
+export const MIN_CHAPTER_SECONDS = 10;
+
+/**
+ * Joins every chapter shorter than MIN_CHAPTER_SECONDS to a neighbour. The title card ("Intro") and
+ * the outro ("Next episode") are only a few seconds long, so on their own they break YouTube's rule.
+ * A short first chapter takes the label of the chapter after it and keeps 0:00; any other short
+ * chapter becomes the end of the chapter before it. No other start time moves.
+ */
+export const mergeShortChapters = <C extends { t: string; seconds: number; label: string }>(
+  chapters: readonly C[],
+  videoSeconds: number,
+): C[] => {
+  const out = [...chapters];
+  for (;;) {
+    const i = out.findIndex(
+      (c, k) => (out[k + 1]?.seconds ?? videoSeconds) - c.seconds < MIN_CHAPTER_SECONDS,
+    );
+    if (i < 0 || out.length < 2) return out;
+    if (i === 0) out.splice(0, 2, { ...out[1], t: out[0].t, seconds: out[0].seconds });
+    else out.splice(i, 1);
+  }
+};
+
 /** YouTube's chapter rules: first at 0:00, at least 3 chapters, each at least 10 seconds long. */
 export const chapterProblems = (
   chapters: readonly { seconds: number; label: string }[],
@@ -75,7 +99,8 @@ export const chapterProblems = (
   if (chapters[0] && chapters[0].seconds !== 0) problems.push("first chapter is not at 0:00");
   chapters.forEach((c, i) => {
     const end = chapters[i + 1]?.seconds ?? videoSeconds;
-    if (end - c.seconds < 10) problems.push(`chapter "${c.label}" is shorter than 10 seconds`);
+    if (end - c.seconds < MIN_CHAPTER_SECONDS)
+      problems.push(`chapter "${c.label}" is shorter than ${MIN_CHAPTER_SECONDS} seconds`);
   });
   return problems;
 };
