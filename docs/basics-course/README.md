@@ -4,7 +4,7 @@ A fun first programming video for complete beginners, in 17 chapters. The code i
 
 - **Plan and times:** [PLAN.md](PLAN.md) (made by the build)
 - **The script:** `ch01.md` to `ch17.md`. **The engine renders from these files.** Edit them here.
-- **All programs as files:** `code/`
+- **All programs as files:** `out/basics/code/`, after `npm run basics:check`
 - **Title, description, tags, thumbnail text:** `youtube.json`
 - **The prompt for Antigravity:** [../prompts/BASICS_VIDEO_PROMPT.md](../prompts/BASICS_VIDEO_PROMPT.md)
 

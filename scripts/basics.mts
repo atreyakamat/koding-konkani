@@ -192,10 +192,11 @@ const joinAll = (): void => {
   console.log("Joining the chapters. The picture is copied, so this takes only a few minutes.");
   // The picture is not encoded again. The sound is, so that the small gaps between two AAC files cannot add up.
   const ok = run("ffmpeg", [
-    ...["-hide_banner", "-loglevel", "warning", "-stats", "-y"],
-    ...["-f", "concat", "-safe", "0", "-i", list],
-    ...["-c:v", "copy", "-af", "aresample=async=1:first_pts=0", "-c:a", "aac", "-b:a", "256k"],
-    ...["-movflags", "+faststart", part],
+    ..."-hide_banner -loglevel warning -stats -y -f concat -safe 0 -i".split(" "),
+    list,
+    ..."-c:v copy -af aresample=async=1:first_pts=0 -c:a aac -b:a 256k".split(" "),
+    ..."-movflags +faststart".split(" "),
+    part,
   ]);
   if (!ok) fail("ffmpeg could not join the chapters.");
   const lengths = all.map((n) => seconds(videoOf(n)));
