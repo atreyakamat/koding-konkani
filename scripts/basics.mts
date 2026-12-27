@@ -20,7 +20,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { delimiter, isAbsolute, join, resolve } from "node:path";
 import { chapterProblems, formatStamp } from "../src/lib/chapters.ts";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([a-zA-Z]:)/, "$1");
@@ -77,9 +77,27 @@ const keepOld = (path: string): void => {
   console.log(`Kept the old video as ${old}`);
 };
 
+/**
+ * The full path of ffmpeg or ffprobe, or null. Starting a program by its bare name lets Windows also look in the current
+ * folder, so a stray ffmpeg.exe there could run instead. Only full folder paths outside this project count.
+ */
+const findTool = (name: "ffmpeg" | "ffprobe"): string | null => {
+  const file = process.platform === "win32" ? `${name}.exe` : name;
+  const project = resolve(ROOT);
+  for (const entry of (process.env.PATH ?? "").split(delimiter)) {
+    const dir = entry.replaceAll('"', "").trim();
+    if (!isAbsolute(dir) || resolve(dir) === project) continue;
+    const path = join(dir, file);
+    if (existsSync(path) && statSync(path).isFile()) return path;
+  }
+  return null;
+};
+const tool = (name: "ffmpeg" | "ffprobe"): string =>
+  findTool(name) ?? fail(`${name} was not found. Install FFmpeg and add its folder to PATH.`);
+
 const seconds = (path: string): number => {
   const r = spawnSync(
-    "ffprobe",
+    tool("ffprobe"),
     ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
     { encoding: "utf-8" },
   );
@@ -101,9 +119,11 @@ const tools = (): void => {
     !existsSync(join(ROOT, "node_modules", "remotion")) && "node_modules (run: npm ci)",
     !existsSync(PYTHON) && ".venv (see docs/LESSONS-LEARNED.md)",
     !existsSync(join(ROOT, model)) && `the voice file ${model}`,
-    ...["ffmpeg", "ffprobe"].map(
-      (t) => spawnSync(t, ["-version"], { stdio: "ignore" }).status !== 0 && `${t} on PATH`,
-    ),
+    ...(["ffmpeg", "ffprobe"] as const).map((t) => {
+      const path = findTool(t);
+      const works = path && spawnSync(path, ["-version"], { stdio: "ignore" }).status === 0;
+      return !works && `${t} on PATH`;
+    }),
   ].filter(Boolean);
   if (missing.length) fail(`missing: ${missing.join("; ")}`);
 };
@@ -191,7 +211,7 @@ const joinAll = (): void => {
   const part = join(FINAL_DIR, "joining.mp4");
   console.log("Joining the chapters. The picture is copied, so this takes only a few minutes.");
   // The picture is not encoded again. The sound is, so that the small gaps between two AAC files cannot add up.
-  const ok = run("ffmpeg", [
+  const ok = run(tool("ffmpeg"), [
     ..."-hide_banner -loglevel warning -stats -y -f concat -safe 0 -i".split(" "),
     list,
     ..."-c:v copy -af aresample=async=1:first_pts=0 -c:a aac -b:a 256k".split(" "),
