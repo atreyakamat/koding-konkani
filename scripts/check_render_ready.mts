@@ -7,29 +7,31 @@
  * lines; text fits its card (the limits below were set from rendered stills); the outro names the
  * next episode (except the finale); 5 Shorts of 35-45 s that reference real scenes.
  *
- * Usage: node scripts/check_render_ready.mts [--lang cpp]       (C++ only; other courses use validate_episodes.mts and stills_all.mts)
+ * Those are the C++ rules. The Python course keeps its scene data in other fields, so it has its own
+ * rules in scripts/lib/pythonReady.mts.
+ *
+ * Usage: node scripts/check_render_ready.mts [--lang cpp|python]       (other courses use validate_episodes.mts and stills_all.mts)
  * Exit 1 on any problem.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { EpisodeSchema } from "../src/lib/episode.ts";
 import { terminalLinesFor } from "../src/lib/terminalLines.ts";
+import { pythonEpisodeProblems } from "./lib/pythonReady.mts";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([a-zA-Z]:)/, "$1");
 const langIdx = process.argv.indexOf("--lang");
 const lang = langIdx >= 0 ? process.argv[langIdx + 1] : "cpp";
-if (lang !== "cpp") {
-  // The rules below describe the C++ episode shape (points, analogy and diagram fields on the scene). The Python course
-  // keeps that data in scene.props and scene.memory, and the C course in its own tables, so these rules would
-  // report false problems for them. Use the course's own checks instead.
+if (lang !== "cpp" && lang !== "python") {
+  // The rules below describe the C++ and Python episode shapes. The C course keeps its scene data in its own tables,
+  // so these rules would report false problems for it. Use the course's own checks instead.
   console.error(
-    `check_render_ready.mts only checks the C++ course (--lang cpp). For "${lang}" run: KK_LANG=${lang} node scripts/validate_episodes.mts, then KK_LANG=${lang} node scripts/stills_all.mts <from> <to>`,
+    `check_render_ready.mts only checks the C++ and Python courses (--lang cpp or --lang python). For "${lang}" run: KK_LANG=${lang} node scripts/validate_episodes.mts, then KK_LANG=${lang} node scripts/stills_all.mts <from> <to>`,
   );
   process.exit(2);
 }
-const dirName =
-  lang === "cpp" ? "episodes-cpp" : lang === "python" ? "episodes-python" : "episodes";
-const total = lang === "c" ? 86 : 90;
+const dirName = lang === "python" ? "episodes-python" : "episodes-cpp";
+const total = 90;
 const dir = join(ROOT, dirName);
 
 const TEMPLATE_ORDER = [
@@ -83,7 +85,12 @@ for (const file of files) {
   const ep = parsed.data;
   seen.add(ep.ep);
   if (ep.ep !== n) fail(n, `file name says ${n} but ep is ${ep.ep}`);
-  if (lang !== "c" && ep.lang !== lang) fail(n, `lang must be "${lang}"`);
+  if (ep.lang !== lang) fail(n, `lang must be "${lang}"`);
+
+  if (lang === "python") {
+    for (const problem of pythonEpisodeProblems(ep, total)) fail(n, problem);
+    continue;
+  }
 
   if (ep.scenes.length !== 11) fail(n, `${ep.scenes.length} scenes (need 11)`);
   ep.scenes.forEach((s, i) => {
