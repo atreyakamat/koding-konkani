@@ -53,15 +53,6 @@ const BugProps = z.object({
     .optional(),
 });
 
-/** Parses a scene's props; a problem is reported with the name of the field that is missing or wrong. */
-const readProps = <T,>(schema: z.ZodType<T>, scene: Scene, problems: string[]): T | null => {
-  const parsed = schema.safeParse(scene.props ?? {});
-  if (parsed.success) return parsed.data;
-  for (const issue of parsed.error.issues)
-    problems.push(`scene ${scene.id}: props.${issue.path.join(".")}: ${issue.message}`);
-  return null;
-};
-
 const illustrationProblems = (spec: IllustrationSpec): string[] => {
   const out: string[] = [];
   const ids = new Set(spec.objects.map((o) => o.id));
@@ -91,60 +82,75 @@ const codeProblems = (scene: Scene): string[] => {
     .map((line) => `[HL ${line}] is outside the ${lineCount} code lines`);
 };
 
-const sceneProblems = (episode: Episode, scene: Scene, total: number): string[] => {
-  const problems: string[] = [];
-  const add = (messages: string[]): void => {
-    problems.push(...messages.map((m) => `scene ${scene.id}: ${m}`));
-  };
-  switch (scene.template) {
-    case "concept-slide": {
-      const props = readProps(ConceptProps, scene, problems);
-      if (props?.illustration) add(illustrationProblems(props.illustration));
-      // Module 0 is written by hand and shows lines here; every later module draws a picture.
-      else if (props && scene.id === 4 && episode.module > 0) add(["no illustration"]);
-      break;
-    }
-    case "code-explain":
-      readProps(CodeProps, scene, problems);
-      add(codeProblems(scene));
-      break;
-    case "memory-boxes":
-      if (!scene.memory) add(["memory-boxes without memory frames"]);
-      break;
-    case "terminal": {
-      const lines = readProps(TerminalProps, scene, problems)?.lines;
-      if (lines && !lines.some((l) => l.kind === "input" && l.text.startsWith("python ")))
-        add(["terminal shows no python command"]);
-      if (lines && !lines.some((l) => l.kind === "output" && l.text.trim()))
-        add(["terminal shows no program output"]);
-      break;
-    }
-    case "bug-of-the-day": {
-      const props = readProps(BugProps, scene, problems);
-      const panel = props?.errorOverride;
-      // A bug that prints nothing (EP 20, 41) or never ends (EP 16) has an empty message on purpose:
-      // the panel then shows its caption or a waiting prompt.
-      const shown =
-        panel?.hang ||
-        panel?.caption?.trim() ||
-        (panel ? panel.lines.join("") : props?.error)?.trim();
-      if (props && !shown) add(["the bug panel has no error, no output and no caption"]);
-      break;
-    }
-    case "outro": {
-      const { nextEp, nextTitle, finaleLine } = scene.props ?? {};
-      if (episode.ep < total) {
-        if (nextEp !== episode.ep + 1) add([`the outro must name EP ${episode.ep + 1}`]);
-        if (!Text.safeParse(nextTitle).success) add(["no nextTitle for the outro"]);
-      } else {
-        if (nextTitle !== undefined) add(["the last episode must have no nextTitle"]);
-        if (typeof finaleLine !== "string" || !finaleLine.startsWith(`${total} episodes`))
-          add([`the outro must say "${total} episodes" (finaleLine is ${String(finaleLine)})`]);
-      }
-      break;
-    }
+const conceptProblems = (
+  episode: Episode,
+  scene: Scene,
+  props: z.infer<typeof ConceptProps>,
+): string[] => {
+  if (props.illustration) return illustrationProblems(props.illustration);
+  // Module 0 is written by hand and shows lines here; every later module draws a picture.
+  return scene.id === 4 && episode.module > 0 ? ["no illustration"] : [];
+};
+
+const terminalProblems = ({ lines }: z.infer<typeof TerminalProps>): string[] => {
+  const out: string[] = [];
+  if (!lines.some((l) => l.kind === "input" && l.text.startsWith("python ")))
+    out.push("terminal shows no python command");
+  if (!lines.some((l) => l.kind === "output" && l.text.trim()))
+    out.push("terminal shows no program output");
+  return out;
+};
+
+const bugProblems = ({ error, errorOverride }: z.infer<typeof BugProps>): string[] => {
+  // A bug that prints nothing (EP 20, 41) or never ends (EP 16) has an empty message on purpose:
+  // the panel then shows its caption or a waiting prompt.
+  const panel = errorOverride ?? { lines: [error] };
+  const shown = panel.hang || panel.caption?.trim() || panel.lines.join("").trim();
+  return shown ? [] : ["the bug panel has no error, no output and no caption"];
+};
+
+const outroProblems = (episode: Episode, scene: Scene, total: number): string[] => {
+  const { nextEp, nextTitle, finaleLine } = scene.props ?? {};
+  const out: string[] = [];
+  if (episode.ep < total) {
+    if (nextEp !== episode.ep + 1) out.push(`the outro must name EP ${episode.ep + 1}`);
+    if (!Text.safeParse(nextTitle).success) out.push("no nextTitle for the outro");
+    return out;
   }
-  return problems;
+  if (nextTitle !== undefined) out.push("the last episode must have no nextTitle");
+  if (typeof finaleLine !== "string" || !finaleLine.startsWith(`${total} episodes`))
+    out.push(`the outro must say "${total} episodes" (finaleLine is ${String(finaleLine)})`);
+  return out;
+};
+
+/** Reads the scene's props, then runs `rules` on them. Missing or wrong fields stop there. */
+const checkProps = <T,>(
+  schema: z.ZodType<T>,
+  scene: Scene,
+  rules: (props: T) => string[] = () => [],
+): string[] => {
+  const parsed = schema.safeParse(scene.props ?? {});
+  if (parsed.success) return rules(parsed.data);
+  return parsed.error.issues.map((issue) => `props.${issue.path.join(".")}: ${issue.message}`);
+};
+
+const sceneProblems = (episode: Episode, scene: Scene, total: number): string[] => {
+  switch (scene.template) {
+    case "concept-slide":
+      return checkProps(ConceptProps, scene, (props) => conceptProblems(episode, scene, props));
+    case "code-explain":
+      return [...checkProps(CodeProps, scene), ...codeProblems(scene)];
+    case "memory-boxes":
+      return scene.memory ? [] : ["memory-boxes without memory frames"];
+    case "terminal":
+      return checkProps(TerminalProps, scene, terminalProblems);
+    case "bug-of-the-day":
+      return checkProps(BugProps, scene, bugProblems);
+    case "outro":
+      return outroProblems(episode, scene, total);
+    default:
+      return [];
+  }
 };
 
 const shortProblems = (episode: Episode): string[] => {
@@ -177,7 +183,7 @@ export const pythonEpisodeProblems = (episode: Episode, total: number): string[]
     if (!scene.narration.trim()) problems.push(`scene ${scene.id} has no narration`);
     if (/\[HL:/.test(scene.narration))
       problems.push(`scene ${scene.id}: unresolved [HL: text] anchor`);
-    problems.push(...sceneProblems(episode, scene, total));
+    problems.push(...sceneProblems(episode, scene, total).map((p) => `scene ${scene.id}: ${p}`));
   });
   problems.push(...shortProblems(episode));
   return problems;
