@@ -29,7 +29,9 @@
     "cpp:all": "node scripts/render_all.mts",
     "cpp:render": "node scripts/render_queue.mts --lang cpp",
     "cpp:publish": "node scripts/publish_kit.mts --lang cpp",
-    "toolchain:check": "node scripts/check_toolchain.mts"
+    "toolchain:check": "node scripts/check_toolchain.mts",
+    "pilots:check": ".venv\\Scripts\\python.exe scripts/pilots/gen.py --check && .venv\\Scripts\\python.exe scripts/preflight_pilots.py",
+    "pilots:live": ".venv\\Scripts\\python.exe scripts/pilots/gen.py --live && .venv\\Scripts\\python.exe scripts/preflight_pilots.py"
   },
   "dependencies": {
     "@remotion/captions": "4.0.539",
