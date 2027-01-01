@@ -61,7 +61,7 @@ export const captions = (words) => {
   for (const w of words) {
     if (cur.length && cur.reduce((a, x) => a + x.text.length + 1, 0) + w.text.length > 52) close();
     cur.push(w);
-    if (/[.!?]$/.test(w.text) || (/,$/.test(w.text) && cur.length > 6)) close();
+    if (".!?".includes(w.text.at(-1)) || (w.text.endsWith(",") && cur.length > 6)) close();
   }
   close();
   out.forEach((c, k) => {
@@ -151,9 +151,10 @@ export const plan = (s) => {
       add(out.fixed + 0.3, "ding", 0.7);
       break;
     case "joke":
-      out.parts = s.text.match(/[^.?!]+[.?!]+["”]?\s*|[^.?!]+$/g).map((x) => x.trim());
+      out.parts = s.text.split(/(?<=\D[.?!]["”]?) (?=["“A-Z])/); // not after a number: "1. Sleep"
       if (out.parts.length > 2) out.parts = [out.parts[0], out.parts.slice(1).join(" ")];
       out.marks = anchors(out.parts, s, 0.03, 0.5);
+      out.marks[0] = 0.3;
       out.marks.forEach((t) => add(t, "stamp"));
       add(Math.max(0.5, dur - 1.2), "rimshot");
       break;

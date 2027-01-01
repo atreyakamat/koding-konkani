@@ -6,7 +6,7 @@ import { join } from "node:path";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const json = (path) => JSON.parse(readFileSync(path, "utf-8"));
 const pad = (n) => String(n).padStart(3, "0");
-const CUE = /\[(HL|TRACK)\s+([^\]]*)\]/g;
+const CUE = /\[(HL|TRACK) ([^\]]*)\]/g;
 
 export const voiceDir = (ep) => join(ROOT, "audio", "voice", `basics-ep${pad(ep)}`);
 export const scriptPath = (ep) => join(ROOT, "episodes-basics", `ep${pad(ep)}.json`);

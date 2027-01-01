@@ -247,7 +247,7 @@ export function createLayers(makeCanvas, { W = 1920, H = 1080 } = {}) {
   };
 
   pop.begin = (c, { desk = "#1d2330" } = {}) => {
-    cam = Object.assign({ x: 0, y: 0, zoom: 1, rot: 0 }, c);
+    cam = { x: 0, y: 0, zoom: 1, rot: 0, ...c };
     ctxs.forEach((k) => {
       k.setTransform(1, 0, 0, 1, 0, 0);
       k.globalAlpha = 1;
@@ -483,7 +483,7 @@ export function createLayers(makeCanvas, { W = 1920, H = 1080 } = {}) {
       Lp.push([pts[k][0] - ty * ww, pts[k][1] + tx * ww]);
       Rp.push([pts[k][0] + ty * ww, pts[k][1] - tx * ww]);
     }
-    return Lp.concat(Rp.reverse());
+    return Lp.concat(Rp.toReversed());
   };
   // uniform-ish closed outline convenience
   pop.outline = (s, w = 3, o = {}) => pop.line(s, w, { taper: 0, ...o });

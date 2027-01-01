@@ -183,7 +183,6 @@ const isDone = (p: Part): boolean =>
 const mix = (p: Part): void => {
   const scenes = schedule(p.chapter.scenes) as Scene[];
   const plan = {
-    ffmpeg: tool("ffmpeg"),
     samples: p.frames * SAMPLES_PER_FRAME,
     scenes: scenes.map((s) => ({
       wav: join(voiceDir(s.chapter?.ep ?? p.chapter.ep), `scene${s.id}.wav`),
@@ -273,7 +272,7 @@ const joinParts = (parts: Part[], out: string): number => {
   if (!ok) fail("ffmpeg could not join the parts.");
   const want = parts.reduce((a, p) => a + p.frames, 0) / FPS;
   const real = seconds(temp);
-  if (!(Math.abs(real - want) < 1))
+  if (Number.isNaN(real) || Math.abs(real - want) >= 1)
     fail(`the joined video is ${real.toFixed(1)} s, but the parts add up to ${want.toFixed(1)} s`);
   keepOld(out);
   renameSync(temp, out);

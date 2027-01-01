@@ -42,10 +42,7 @@ const run = async () => {
     const flush = async () => {
       if (!filled) return;
       await sending; // one message on its way at a time keeps the order
-      sending = post(
-        `/frames?job=${job.id}&first=${sent}`,
-        buffers[which].subarray(0, filled * printer.bytes),
-      );
+      sending = post(`/frames?first=${sent}`, buffers[which].subarray(0, filled * printer.bytes));
       sending.catch(() => {}); // the next `await sending` reports it
       sent += filled;
       filled = 0;
@@ -66,10 +63,12 @@ const run = async () => {
     while (printer.pending()) await collect();
     await flush();
     await sending;
-    await post(`/end?job=${job.id}`, "");
+    await post("/end", "");
   }
 };
-run().catch((e) => {
+try {
+  await run();
+} catch (e) {
   state.textContent = String(e);
-  return fetch("/error", { method: "POST", body: String(e?.stack ?? e) });
-});
+  await fetch("/error", { method: "POST", body: String(e?.stack ?? e) });
+}

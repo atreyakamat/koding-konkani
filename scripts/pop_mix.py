@@ -3,14 +3,13 @@
 
 Usage: python scripts/pop_mix.py plan.json out.wav     (scripts/basics.mts writes the plan)
 
-plan.json: {"ffmpeg": path, "samples": n, "scenes": [{"wav", "at", "quiet"}], "events": [{"name", "at", "gain"}]}
+plan.json: {"samples": n, "scenes": [{"wav", "at", "quiet"}], "events": [{"name", "at", "gain"}]}
 Times are in samples at 48000 Hz. The length of the result is exactly `samples`, so the chapters can be joined.
 """
 
 from __future__ import annotations
 
 import json
-import subprocess
 import sys
 import wave
 from functools import lru_cache
@@ -27,11 +26,23 @@ LEVEL = {"claw-click": 0.9, "thud": 0.9, "whoosh": 0.6, "key-tick": 0.5, "marker
 EFFECTS = 0.4  # effects sit under the narrator
 
 
-def load(ffmpeg: str, path: Path) -> np.ndarray:
-    """Any sound file as mono 48 kHz samples."""
-    r = subprocess.run([ffmpeg, "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(RATE), "-"],
-                       capture_output=True, check=True)
-    return np.frombuffer(r.stdout, dtype="<f4")
+def load(path: Path) -> np.ndarray:
+    """A 16-bit WAV file as mono 48 kHz samples."""
+    with wave.open(str(path), "rb") as w:
+        if w.getsampwidth() != 2:
+            sys.exit(f"{path}: expected a 16-bit WAV file")
+        rate, channels = w.getframerate(), w.getnchannels()
+        x = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, channels).mean(axis=1) / 32768
+    if rate == RATE or not len(x):
+        return x.astype(np.float32)
+    # resample in the frequency domain, with silence at the end so that it does not wrap around
+    n = (len(x) // rate + 2) * rate
+    spectrum = np.fft.rfft(x, n)
+    wide = np.zeros(n * RATE // rate // 2 + 1, complex)
+    keep = min(len(spectrum), len(wide))
+    wide[:keep] = spectrum[:keep]
+    out = np.fft.irfft(wide, n * RATE // rate) * (RATE / rate)
+    return out[: round(len(x) * RATE / rate)].astype(np.float32)
 
 
 def add(mix: np.ndarray, sound: np.ndarray, at: int, gain: float = 1.0) -> None:
@@ -59,14 +70,14 @@ def soften(x: np.ndarray, width: int = RATE // 2) -> np.ndarray:
 
 def main() -> None:
     plan = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    sound = lru_cache(None)(lambda name: load(plan["ffmpeg"], ROOT / "audio" / "sfx" / f"{name}.wav"))
+    sound = lru_cache(None)(lambda name: load(ROOT / "audio" / "sfx" / f"{name}.wav"))
     voice = np.zeros(plan["samples"], np.float32)
     quiet = np.ones(plan["samples"], np.float32)
     for s in plan["scenes"]:
-        add(voice, load(plan["ffmpeg"], Path(s["wav"])), s["at"])
+        add(voice, load(Path(s["wav"])), s["at"])
         if s["quiet"]:  # no music while a bug is on the screen
             quiet[s["at"]: s["at"] + s["quiet"]] = 0
-    bed = load(plan["ffmpeg"], ROOT / "audio" / "music" / "bed-01.wav")
+    bed = load(ROOT / "audio" / "music" / "bed-01.wav")
     music = np.resize(bed, plan["samples"])
     talk = envelope(voice)
     mix = voice + music * soften(quiet) * (MUSIC_ALONE + (MUSIC_UNDER_VOICE - MUSIC_ALONE) * talk)

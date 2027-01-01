@@ -41,7 +41,7 @@ MAX_CODE_ROWS = 11
 FIT_SCALE, SEC_PER_LETTER, SEC_PER_SENTENCE = 1.35, 0.0672, 0.543
 SCENE_PAUSE_SEC, BUG_PAUSE_SEC = 0.7, 1.0  # scripts/render_episode_audio.py
 
-CUE = re.compile(r"\[(HL|TRACK)\s+([^\]]*)\]")
+CUE = re.compile(r"\[(HL|TRACK) ([^\]]*)\]")
 
 
 @dataclass

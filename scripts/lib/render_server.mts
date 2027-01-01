@@ -44,7 +44,14 @@ const startEncoder = (
 ): { child: ChildProcess; errors: () => string } => {
   const input = `-hide_banner -loglevel error -y -f rawvideo -pix_fmt nv12 -s 1920x1080 -r ${FPS} -color_range tv -colorspace bt709 -i -`;
   const output = job.still
-    ? ["-frames:v", "1", "-vf", "scale=1280:720:flags=lanczos:in_color_matrix=bt709:in_range=tv:out_color_matrix=bt601:out_range=pc", "-q:v", "2"]
+    ? [
+        "-frames:v",
+        "1",
+        "-vf",
+        "scale=1280:720:flags=lanczos:in_color_matrix=bt709:in_range=tv:out_color_matrix=bt601:out_range=pc",
+        "-q:v",
+        "2",
+      ]
     : encoder.args;
   const child = spawn(tool("ffmpeg"), [...input.split(" "), ...output, job.out], {
     stdio: ["pipe", "ignore", "pipe"],
@@ -124,11 +131,7 @@ export const renderJobs = async (
     return JSON.stringify({ ...job, id: current.id, out: undefined });
   };
   const frames = async (req: IncomingMessage, at: URLSearchParams): Promise<void> => {
-    if (
-      !current ||
-      Number(at.get("job")) !== current.id ||
-      Number(at.get("first")) !== current.frames
-    )
+    if (!current || Number(at.get("first")) !== current.frames)
       throw new Error("frames came in the wrong order");
     const { stdin } = current.enc.child;
     const gone = once(current.enc.child, "close");

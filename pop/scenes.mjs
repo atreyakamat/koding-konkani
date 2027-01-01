@@ -243,7 +243,7 @@ const SCENES = {
     rays(p, 1480, s.card ? 370 : 480, ray, t, 12);
     s.lines.forEach((line, k) => {
       const y = top + k * (h + 30),
-        now = t >= marks[k] && !(t >= (marks[k + 1] ?? Infinity));
+        now = t >= marks[k] && t < (marks[k + 1] ?? Infinity);
       stamp(
         p,
         t - marks[k],
@@ -315,7 +315,7 @@ const SCENES = {
       const x = 70 + k * (w + gap),
         cx = x + w / 2,
         on = t >= marks[k],
-        now = on && !(t >= (marks[k + 1] ?? Infinity));
+        now = on && t < (marks[k + 1] ?? Infinity);
       const show = Math.min(0.15 + k * 0.14, marks[k]);
       stamp(p, t - show, cx, 480, () => {
         panel(p, x, 90, w, 800, { ink: PAPER, back: [RED, BLU, RED, BLU][k], line: 10 });
@@ -399,7 +399,7 @@ const SCENES = {
       const y = top + 120 + r * rh,
         since = t - marks[r];
       if (since < 0) return;
-      const now = !(t >= (marks[r + 1] ?? Infinity)),
+      const now = t < (marks[r + 1] ?? Infinity),
         k = out3(since / 0.35);
       p.fill(rectPts(X + 5, y, (Wd - 10) * k, rh), now ? YEL : r % 2 ? { b: 0.14 } : PAPER);
       if (r) p.black(rectPts(X, y - 3, Wd, 6));
@@ -436,7 +436,7 @@ const SCENES = {
       top = Math.max(50, 480 - H / 2),
       X = 60,
       Wd = 1080;
-    const hl = s.cues.filter((c) => c.hl && c.t <= t).at(-1)?.hl ?? 0;
+    const hl = s.cues.findLast((c) => c.hl && c.t <= t)?.hl ?? 0;
     window_(p, X, top, Wd, H, s.file);
     const shown = Math.floor(clamp((t - 0.3) / (typed - 0.3)) * s.source.length);
     let used = 0;
@@ -510,7 +510,7 @@ const SCENES = {
       return;
     }
     const text = s.labels[hl];
-    const since = t - (s.cues.filter((c) => c.hl && c.t <= t).at(-1)?.t ?? 0);
+    const since = t - (s.cues.findLast((c) => c.hl && c.t <= t)?.t ?? 0);
     let y = 60;
     if (text && t > typed) {
       const f = fit(p, text, { width: Rw - 70, height: 330, max: 50, min: 32 }),
@@ -678,7 +678,7 @@ const SCENES = {
     st.array.forEach((v, i) => {
       let x = at(i),
         up = 0;
-      if (st.swap && st.swap.includes(i) && st.swap[0] !== st.swap[1]) {
+      if (st.swap?.includes(i) && st.swap[0] !== st.swap[1]) {
         const from = at(st.swap[0] === i ? st.swap[1] : st.swap[0]),
           q = out3(since / 0.7);
         x = from + (x - from) * q;
@@ -951,8 +951,7 @@ function window_(p, x, y, w, h, name, ink = PAPER, bar = YEL) {
 }
 const KEYWORDS =
   /^(and|def|elif|else|False|for|if|import|in|not|or|range|return|True|while|from|break)$/;
-const TOKEN =
-  /(#.*$)|(f?"(?:[^"\\]|\\.)*"?|f?'(?:[^'\\]|\\.)*'?)|(\b[A-Za-z_]\w*\b)|(\b\d+(?:\.\d+)?\b)|(\s+)|(.)/g;
+const TOKEN = /(#.*$)|(f?"[^"]*"?|f?'[^']*'?)|(\b[A-Za-z_]\w*\b)|(\b\d+(?:\.\d+)?\b)|(\s+)|(.)/g;
 function codeLine(p, line, x, y, size) {
   const cw = p.measure("0000000000", { font: CODE, weight: 700, size }) / 10;
   for (const m of line.matchAll(TOKEN)) {
