@@ -185,7 +185,8 @@ const mix = (p: Part): void => {
   const plan = {
     samples: p.frames * SAMPLES_PER_FRAME,
     scenes: scenes.map((s) => ({
-      wav: join(voiceDir(s.chapter?.ep ?? p.chapter.ep), `scene${s.id}.wav`),
+      chapter: s.chapter?.ep ?? p.chapter.ep,
+      id: s.id,
       at: s.start * SAMPLES_PER_FRAME,
       quiet: s.kind === "bug" ? s.count * SAMPLES_PER_FRAME : 0,
     })),
@@ -196,9 +197,8 @@ const mix = (p: Part): void => {
       })),
     ),
   };
-  const file = join(PARTS, `${p.name}.json`);
-  writeFileSync(file, JSON.stringify(plan), "utf-8");
-  if (!run(PYTHON, ["scripts/pop_mix.py", file, p.sound])) fail(`the sound of ${p.name} failed.`);
+  writeFileSync(join(PARTS, `${p.name}.json`), JSON.stringify(plan), "utf-8");
+  if (!run(PYTHON, ["scripts/pop_mix.py", p.name])) fail(`the sound of ${p.name} failed.`);
 };
 
 /** Renders the parts that are not done yet. */

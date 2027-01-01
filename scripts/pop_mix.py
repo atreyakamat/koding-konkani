@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Mixes the sound of one chapter of the basics video: narration, sound effects and the music bed.
 
-Usage: python scripts/pop_mix.py plan.json out.wav     (scripts/basics.mts writes the plan)
+Usage: python scripts/pop_mix.py ch01     (scripts/basics.mts writes out/basics/parts/ch01.json; the result is ch01.wav)
 
-plan.json: {"samples": n, "scenes": [{"wav", "at", "quiet"}], "events": [{"name", "at", "gain"}]}
+plan.json: {"samples": n, "scenes": [{"chapter", "id", "at", "quiet"}], "events": [{"name", "at", "gain"}]}
 Times are in samples at 48000 Hz. The length of the result is exactly `samples`, so the chapters can be joined.
 """
 
@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
+PARTS = ROOT / "out" / "basics" / "parts"
 RATE = 48000
 MUSIC_UNDER_VOICE, MUSIC_ALONE = 0.05, 0.16
 # Same levels as src/audio/sfx-levels.ts.
@@ -69,12 +70,16 @@ def soften(x: np.ndarray, width: int = RATE // 2) -> np.ndarray:
 
 
 def main() -> None:
-    plan = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    wanted = sys.argv[1] if len(sys.argv) > 1 else ""
+    plan_file = next((p for p in PARTS.glob("*.json") if p.stem == wanted), None)
+    if plan_file is None:
+        sys.exit(f"there is no plan for {wanted!r} in {PARTS}")
+    plan = json.loads(plan_file.read_text(encoding="utf-8"))
     sound = lru_cache(None)(lambda name: load(ROOT / "audio" / "sfx" / f"{name}.wav"))
     voice = np.zeros(plan["samples"], np.float32)
     quiet = np.ones(plan["samples"], np.float32)
     for s in plan["scenes"]:
-        add(voice, load(Path(s["wav"])), s["at"])
+        add(voice, load(ROOT / "audio" / "voice" / f"basics-ep{int(s['chapter']):03d}" / f"scene{int(s['id'])}.wav"), s["at"])
         if s["quiet"]:  # no music while a bug is on the screen
             quiet[s["at"]: s["at"] + s["quiet"]] = 0
     bed = load(ROOT / "audio" / "music" / "bed-01.wav")
@@ -84,7 +89,7 @@ def main() -> None:
     for e in plan["events"]:
         add(mix, sound(e["name"]), e["at"], LEVEL[e["name"]] * EFFECTS * e["gain"])
     mix *= 0.7  # room for the peaks; the last step sets the real loudness
-    with wave.open(sys.argv[2], "wb") as w:
+    with wave.open(str(plan_file.with_suffix(".wav")), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(RATE)
