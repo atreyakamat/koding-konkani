@@ -17,8 +17,6 @@ export type ThumbnailProps = {
   accent: string;
   /** 1 to 4 lines of the episode's main program (lib/thumbnail.ts thumbnailSnippet). May be empty. */
   snippet: string;
-  /** Text on the sticker instead of "EP nn" (the basics video shows "2 HOURS"). */
-  sticker?: string;
 };
 
 /**
@@ -33,7 +31,6 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({
   bg,
   accent,
   snippet,
-  sticker,
 }) => {
   const textSize = fitThumbText(text);
   return (
@@ -59,7 +56,7 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({
 
       <div style={{ position: "absolute", top: 36, left: 48, display: "flex", gap: 18 }}>
         <Sticker
-          text={sticker ?? `EP ${String(ep).padStart(2, "0")}`}
+          text={`EP ${String(ep).padStart(2, "0")}`}
           background={palette.butter}
           fontSize={44}
         />

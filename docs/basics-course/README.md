@@ -6,18 +6,30 @@ A fun first programming video for complete beginners, in 17 chapters. The code i
 - **The script:** `ch01.md` to `ch17.md`. **The engine renders from these files.** Edit them here.
 - **All programs as files:** `out/basics/code/`, after `npm run basics:check`
 - **Title, description, tags, thumbnail text:** `youtube.json`
-- **The prompt for Antigravity:** [../prompts/BASICS_VIDEO_PROMPT.md](../prompts/BASICS_VIDEO_PROMPT.md)
+- **The look:** pop art, drawn in code in [`pop/`](../../pop). `art.mjs` has the 81 pictures, `scenes.mjs` the layouts.
+- **The prompt for Claude Code:** [../prompts/BASICS_VIDEO_PROMPT.md](../prompts/BASICS_VIDEO_PROMPT.md)
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `npm run basics:check` | Runs every program, checks the text, writes `episodes-basics/` and `PLAN.md`. No render. |
-| `npm run basics:render -- 1` | Narration and video for chapter 1 |
-| `npm run basics:render -- 2 17` | Chapters 2 to 17, one at a time |
-| `npm run basics:join` | Joins all chapters, makes the thumbnail and the upload text with the real chapter times |
+| `npm run basics:check` | Runs every program, checks the text and the picture names, writes `episodes-basics/` and `PLAN.md`. No video. |
+| `npm run basics:gpu` | Shows the graphics card, and tests that the browser and the encoder use it |
+| `npm run basics:sample` | `out/basics/sample.mp4`, about 4 minutes from chapters 1 and 9, and the time for the whole video |
+| `npm run basics:all` | Everything. Run it again after a stop, and it goes on. |
+| `npm run basics:render -- 8` | Only chapter 8 (or `-- 8 10`) |
+| `npm run basics:join` | Only the last step: join, thumbnail, subtitles, upload text |
 
-The result is `out/basics/programming-basics-1080.mp4`, `thumbnail.png` and `upload.md`.
+The result is in `out/basics/`: `programming-basics-1080.mp4`, `programming-basics.srt`, `thumbnail.jpg` and `upload.md`. Add `-- --show` to see the browser window.
+
+## How a render works
+
+1. Piper reads the script, and Whisper finds the time of each word. This uses the processor.
+2. A hidden Chrome or Edge window opens `pop/index.html`. It draws each frame with three print plates and a black plate, and a WebGL 2 shader turns them into dots. This uses the graphics card.
+3. FFmpeg makes the H.264 video with the encoder of the same card. There is no fallback to the processor: without the card, the command stops and says why.
+4. The sound of the whole video is mixed and joined with the picture into one file.
+
+The long video is made in 17 parts inside one run, so a power cut costs one part only.
 
 ## Before you upload
 
@@ -26,22 +38,21 @@ The result is `out/basics/programming-basics-1080.mp4`, `thumbnail.png` and `upl
 
 ## Change something
 
-1. Edit the chapter file, for example a joke in `ch08.md`.
+1. Edit the chapter file, for example a joke in `ch08.md`. For the look, edit `pop/scenes.mjs` or `pop/art.mjs`.
 2. Run `npm run basics:check`. Fix the lines that say PROBLEM.
-3. Run `npm run basics:render -- 8`. Only the changed chapter is made again. The old video is renamed, not deleted.
-4. Run `npm run basics:join`.
+3. Run `npm run basics:all`. A change in one chapter makes only that chapter again. A change in `pop/` makes all pictures again. Old videos are renamed, not deleted.
 
 To make the narrator slower or faster, change `pacingOverrides.basics.lengthScale` in `config/voice.json` (a higher number is slower). Then every chapter must be made again.
 
 ## How to write a scene
 
-A scene starts with `## number · kind`. Then comes what is on the screen. All other text is what the narrator says.
+A scene starts with `## number · kind`. Then comes what is on the screen. A line `Art: cup` names the picture (one name, or one for each step in `picture` and `flow`). The names are in `pop/art.mjs`. All other text is what the narrator says.
 
 | Kind | On the screen |
 | --- | --- |
 | `title` | The chapter title |
 | `points` | 1 to 4 lines that start with `- `, and a card: `> Title \| text` |
-| `picture` | 2 to 4 lines `- Place \| what it becomes`. A token moves from place to place. |
+| `picture` | 2 to 4 lines `- Place \| what it becomes`. Each place is a poster that lights up when the narrator says it. |
 | `flow` | 2 to 4 lines `- Step \| detail`, with arrows |
 | `table` | A Markdown table |
 | `boxes` | `Label: text`, then `- name=value \| name=value`. A `*` marks a box. One pair of lines for each step. |
@@ -63,4 +74,4 @@ This script uses contractions and jokes, so it does not follow the strict STE ru
 
 ## Length
 
-The estimate uses the narrator's real speed, measured on 17 rendered C++ episodes. It can be a few minutes off. After the render, `basics:join` prints the real length.
+The estimate uses the narrator's real speed, measured on 17 rendered C++ episodes. It can be a few minutes off. After the render, the last line prints the real length.
