@@ -1,6 +1,6 @@
 # Programming basics video: prompt for Claude Code
 
-One prompt for the whole job. Open Claude Code in any folder on the PC, paste the prompt one time, and let it work. It pulls the branch, tests the graphics card and makes a 4-minute sample. Then it stops. Watch the sample and type `CONTINUE`. After that it makes the one 2-hour video.
+One prompt for the whole job. Open Claude Code in any folder on the PC, paste the prompt one time, and let it work. It pulls the main branch, tests the graphics card and makes a 4-minute sample. Then it stops. Watch the sample and type `CONTINUE`. After that it makes the one 2-hour video.
 
 The script is in `docs/basics-course/`, and the pop art look is in `pop/`. Claude runs them, it does not write them again.
 
@@ -24,8 +24,8 @@ PART 1: GET THE FILES
 3. Run: git status --short. If a tracked file has a change, stop, show me the list and ask what to do.
 4. Write down the name of the branch that is open now.
 5. Run: git fetch origin
-6. Run: git switch feat/basics-2h
-7. Run: git pull --ff-only origin feat/basics-2h
+6. Run: git switch main
+7. Run: git pull --ff-only origin main. If it refuses, stop and show me the message.
 8. Make sure that the file pop\print.mjs exists. If it does not exist, stop.
 9. Read docs\basics-course\README.md.
 

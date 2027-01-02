@@ -25,7 +25,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { isAbsolute, join } from "node:path";
 import { loadChapter, scriptPath, voiceDir } from "../pop/data.mjs";
 import { captions, schedule } from "../pop/timing.mjs";
 import { chapterProblems, formatStamp } from "../src/lib/chapters.ts";
@@ -94,6 +94,8 @@ const seconds = (path: string): number => {
 
 const check = (): void => {
   console.log("== Script, code samples and timing ==");
+  if (isAbsolute(PYTHON) && !existsSync(PYTHON))
+    fail(`the Python setup is missing: ${PYTHON} (see docs/LESSONS-LEARNED.md).`);
   if (!run(PYTHON, ["scripts/basics_build.py"]))
     fail("the script has problems. Send the PROBLEM lines to Claude.");
   const art = readFileSync(join(ROOT, "pop", "art.mjs"), "utf-8");
