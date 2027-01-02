@@ -39,4 +39,5 @@ npm run lint
 - [PROMPTS.md](PROMPTS.md): prompts for each phase
 - [Pipeline](docs/PIPELINE.md): from lesson to finished video
 - [C++ course prompts](docs/prompts/CPP_VIDEO_PROMPTS.md)
+- [Programming basics, the 2-hour video](docs/prompts/BASICS_VIDEO_PROMPT.md): needs a graphics card
 - [Uploading to YouTube](docs/YOUTUBE-UPLOAD.md)

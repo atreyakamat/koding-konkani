@@ -1,0 +1,285 @@
+{
+  "lang": "basics",
+  "ep": 5,
+  "title": "Numbers are not words",
+  "youtube": "Data types and maths",
+  "lengthSec": 416,
+  "goals": [
+    "tell text from numbers",
+    "do maths",
+    "convert with int and str",
+    "build a sentence with an f-string"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "template": "title-card",
+      "kind": "title",
+      "lengthSec": 14.9,
+      "onScreen": "Numbers are not words",
+      "narration": "Chapter five. What is fifteen plus fifteen? If you said thirty, you are right. If you said one thousand five hundred and fifteen, you are also right. Let me explain.",
+      "art": "dice"
+    },
+    {
+      "id": 2,
+      "template": "code-explain",
+      "kind": "code",
+      "lengthSec": 37.0,
+      "onScreen": "Code: plus.py",
+      "narration": "[HL 1] Fifteen plus fifteen, without quotes, gives thirty. No surprise. [HL 2] Now the same thing, with quotes around each fifteen. And the answer is one five one five. What happened? With quotes, they are not numbers any more. They are pieces of text. And when you add text to text, Compu just glues them together. Imagine a waiter who adds your bill like that. Two teas at fifteen each. That comes to one thousand five hundred and fifteen rupees, sir.",
+      "file": "plus.py",
+      "source": "print(15 + 15)\nprint(\"15\" + \"15\")",
+      "output": "30\n1515",
+      "labels": {
+        "1": "Fifteen plus fifteen, without quotes, gives thirty.",
+        "2": "Now the same thing, with quotes around each fifteen."
+      },
+      "art": "compu"
+    },
+    {
+      "id": 3,
+      "template": "concept-slide",
+      "kind": "table",
+      "lengthSec": 36.2,
+      "onScreen": "Table: Type, Python name, Example",
+      "narration": "Every value has a type. The type tells Compu what he can do with it. A whole number is called an int. That is short for integer. A number with a decimal point is called a float. Text is called a string, and Python writes it as s t r. And there is a fourth type, called bool. It holds only true or false. We meet that one in chapter seven. For now, remember two families. Numbers that you can calculate, and text that you can only read.",
+      "headers": [
+        "Type",
+        "Python name",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Whole number",
+          "int",
+          "15"
+        ],
+        [
+          "Decimal number",
+          "float",
+          "12.5"
+        ],
+        [
+          "Text",
+          "str",
+          "\"tea\""
+        ],
+        [
+          "Yes or no",
+          "bool",
+          "True"
+        ]
+      ],
+      "art": "name"
+    },
+    {
+      "id": 4,
+      "template": "code-explain",
+      "kind": "code",
+      "lengthSec": 32.4,
+      "onScreen": "Code: what_type.py",
+      "narration": "Not sure what you have? Ask. [HL 1] The function type tells you. Fifteen is an int. [HL 2] Twelve point five is a float. [HL 3] And fifteen in quotes is a str, a string. Ignore the word class for now. It is Python being formal. Think of a phone number. It is made of digits, but it is not really a number. Nobody asks for half of your phone number. So we store it as text.",
+      "file": "what_type.py",
+      "source": "print(type(15))\nprint(type(12.5))\nprint(type(\"15\"))",
+      "output": "<class 'int'>\n<class 'float'>\n<class 'str'>",
+      "labels": {
+        "1": "The function type tells you.",
+        "2": "Twelve point five is a float.",
+        "3": "And fifteen in quotes is a str, a string."
+      },
+      "art": "compu"
+    },
+    {
+      "id": 5,
+      "template": "concept-slide",
+      "kind": "table",
+      "lengthSec": 34.5,
+      "onScreen": "Table: Sign, Meaning, 17 and 5",
+      "narration": "Here are the signs for maths. Plus and minus, you know. A star means multiply. A slash means divide, and it gives a decimal answer. Then there are two special ones. Two slashes also divide, but they keep only the whole part. And the percent sign gives what is left over. It has nothing to do with percentages. I know. I was also upset. It is called the remainder, and it is more useful than you think.",
+      "headers": [
+        "Sign",
+        "Meaning",
+        "17 and 5"
+      ],
+      "rows": [
+        [
+          "+",
+          "add",
+          "22"
+        ],
+        [
+          "-",
+          "take away",
+          "12"
+        ],
+        [
+          "*",
+          "multiply",
+          "85"
+        ],
+        [
+          "/",
+          "divide",
+          "3.4"
+        ],
+        [
+          "//",
+          "divide, whole part",
+          "3"
+        ],
+        [
+          "%",
+          "what is left over",
+          "2"
+        ]
+      ],
+      "art": "gear"
+    },
+    {
+      "id": 6,
+      "template": "code-explain",
+      "kind": "code",
+      "lengthSec": 27.9,
+      "onScreen": "Code: share.py",
+      "narration": "A real problem. [HL 1] [TRACK samosas=17] We have seventeen samosas. [HL 2] [TRACK friends=5] And five friends. [HL 3] [TRACK each=3] Two slashes give the whole part, so each friend gets three. [HL 4] [TRACK left=2] The percent sign gives the left over samosas. That is two. [HL 5] We print what each friend gets. [HL 6] And we print what is left for me. I volunteered to do the calculation. Now you know why.",
+      "file": "share.py",
+      "source": "samosas = 17\nfriends = 5\neach = samosas // friends\nleft = samosas % friends\nprint(\"Each friend gets\", each)\nprint(\"Left for me:\", left)",
+      "output": "Each friend gets 3\nLeft for me: 2",
+      "labels": {
+        "1": "We have seventeen samosas.",
+        "2": "And five friends.",
+        "3": "Two slashes give the whole part, so each friend gets three.",
+        "4": "The percent sign gives the left over samosas.",
+        "5": "We print what each friend gets.",
+        "6": "And we print what is left for me."
+      },
+      "art": "compu"
+    },
+    {
+      "id": 7,
+      "template": "bug-of-the-day",
+      "kind": "bug",
+      "lengthSec": 37.2,
+      "onScreen": "Bug: total.py",
+      "narration": "Now we mix the two families. We try to add text, and a number. Python says, type error. Can only concatenate string, not int, to string. Concatenate is a long word for glue. He is saying, boss, I can add two numbers. I can glue two texts. But you gave me one of each, and I am not brave enough to guess. So we help him. We put s t r around the number. That turns sixty into the text, sixty. Now it is text plus text, and everyone is happy.",
+      "file": "total.py",
+      "bug": {
+        "wrong": "bill = 60\nprint(\"Total Rs \" + bill)",
+        "fixed": "bill = 60\nprint(\"Total Rs \" + str(bill))",
+        "error": "  File \"total.py\", line 2, in <module>\nTypeError: can only concatenate str (not \"int\") to str",
+        "why": "Plus can add two numbers or join two texts. It cannot mix them, so turn the number into text with str first.",
+        "wrongLine": 2,
+        "fixedLine": 2
+      }
+    },
+    {
+      "id": 8,
+      "template": "code-explain",
+      "kind": "code",
+      "lengthSec": 32.0,
+      "onScreen": "Code: convert.py",
+      "narration": "You can change the type of a value. [HL 1] [TRACK price=15] Int takes the text, one five, and gives the number fifteen. [HL 2] So now we can add five, and get twenty. [HL 3] Str goes the other way. It takes a number, and gives text, so we can glue the word rupees to it. [HL 4] And float makes a decimal number from text. Twelve point five, times two, is twenty five point zero. Remember int. In the next chapter, it saves the whole restaurant.",
+      "file": "convert.py",
+      "source": "price = int(\"15\")\nprint(price + 5)\nprint(str(15) + \" rupees\")\nprint(float(\"12.5\") * 2)",
+      "output": "20\n15 rupees\n25.0",
+      "labels": {
+        "1": "Int takes the text, one five, and gives the number fifteen.",
+        "2": "So now we can add five, and get twenty.",
+        "3": "Str goes the other way.",
+        "4": "And float makes a decimal number from text."
+      },
+      "art": "compu"
+    },
+    {
+      "id": 9,
+      "template": "code-explain",
+      "kind": "code",
+      "lengthSec": 40.1,
+      "onScreen": "Code: fstring.py",
+      "narration": "All that gluing gets boring. So here is the nice way. [HL 1] [TRACK name=Maria] A name. [HL 2] [TRACK cups=2] Two cups. [HL 3] [TRACK bill=30] A bill. [HL 4] Now look before the quote. There is a small letter f. It means, format. Inside this text, anything in curly brackets is looked up. Compu replaces it with the value from the box. No glue, no str, no tears. This is called an f string. It is like a wedding card with blanks. Dear somebody, please come. The card stays the same, and only the name changes.",
+      "file": "fstring.py",
+      "source": "name = \"Maria\"\ncups = 2\nbill = cups * 15\nprint(f\"{name}, pay Rs {bill}\")",
+      "output": "Maria, pay Rs 30",
+      "labels": {
+        "1": "A name.",
+        "2": "Two cups.",
+        "3": "A bill.",
+        "4": "Now look before the quote."
+      },
+      "art": "compu"
+    },
+    {
+      "id": 10,
+      "template": "code-explain",
+      "kind": "code",
+      "lengthSec": 39.7,
+      "onScreen": "Code: quiz.py",
+      "narration": "Quick quiz. Three lines, three answers. Say them before I do. [HL 1] The text two, times three. That is text, so Compu writes it three times. Two two two. [HL 2] The number two, times three. That is normal maths. Six. [HL 3] The text two, plus the text three. He glues them. Two three. If you got all three, you understand types better than many people in their first semester. If not, look at the quotes again. The quotes decide everything.",
+      "file": "quiz.py",
+      "source": "print(\"2\" * 3)\nprint(2 * 3)\nprint(\"2\" + \"3\")",
+      "output": "222\n6\n23",
+      "labels": {
+        "1": "The text two, times three.",
+        "2": "The number two, times three.",
+        "3": "The text two, plus the text three."
+      },
+      "art": "compu"
+    },
+    {
+      "id": 11,
+      "template": "pun-card",
+      "kind": "joke",
+      "lengthSec": 5.5,
+      "onScreen": "I asked for a float. The waiter threw my order in the sea.",
+      "narration": "I asked for a float. The waiter threw my order in the sea.",
+      "text": "I asked for a float. The waiter threw my order in the sea.",
+      "art": "duck"
+    },
+    {
+      "id": 12,
+      "template": "challenge",
+      "kind": "challenge",
+      "lengthSec": 27.2,
+      "onScreen": "You have 50 rupees. One tea is 15. How many teas can you buy, and what is left?",
+      "narration": "Your challenge. You have fifty rupees in your pocket. One tea costs fifteen. How many teas can you buy, and how much money is left? Use the two special signs, the double slash, and the percent. Then print one nice sentence with an f string. Pause now. No calculators. Well, you are building the calculator.",
+      "text": "You have 50 rupees. One tea is 15. How many teas can you buy, and what is left?",
+      "art": "coin"
+    },
+    {
+      "id": 13,
+      "template": "code-explain",
+      "kind": "code",
+      "lengthSec": 21.0,
+      "onScreen": "Code: pocket.py",
+      "narration": "Here we go. [HL 1] [TRACK money=50] Fifty rupees. [HL 2] [TRACK tea=15] Fifteen for a tea. [HL 3] [TRACK cups=3] Fifty double slash fifteen is three. [HL 4] [TRACK left=5] And the remainder is five. [HL 5] The f string prints, three teas, five left. Five rupees is not enough for a samosa. But it is enough for hope.",
+      "file": "pocket.py",
+      "source": "money = 50\ntea = 15\ncups = money // tea\nleft = money % tea\nprint(f\"{cups} teas, {left} left\")",
+      "output": "3 teas, 5 left",
+      "labels": {
+        "1": "Fifty rupees.",
+        "2": "Fifteen for a tea.",
+        "3": "Fifty double slash fifteen is three.",
+        "4": "And the remainder is five.",
+        "5": "The f string prints, three teas, five left."
+      },
+      "art": "compu"
+    },
+    {
+      "id": 14,
+      "template": "concept-slide",
+      "kind": "points",
+      "lengthSec": 30.5,
+      "onScreen": "\"15\" is text, 15 is a number / int() makes a number, str() makes text / // is the whole part, % is the rest / f\"...\" puts values inside a sentence",
+      "narration": "Recap. Quotes make text, and no quotes make a number. Int makes a number from text. Str makes text from a number. Double slash and percent share things fairly. And f strings write lovely sentences. So far, we are typing all the values ourselves. That is like a restaurant where the waiter also eats the food. In the next chapter, we finally let a customer speak.",
+      "lines": [
+        "\"15\" is text, 15 is a number",
+        "int() makes a number, str() makes text",
+        "// is the whole part, % is the rest",
+        "f\"...\" puts values inside a sentence"
+      ],
+      "card": null,
+      "art": "receipt"
+    }
+  ],
+  "shorts": []
+}

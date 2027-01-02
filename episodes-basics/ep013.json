@@ -1,0 +1,261 @@
+{
+  "lang": "basics",
+  "ep": 13,
+  "title": "Teach it a trick",
+  "youtube": "Functions",
+  "lengthSec": 457,
+  "goals": [
+    "give a name to a group of steps",
+    "pass values in",
+    "get a value back",
+    "know print from return"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "template": "title-card",
+      "kind": "title",
+      "lengthSec": 11.2,
+      "onScreen": "Teach it a trick",
+      "narration": "Chapter thirteen. Remember the first chapter? Xecxec said, make tea, and Compu froze. Today, finally, make tea works.",
+      "art": "star"
+    },
+    {
+      "id": 2,
+      "template": "concept-slide",
+      "kind": "points",
+      "lengthSec": 33.7,
+      "onScreen": "A function is a group of steps with a name / Teach it once / Use it as often as you want",
+      "narration": "At the start of this video, Compu did not know what make tea means. We had to give him every small step, every single time. A function fixes that. You write the steps once, and give them a name. After that, you only say the name. It is like a family recipe. On Sunday, your grandmother does not explain forty steps. Somebody says, the Sunday curry, and everybody knows what to do. Mostly, they know to stay out of the kitchen.",
+      "lines": [
+        "A function is a group of steps with a name",
+        "Teach it once",
+        "Use it as often as you want"
+      ],
+      "card": {
+        "title": "Think of it like this",
+        "body": "A family recipe called \"Sunday curry\"."
+      },
+      "art": "curry"
+    },
+    {
+      "id": 3,
+      "template": "code-explain",
+      "kind": "code",
+      "lengthSec": 43.2,
+      "onScreen": "Code: make_tea.py",
+      "narration": "[HL 1] Def is short for define. Then the name, make tea, with an underscore. Then two brackets, and a colon. It says, Compu, learn a new trick. [HL 2] The steps have four spaces in front, as always. [HL 3] He is only learning now. Nothing is printed yet. [HL 4] This is the last step of the trick. [HL 6] Here we use it. The name and two brackets. This is called calling the function. No phone needed. Compu jumps up, does all the steps, and comes back. [HL 7] And we call it once more. Two cups, and we wrote the recipe only once.",
+      "file": "make_tea.py",
+      "source": "def make_tea():\n    print(\"Boil water\")\n    print(\"Add tea, milk, sugar\")\n    print(\"Pour into a cup\")\n\nmake_tea()\nmake_tea()",
+      "output": "Boil water\nAdd tea, milk, sugar\nPour into a cup\nBoil water\nAdd tea, milk, sugar\nPour into a cup",
+      "labels": {
+        "1": "Def is short for define.",
+        "2": "The steps have four spaces in front, as always.",
+        "3": "He is only learning now.",
+        "4": "This is the last step of the trick.",
+        "6": "Here we use it.",
+        "7": "And we call it once more."
+      },
+      "art": "compu"
+    },
+    {
+      "id": 4,
+      "template": "concept-slide",
+      "kind": "picture",
+      "lengthSec": 35.6,
+      "onScreen": "Your program | make_tea() -> The function | does its steps -> Your program | goes on from there",
+      "narration": "Watch the path that Compu takes. He walks down your program. He meets make tea, with brackets. So he puts a finger on that line, and goes to the function. He does every step inside. Then he comes back to his finger, and goes on with the next line. The function is like a helper in the back room. You ring a bell, the helper does the work, and you continue. You do not need to know how the helper does it. You only need to know which bell to ring.",
+      "stations": [
+        {
+          "name": "Your program",
+          "detail": "make_tea()",
+          "art": "compu"
+        },
+        {
+          "name": "The function",
+          "detail": "does its steps",
+          "art": "gear"
+        },
+        {
+          "name": "Your program",
+          "detail": "goes on from there",
+          "art": "flag"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "template": "code-explain",
+      "kind": "code",
+      "lengthSec": 42.4,
+      "onScreen": "Code: tea_for.py",
+      "narration": "Not every tea is the same. So a function can take values. [HL 1] In the brackets we write two names. Name, and sugar. These are empty boxes, waiting to be filled. They are called parameters. [HL 2] Inside, we use them like normal variables. [HL 3] Both of them. [HL 5] [TRACK name=Maria] [TRACK sugar=1] Now we call it with Maria, and one. The first value goes into the first box, and the second value goes into the second. [HL 6] [TRACK name=Rohan] [TRACK sugar=4] Then with Rohan, and four. Four spoons. That explains his energy on the phone. It does not explain why he is still not here.",
+      "file": "tea_for.py",
+      "source": "def tea_for(name, sugar):\n    print(f\"Tea for {name}\")\n    print(\"Sugar:\", sugar)\n\ntea_for(\"Maria\", 1)\ntea_for(\"Rohan\", 4)",
+      "output": "Tea for Maria\nSugar: 1\nTea for Rohan\nSugar: 4",
+      "labels": {
+        "1": "In the brackets we write two names.",
+        "2": "Inside, we use them like normal variables.",
+        "3": "Both of them.",
+        "5": "Now we call it with Maria, and one.",
+        "6": "Then with Rohan, and four."
+      },
+      "art": "compu"
+    },
+    {
+      "id": 6,
+      "template": "code-explain",
+      "kind": "code",
+      "lengthSec": 40.6,
+      "onScreen": "Code: add_bill.py",
+      "narration": "Some helpers only do things. Others bring something back. [HL 1] This function takes a price, and a number of cups. [HL 2] It works out the total. [HL 3] And then, return. Return means, here is the answer, boss. The function ends, and the value travels back to the place where we called it. [HL 5] [TRACK a=30] So a gets thirty. [HL 6] [TRACK b=40] And b gets forty. [HL 7] Now we can go on working with them. Together, seventy. Remember this. Return gives you the result in your hand. What you do with it is your choice.",
+      "file": "add_bill.py",
+      "source": "def bill(price, cups):\n    total = price * cups\n    return total\n\na = bill(15, 2)\nb = bill(40, 1)\nprint(\"Together Rs\", a + b)",
+      "output": "Together Rs 70",
+      "labels": {
+        "1": "This function takes a price, and a number of cups.",
+        "2": "It works out the total.",
+        "3": "And then, return.",
+        "5": "So a gets thirty.",
+        "6": "And b gets forty.",
+        "7": "Now we can go on working with them."
+      },
+      "art": "compu"
+    },
+    {
+      "id": 7,
+      "template": "concept-slide",
+      "kind": "table",
+      "lengthSec": 36.7,
+      "onScreen": "Table: print, return",
+      "narration": "Many people mix up print and return. So let us make it clear. Print is a waiter who shouts, seventy rupees! Everybody heard it. But you cannot put a shout in your pocket. Return is a waiter who hands you the bill on paper. Nothing appears on the screen. But now you have it. You can add it to another bill, or save it, or cry on it. Inside a function, use return when the program needs the answer later. Use print when a human needs to see it.",
+      "headers": [
+        "print",
+        "return"
+      ],
+      "rows": [
+        [
+          "Shows it on the screen",
+          "Gives it back to the program"
+        ],
+        [
+          "For humans",
+          "For more code"
+        ],
+        [
+          "A waiter who shouts the bill",
+          "A waiter who hands you the bill"
+        ]
+      ],
+      "art": "mega"
+    },
+    {
+      "id": 8,
+      "template": "bug-of-the-day",
+      "kind": "bug",
+      "lengthSec": 30.8,
+      "onScreen": "Bug: lost.py",
+      "narration": "Here the function works out the total, and then forgets to hand it over. It is like a waiter who writes the bill, folds it, and eats it. There is no error message. Python prints, pay rupees, none. None is a special value. It means, there is nothing here. If you ever see none where you expected a number, look for a missing return. The customer, by the way, was very happy with this version.",
+      "file": "lost.py",
+      "bug": {
+        "wrong": "def bill(price, cups):\n    total = price * cups\n\nprint(\"Pay Rs\", bill(15, 2))",
+        "fixed": "def bill(price, cups):\n    return price * cups\n\nprint(\"Pay Rs\", bill(15, 2))",
+        "error": "No red message. It prints: Pay Rs None",
+        "why": "Without return, a function gives back None, which means \"nothing\". Hand the answer back with return.",
+        "wrongLine": 2,
+        "fixedLine": 2
+      }
+    },
+    {
+      "id": 9,
+      "template": "concept-slide",
+      "kind": "points",
+      "lengthSec": 36.7,
+      "onScreen": "Less typing: write it once / Easy to fix: change one place / Easy to read: good names tell the story",
+      "narration": "Why do programmers love functions so much? Three reasons. First, less typing. We are lazy people, but in a clever way. Second, fewer places for bugs. If the recipe is wrong, you fix it once, not in eleven places. Third, reading. A program that says, take order, add bill, print bill, is almost a story. You understand it without looking inside. So here is a simple rule. If you copy the same lines for the second time, stop, and make a function.",
+      "lines": [
+        "Less typing: write it once",
+        "Easy to fix: change one place",
+        "Easy to read: good names tell the story"
+      ],
+      "card": {
+        "title": "Rule of thumb",
+        "body": "Copied the same lines twice? Make a function."
+      },
+      "art": "bulb"
+    },
+    {
+      "id": 10,
+      "template": "code-explain",
+      "kind": "code",
+      "lengthSec": 35.4,
+      "onScreen": "Code: quiz.py",
+      "narration": "Quick quiz, and this one is a little evil. [HL 1] The function f takes x. [HL 2] It returns x plus one. [HL 3] Then it prints hi. Or does it? No. Return ends the function. Compu leaves the room at once, so this line never runs. [HL 5] Now start with the inside brackets. F of one is two. Then f of two is three. So we print three, and there is no hi. If you got this right, please check if you are secretly a computer.",
+      "file": "quiz.py",
+      "source": "def f(x):\n    return x + 1\n    print(\"Hi\")\n\nprint(f(f(1)))",
+      "output": "3",
+      "labels": {
+        "1": "The function f takes x.",
+        "2": "It returns x plus one.",
+        "3": "Then it prints hi.",
+        "5": "Now start with the inside brackets."
+      },
+      "art": "compu"
+    },
+    {
+      "id": 11,
+      "template": "pun-card",
+      "kind": "joke",
+      "lengthSec": 5.8,
+      "onScreen": "My function has one job. It is already more focused than me.",
+      "narration": "My function has one job. It is already more focused than me.",
+      "text": "My function has one job. It is already more focused than me.",
+      "art": "glass"
+    },
+    {
+      "id": 12,
+      "template": "challenge",
+      "kind": "challenge",
+      "lengthSec": 30.5,
+      "onScreen": "Write a function that takes a bill and a number of friends, and returns what each one pays.",
+      "narration": "Your challenge. Write a function called share. It takes two values. The total bill, and the number of friends. It returns how much each friend pays. Call it with two hundred and forty rupees, and four friends. Then call it again with your own numbers. This is the most useful program in this video. It can save friendships. Pause, and write it.",
+      "text": "Write a function that takes a bill and a number of friends, and returns what each one pays.",
+      "art": "hand"
+    },
+    {
+      "id": 13,
+      "template": "code-explain",
+      "kind": "code",
+      "lengthSec": 39.3,
+      "onScreen": "Code: share_bill.py",
+      "narration": "Here it is. [HL 1] Share takes a total, and a number of friends. [HL 2] It returns the total divided by the friends. We can do it in one line. [HL 4] Two hundred and forty, for four friends. Sixty point zero each. Division always gives a decimal number. [HL 5] And five hundred, for three friends. One hundred and sixty six, point six six six, and so on. Good luck collecting that. You can use the function round to make it shorter. Round, the number, comma, two, keeps two digits after the point.",
+      "file": "share_bill.py",
+      "source": "def share(total, friends):\n    return total / friends\n\nprint(\"Each pays\", share(240, 4))\nprint(\"Each pays\", share(500, 3))",
+      "output": "Each pays 60.0\nEach pays 166.66666666666666",
+      "labels": {
+        "1": "Share takes a total, and a number of friends.",
+        "2": "It returns the total divided by the friends.",
+        "4": "Two hundred and forty, for four friends.",
+        "5": "And five hundred, for three friends."
+      },
+      "art": "compu"
+    },
+    {
+      "id": 14,
+      "template": "concept-slide",
+      "kind": "points",
+      "lengthSec": 34.6,
+      "onScreen": "def teaches a new trick / Parameters are the values it needs / return hands back the answer / Same lines twice? Make a function",
+      "narration": "Recap. Def teaches Compu a new trick. Parameters are the values that it needs. Return hands back the answer. And if you write the same lines twice, make a function. And with that, you know the main tools of programming. Really. Values, input, decisions, loops, lists, dictionaries and functions. Everything after this is about using them well. So next, no new commands. Next, we learn how to think.",
+      "lines": [
+        "def teaches a new trick",
+        "Parameters are the values it needs",
+        "return hands back the answer",
+        "Same lines twice? Make a function"
+      ],
+      "card": null,
+      "art": "trophy"
+    }
+  ],
+  "shorts": []
+}
